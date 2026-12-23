@@ -1,0 +1,15 @@
+{
+  "resource_pack_name": "pelagos",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "pelagos_oxygen_tank_mk1": {
+      "textures": "textures/items/pelagos_oxygen_tank_mk1"
+    },
+    "pelagos_fins_basic": {
+      "textures": "textures/items/pelagos_fins_basic"
+    },
+    "pelagos_flare": {
+      "textures": "textures/items/pelagos_flare"
+    }
+  }
+}

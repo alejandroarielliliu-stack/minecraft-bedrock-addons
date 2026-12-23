@@ -1,0 +1,17 @@
+# Dependencias y compilaciones
+node_modules/
+dist/
+packs/behavior_pack/scripts/*.js
+packs/behavior_pack/scripts/*.js.map
+
+# Empaquetados locales
+*.mcaddon
+*.mcpack
+*.mcworld
+
+# Logs y temporales
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.env
+.env.local

@@ -1,0 +1,21 @@
+{
+  "name": "pelagos-addon",
+  "version": "1.0.1",
+  "private": true,
+  "description": "PELAGOS: Profundidades Olvidadas — Add-On de supervivencia submarina para Minecraft Bedrock (Script API + datos modulares)",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "watch": "node scripts/watch.mjs",
+    "package": "node scripts/package.mjs",
+    "package:same": "node scripts/package.mjs --no-bump"
+  },
+  "devDependencies": {
+    "@minecraft/server": "^2.12.0",
+    "@minecraft/server-ui": "^2.4.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}

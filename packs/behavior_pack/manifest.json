@@ -1,0 +1,60 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "PELAGOS BP",
+    "description": "PELAGOS: Profundidades Olvidadas — Supervivencia submarina (cobre, vidrio y bioluminiscencia)",
+    "uuid": "9c6a1f3e-4b2d-4c8a-9e17-7f3a2b5d8c11",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "description": "Datos de PELAGOS (items, bloques, recetas y estructuras)",
+      "type": "data",
+      "uuid": "2d8e4b6a-9c1f-4e3a-8b5d-1a7c3f9e2b44",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "description": "Script API de PELAGOS compilado desde src/main.ts",
+      "type": "script",
+      "language": "javascript",
+      "uuid": "7a4c9e2b-6f1d-4a8e-b3c5-9d2e6f4a8c77",
+      "version": [
+        1,
+        0,
+        1
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5f8b2d4c-3a7e-4b9f-a1d6-4e8c2b7a9f33",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.4.0"
+    }
+  ]
+}
