@@ -1,0 +1,112 @@
+name: Release PELAGOS (.mcaddon)
+
+on:
+  push:
+    tags:
+      - "pelagos-v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag del Release (vacío = usar pelagos-v<versión del manifest>)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build & Publish PELAGOS .mcaddon
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "lts/*"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Package .mcaddon without version bump
+        run: npm run package:same
+
+      - name: Validate packaged .mcaddon and resolve release metadata
+        id: meta
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+
+          VERSION="$(node -p 'JSON.parse(require("node:fs").readFileSync("packs/behavior_pack/manifest.json", "utf8")).header.version.join(".")')"
+          EXPECTED_FILE="dist/pelagos_v${VERSION}.mcaddon"
+
+          shopt -s nullglob
+          FILES=(dist/pelagos_*.mcaddon)
+          if [ "${#FILES[@]}" -ne 1 ]; then
+            echo "::error::Se esperaba exactamente 1 archivo dist/pelagos_*.mcaddon, pero se encontraron ${#FILES[@]}."
+            ls -la dist || true
+            exit 1
+          fi
+
+          MCADDON_FILE="${FILES[0]}"
+          if [ "${MCADDON_FILE}" != "${EXPECTED_FILE}" ]; then
+            echo "::error::El archivo generado (${MCADDON_FILE}) no coincide con la versión del manifest (${EXPECTED_FILE})."
+            exit 1
+          fi
+
+          if [ ! -s "${MCADDON_FILE}" ]; then
+            echo "::error::El archivo ${MCADDON_FILE} está vacío."
+            exit 1
+          fi
+
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            RELEASE_TAG="${GITHUB_REF_NAME}"
+          elif [ -n "${INPUT_TAG}" ]; then
+            RELEASE_TAG="${INPUT_TAG}"
+          else
+            RELEASE_TAG="pelagos-v${VERSION}"
+          fi
+
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "mcaddon_file=${MCADDON_FILE}" >> "$GITHUB_OUTPUT"
+          echo "mcaddon_name=$(basename "${MCADDON_FILE}")" >> "$GITHUB_OUTPUT"
+          echo "release_tag=${RELEASE_TAG}" >> "$GITHUB_OUTPUT"
+
+          echo "Empaquetado verificado: ${MCADDON_FILE} (tag destino: ${RELEASE_TAG})"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ steps.meta.outputs.release_tag }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          MCADDON_FILE: ${{ steps.meta.outputs.mcaddon_file }}
+          MCADDON_NAME: ${{ steps.meta.outputs.mcaddon_name }}
+        run: |
+          set -euo pipefail
+
+          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
+            echo "El Release ${RELEASE_TAG} ya existe; actualizando adjunto con --clobber..."
+            gh release upload "${RELEASE_TAG}" "${MCADDON_FILE}" --clobber
+          else
+            echo "Creando Release ${RELEASE_TAG}..."
+            gh release create "${RELEASE_TAG}" "${MCADDON_FILE}" \
+              --target "${GITHUB_SHA}" \
+              --title "PELAGOS v${VERSION}" \
+              --generate-notes
+          fi
+
+          DOWNLOAD_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${RELEASE_TAG}/${MCADDON_NAME}"
+          {
+            echo "## PELAGOS v${VERSION} publicado"
+            echo ""
+            echo "- **Tag:** \`${RELEASE_TAG}\`"
+            echo "- **Archivo:** \`${MCADDON_NAME}\`"
+            echo "- **Descarga directa:** ${DOWNLOAD_URL}"
+          } >> "$GITHUB_STEP_SUMMARY"
