@@ -77,7 +77,8 @@
           "ignored": "(not $mk1)",
           "$layout": "#hud_visible_not_centered",
           "anchor_from": "top_right",
-          "offset": [-42, 28]
+          "anchor_to": "right_middle",
+          "offset": [-2, 27]
         }
       }
     ]
