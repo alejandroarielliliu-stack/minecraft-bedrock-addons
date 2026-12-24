@@ -14,10 +14,10 @@
       "C": { "item": "minecraft:copper_ingot" },
       "G": { "item": "minecraft:glass" },
       "I": { "item": "minecraft:iron_ingot" },
-      "T": { "item": "pelagos:corallite_titanium" }
+      "T": { "item": "pelagos:titanium" }
     },
     "unlock": [
-      { "item": "pelagos:corallite_titanium" },
+      { "item": "pelagos:titanium" },
       { "item": "minecraft:copper_ingot" }
     ],
     "result": {

@@ -25,7 +25,7 @@
             "repair_amount": 60
           },
           {
-            "items": ["pelagos:thermal_crystal"],
+            "items": ["pelagos:silver"],
             "repair_amount": 120
           }
         ]

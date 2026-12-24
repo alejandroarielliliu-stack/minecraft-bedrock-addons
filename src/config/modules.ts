@@ -49,7 +49,7 @@ export const BASE_MODULES: readonly BaseModuleConfig[] = [
     id: HABITAT_CORE_MODULE_ID,
     displayName: "Módulo Hábitat Submarino (5×5×5)",
     description:
-      "Cámara estanca de cobre y vidrio con interior seco, iluminación y escotilla hermética. Recarga O2 y anula la presión de Zona 2.",
+      "Cámara estanca de cobre y vidrio con interior seco, iluminación y escotilla hermética. Recarga el tanque de O2.",
     category: "room",
     structureId: "pelagos:base_habitat_core",
     dimensions: { width: 5, height: 5, length: 5 },
@@ -60,7 +60,7 @@ export const BASE_MODULES: readonly BaseModuleConfig[] = [
     costs: [
       { itemId: "minecraft:copper_ingot", displayName: "Lingote de cobre", amount: 6 },
       { itemId: "minecraft:glass", displayName: "Vidrio", amount: 6 },
-      { itemId: "pelagos:corallite_titanium", displayName: "Titanio Coralino", amount: 2 },
+      { itemId: "pelagos:titanium", displayName: "Titanio", amount: 2 },
     ],
     uiIconPath: "textures/blocks/pelagos_airlock_hatch",
   },

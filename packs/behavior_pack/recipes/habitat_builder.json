@@ -14,10 +14,10 @@
       "C": { "item": "minecraft:copper_ingot" },
       "G": { "item": "minecraft:glass" },
       "R": { "item": "minecraft:redstone" },
-      "T": { "item": "pelagos:thermal_crystal" }
+      "T": { "item": "pelagos:silver" }
     },
     "unlock": [
-      { "item": "pelagos:thermal_crystal" },
+      { "item": "pelagos:silver" },
       { "item": "minecraft:copper_ingot" }
     ],
     "result": {

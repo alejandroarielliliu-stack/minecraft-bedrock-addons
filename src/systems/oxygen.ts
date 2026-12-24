@@ -10,7 +10,7 @@ import {
   type FinsConfig,
   type OxygenTankConfig,
 } from "../config/gear.js";
-import { type DepthZoneConfig, getDepthZoneForY } from "../config/zones.js";
+import { getOxygenDrainMultiplier } from "../config/zones.js";
 import {
   type PlayerPelagosGear,
   type PlayerSubmersionInfo,
@@ -19,7 +19,6 @@ import {
   isSurvivalLikeGameMode,
 } from "../core/playerContext.js";
 import type { BaseBuilderSystem } from "./baseBuilder.js";
-import type { PlayerPressureStatus, PressureSystem } from "./pressure.js";
 
 const TANK_OXYGEN_DYNAMIC_PROP = "pelagos:tank_o2_v1";
 
@@ -37,9 +36,9 @@ const VANILLA_POTION_THRESHOLD_TICKS = 65;
 
 export interface PlayerOxygenState {
   readonly playerId: string;
-  /** Carga restante del tanque equipado en segundos (0..75 con Mk1). */
+  /** Carga restante del tanque equipado en segundos (0..75 con tanque estándar). */
   currentOxygenSeconds: number;
-  /** Capacidad máxima del tanque equipado en segundos (75 con Mk1, 0 sin tanque). */
+  /** Capacidad máxima del tanque equipado en segundos (75 con tanque estándar, 0 sin tanque). */
   maxOxygenSeconds: number;
   /** Reserva pulmonar vanilla adicional (15s = 10 burbujas). */
   readonly vanillaReserveSeconds: number;
@@ -72,25 +71,22 @@ const DEFAULT_OPTIONS: OxygenSystemOptions = {
 /**
  * Sistema de oxígeno PELAGOS:
  *  - Sin tanque equipado: respeta las 10 burbujas vanilla (15s) sin barra custom.
- *  - Con Tanque Mk1 equipado (90s totales = 75s de tanque + 15s burbujas vanilla):
+ *  - Con Tanque de O2 estándar equipado (90 s a 1x = 75 s de tanque + 15 s de reserva vanilla):
  *    mantiene lleno el aire vanilla mientras el tanque tiene carga (>0s) y muestra
  *    10 mini tanques inclinados (`\uE100`, `\uE101`, `\uE102`) en el ActionBar.
  *    Al vaciarse (0s), deja bajar las 10 burbujas vanilla como reserva final de 15s.
  */
 export class OxygenSystem {
   private readonly options: OxygenSystemOptions;
-  private readonly pressureSystem: PressureSystem | undefined;
   private readonly baseBuilderSystem: BaseBuilderSystem | undefined;
   private readonly states = new Map<string, PlayerOxygenRuntime>();
   private runHandle: number | undefined;
 
   constructor(
     options: Partial<OxygenSystemOptions> = {},
-    pressureSystem?: PressureSystem,
     baseBuilderSystem?: BaseBuilderSystem
   ) {
     this.options = { ...DEFAULT_OPTIONS, ...options };
-    this.pressureSystem = pressureSystem;
     this.baseBuilderSystem = baseBuilderSystem;
   }
 
@@ -114,25 +110,6 @@ export class OxygenSystem {
 
   public getPlayerState(player: Player): PlayerOxygenState {
     return this.getOrCreateRuntime(player);
-  }
-
-  public computeDrainPerSecond(
-    zone: DepthZoneConfig | undefined,
-    protectionTier = 0,
-    efficiencyBonus = 0
-  ): number {
-    const baseMultiplier = zone
-      ? protectionTier >= zone.pressureTier
-        ? zone.protectedOxygenDrainMultiplier
-        : zone.oxygenDrainMultiplier
-      : 1.0;
-
-    const clampedBonus = Math.min(Math.max(efficiencyBonus, 0), 0.75);
-    return baseMultiplier * (1 - clampedBonus);
-  }
-
-  public resolveZoneForPlayer(player: Player): DepthZoneConfig | undefined {
-    return getDepthZoneForY(player.location.y);
   }
 
   public refillPlayer(player: Player): PlayerOxygenState {
@@ -238,7 +215,7 @@ export class OxygenSystem {
       runtime.equippedFins = gear.equippedFins;
       runtime.maxOxygenSeconds = tankMax;
 
-      // Si el jugador equipa un Tanque Mk1 por primera vez (sin carga guardada previa), iniciar lleno
+      // Si el jugador equipa un Tanque de O2 estándar por primera vez (sin carga guardada previa), iniciar lleno
       if (tankMax > 0 && previousTankMax === 0 && runtime.currentOxygenSeconds <= 0 && !runtime.emptyTankWarned) {
         const saved = this.loadTankOxygenProperty(player);
         if (saved === undefined) {
@@ -255,7 +232,7 @@ export class OxygenSystem {
       // 1. Impulso de velocidad de las Aletas (`pelagos:fins_basic`)
       this.updateFinsMovement(player, runtime, submersion, gear);
 
-      // 2. Aviso no invasivo si lleva Tanque Mk1 en inventario pero no en el pecho
+      // 2. Aviso no invasivo si lleva Tanque de O2 estándar en inventario pero no en el pecho
       if (
         !isInsideBase &&
         submersion.isUnderwater &&
@@ -264,7 +241,7 @@ export class OxygenSystem {
       ) {
         runtime.unequippedTankHinted = true;
         player.sendMessage(
-          "§3[PELAGOS]§r Llevas el §bTanque de O2 Mk1§r en tu inventario. Tócalo/úsalo para equiparlo en el pecho (75s de tanque + 15s burbujas vanilla y protección de Zona 2)."
+          "§3[PELAGOS]§r Llevas el §bTanque de O2 estándar§r en tu inventario. Tócalo/úsalo para equiparlo en el pecho (75 s de tanque a 1x + 15 s de reserva)."
         );
       } else if (isInsideBase || !submersion.isUnderwater) {
         runtime.unequippedTankHinted = false;
@@ -274,6 +251,8 @@ export class OxygenSystem {
       const existingWb = player.getEffect("water_breathing");
       const hasVanillaWaterBreathing =
         existingWb !== undefined && existingWb.duration > VANILLA_POTION_THRESHOLD_TICKS;
+
+      const multiplier = getOxygenDrainMultiplier(submersion.currentY, false);
 
       // 4. Lógica de tanque vs burbujas vanilla
       let isRecharging = false;
@@ -339,19 +318,13 @@ export class OxygenSystem {
         }
         this.removeManagedWaterBreathing(player, runtime);
       } else {
-        // Cabeza sumergida en agua CON Tanque Mk1 equipado
+        // Cabeza sumergida en agua CON Tanque de O2 estándar equipado
         if (hasVanillaWaterBreathing) {
           // Poción/Conduit vanilla pausa el gasto del tanque
         } else if (runtime.currentOxygenSeconds > 0) {
-          const efficiencyBonus = gear.equippedFins?.oxygenEfficiencyBonus ?? 0;
-          const drainPerSecond = this.computeDrainPerSecond(
-            submersion.zone,
-            gear.protectionTier,
-            efficiencyBonus
-          );
           runtime.currentOxygenSeconds = Math.max(
             0,
-            runtime.currentOxygenSeconds - drainPerSecond * dtSeconds
+            runtime.currentOxygenSeconds - multiplier * dtSeconds
           );
 
           if (runtime.currentOxygenSeconds > 0) {
@@ -362,7 +335,7 @@ export class OxygenSystem {
               runtime.lowTankWarned = true;
               this.safePlaySound(player, "note.pling", 0.65, 0.75);
               player.sendMessage(
-                "§e[PELAGOS]§r ⚠ Tanque Mk1 bajo (§c15s§r + 15s de reserva vanilla)."
+                "§e[PELAGOS]§r ⚠ Queda un §c20 % o menos§r de O2 en el tanque estándar."
               );
             } else if (runtime.currentOxygenSeconds <= 5) {
               this.safePlaySound(player, "note.hat", 0.4, 1.35);
@@ -374,7 +347,7 @@ export class OxygenSystem {
               runtime.emptyTankWarned = true;
               this.safePlaySound(player, "note.pling", 0.75, 0.55);
               player.sendMessage(
-                "§c[PELAGOS]§r Tanque Mk1 vacío — usando reserva de burbujas vanilla (§e15s§r)."
+                "§c[PELAGOS]§r Tanque de O2 estándar vacío — usando reserva de burbujas vanilla (§e15s§r)."
               );
             }
           }
@@ -393,17 +366,13 @@ export class OxygenSystem {
         }
       }
 
-      // 6. Renderizar ActionBar compacta (mini tanques solo si lleva Tanque Mk1)
-      const pressureStatus = this.pressureSystem
-        ? this.pressureSystem.getPlayerStatus(player)
-        : undefined;
-
+      // 6. Renderizar ActionBar compacta (mini tanques solo si lleva Tanque de O2 estándar)
       this.renderActionBarHud(
         player,
         runtime,
         submersion,
         gear,
-        pressureStatus,
+        multiplier,
         survivalLike,
         isRecharging,
         isInsideBase
@@ -510,7 +479,7 @@ export class OxygenSystem {
     runtime: PlayerOxygenRuntime,
     submersion: PlayerSubmersionInfo,
     gear: PlayerPelagosGear,
-    pressureStatus: PlayerPressureStatus | undefined,
+    multiplier: number,
     survivalLike: boolean,
     isRecharging: boolean,
     isInsideBase: boolean
@@ -537,7 +506,7 @@ export class OxygenSystem {
 
     // El HUD identifica cada posición por los llenos a la izquierda y los vacíos a la derecha.
     const tankGlyphs = hasTank
-      ? `MK1:${this.buildMiniTankGlyphs(runtime.currentOxygenSeconds, runtime.maxOxygenSeconds)}`
+      ? `O2:${this.buildMiniTankGlyphs(runtime.currentOxygenSeconds, runtime.maxOxygenSeconds)}`
       : "";
 
     // Caso 1: Recargando tanque en Hábitat o Superficie
@@ -551,9 +520,9 @@ export class OxygenSystem {
       return;
     }
 
-    // Caso 2: Bajo el agua (con o sin Tanque Mk1)
+    // Caso 2: Bajo el agua (con o sin Tanque de O2 estándar)
     const depthText = `§f${submersion.depthMeters}m (Y=${submersion.currentY})`;
-    const statusText = this.buildZoneStatusText(submersion, gear, pressureStatus);
+    const statusText = this.buildZoneStatusText(submersion, multiplier);
     const modePrefix = survivalLike ? "" : "§7[Creativo] ";
 
     const line = hasTank
@@ -567,33 +536,16 @@ export class OxygenSystem {
     }
   }
 
-  private buildZoneStatusText(
-    submersion: PlayerSubmersionInfo,
-    gear: PlayerPelagosGear,
-    pressureStatus: PlayerPressureStatus | undefined
-  ): string {
+  private buildZoneStatusText(submersion: PlayerSubmersionInfo, multiplier: number): string {
+    if (submersion.isInBubbleColumn) return "§b↑ Burbujas";
     const zone = submersion.zone;
-
-    if (submersion.isInBubbleColumn) {
-      return "§b↑ Burbujas";
-    }
-    if (zone?.isLethalLimit) {
-      return "§4§l☠ PRESIÓN CRÍTICA";
-    }
-    if (zone && (pressureStatus?.isOverpressured ?? zone.pressureTier > gear.protectionTier)) {
-      return "§c⚠ PRESIÓN Z2";
-    }
-    if (zone?.id === "zone_2_twilight") {
-      return "§9Zona 2 §a✓";
-    }
-    if (zone) {
-      return `${zone.hudColor}${zone.shortLabel}`;
-    }
-    return "§bAgua";
+    if (!zone) return "§bAgua";
+    const rate = multiplier > 1 ? ` (${multiplier}x)` : "";
+    return `${zone.hudColor}${zone.shortLabel}${rate}`;
   }
 
   /**
-   * Genera 10 mini tanques inclinados Mk1 (20 medios pasos) usando `\uE100`, `\uE101` y `\uE102`.
+   * Genera 10 mini tanques inclinados (20 medios pasos) usando `\uE100`, `\uE101` y `\uE102`.
    */
   private buildMiniTankGlyphs(currentSeconds: number, maxSeconds: number): string {
     if (maxSeconds <= 0) {

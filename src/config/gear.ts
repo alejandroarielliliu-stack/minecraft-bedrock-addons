@@ -17,8 +17,6 @@ export interface OxygenTankConfig extends BaseGearConfig {
   readonly shortTag: string;
   /** Capacidad adicional de oxígeno en segundos sobre la reserva pulmonar base. */
   readonly bonusOxygenSeconds: number;
-  /** Nivel máximo de presión que tolera el tanque. */
-  readonly pressureProtectionTier: number;
   /** Factor de velocidad al nadar por peso (1.0 = sin penalización). */
   readonly swimSpeedPenalty: number;
 }
@@ -30,8 +28,6 @@ export interface FinsConfig extends BaseGearConfig {
   readonly swimSpeedMultiplier: number;
   /** Amplificador del efecto `speed` bajo el agua (0 = Velocidad I, 1 = Velocidad II). */
   readonly waterSpeedEffectAmplifier: number;
-  /** Reducción porcentual de consumo de oxígeno al nadar (0.0 a 1.0). */
-  readonly oxygenEfficiencyBonus: number;
 }
 
 export interface PropulsorConfig extends BaseGearConfig {
@@ -59,13 +55,12 @@ export const AIRLOCK_HATCH_BLOCK_ID = "pelagos:airlock_hatch";
 export const OXYGEN_TANKS: readonly OxygenTankConfig[] = [
   {
     itemId: OXYGEN_TANK_MK1_ITEM_ID,
-    displayName: "Tanque de O2 Mk1",
-    shortTag: "Mk1",
+    displayName: "Tanque de O2 estándar",
+    shortTag: "O2",
     category: "oxygen_tank",
     slot: "chest",
     tier: 1,
-    bonusOxygenSeconds: 75, // 75s de tanque Mk1 + 15s burbujas vanilla = 90s totales
-    pressureProtectionTier: 1, // Anula presión de Zona 2 (Y=41..25)
+    bonusOxygenSeconds: 75, // 75s de tanque estándar + 15s burbujas vanilla = 90s totales
     swimSpeedPenalty: 1.0,
   },
 ] as const;
@@ -79,7 +74,6 @@ export const SWIM_FINS: readonly FinsConfig[] = [
     tier: 1,
     swimSpeedMultiplier: 2.2,
     waterSpeedEffectAmplifier: 1,
-    oxygenEfficiencyBonus: 0.1,
   },
 ] as const;
 

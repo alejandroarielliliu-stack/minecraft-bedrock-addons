@@ -39,7 +39,6 @@ export interface PlayerPelagosGear {
   readonly hasUnequippedTankInInventory: boolean;
   readonly equippedFins: FinsConfig | undefined;
   readonly hasUnequippedFinsInInventory: boolean;
-  readonly protectionTier: number;
 }
 
 export function tryGetBlock(dimension: Dimension, location: Vector3): Block | undefined {
@@ -179,6 +178,5 @@ export function getPlayerPelagosGear(player: Player): PlayerPelagosGear {
     hasUnequippedTankInInventory,
     equippedFins,
     hasUnequippedFinsInInventory,
-    protectionTier: equippedTank?.pressureProtectionTier ?? 0,
   };
 }

@@ -245,7 +245,7 @@ export class SeaPropulsorSystem {
       try {
         player.playSound("random.break", { volume: 0.75, pitch: 0.95 });
         player.sendMessage(
-          "§e[PELAGOS]§r Tu §bImpulsor Manual§r se agotó y se rompió (repáralo antes con Cobre o Cristal Termal)."
+          "§e[PELAGOS]§r Tu §bImpulsor Manual§r se agotó y se rompió (repáralo antes con cobre o plata)."
         );
       } catch {
         // Ignorar

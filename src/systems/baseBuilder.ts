@@ -329,7 +329,7 @@ export class BaseBuilderSystem {
       if (!module.allowedZones.includes(zone.id)) {
         return {
           ok: false,
-          reason: `${module.displayName} no soporta la presión de ${zone.displayName} (construye en Zona 1 o Zona 2, Y=62..25).`,
+          reason: `${module.displayName} solo se puede construir en Zona 1 o Zona 2 (Y=62..25).`,
         };
       }
 
@@ -486,7 +486,7 @@ export class BaseBuilderSystem {
       }
 
       player.sendMessage(
-        "§3[PELAGOS]§r §aMódulo Hábitat construido.§r Toca la §bEscotilla Estanca§r frontal para entrar a la cámara seca (recarga O2 y anula la presión)."
+        "§3[PELAGOS]§r §aMódulo Hábitat construido.§r Toca la §bEscotilla Estanca§r frontal para entrar a la cámara seca (recarga el tanque de O2)."
       );
       return;
     }

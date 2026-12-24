@@ -71,22 +71,36 @@
   "hud_actionbar_text": {
     "type": "panel",
     "size": ["100%", "100%"],
-    "$mk1": "(('%.4s' * $actionbar_text) = 'MK1:')",
-    "$payload": "($actionbar_text - 'MK1:')",
+    "$has_tank": "(('%.3s' * $actionbar_text) = 'O2:')",
+    "$payload": "($actionbar_text - 'O2:')",
     "$tanks": "('%.10s' * $payload)",
     "$message": "$actionbar_text",
     "variables": [
       {
-        "requires": "($mk1 and (('%.3s' * '\ue100\ue100') = '\ue100'))",
+        "requires": "($has_tank and (('%.3s' * '\ue100\ue100') = '\ue100'))",
         "$tanks": "('%.30s' * $payload)"
       },
       {
-        "requires": "$mk1",
+        "requires": "$has_tank",
         "$message": "($payload - $tanks)"
       }
     ],
     "controls": [
-      {"tanks@hud.pelagos_tanks": {"ignored": "(not $mk1)"}},
+      {
+        "oxygen_label": {
+          "type": "label",
+          "ignored": "(not $has_tank)",
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "offset": [-85, 27],
+          "text": "O2:",
+          "localize": false,
+          "shadow": true,
+          "layer": 31,
+          "alpha": "@hud.anim_actionbar_text_alpha_out"
+        }
+      },
+      {"tanks@hud.pelagos_tanks": {"ignored": "(not $has_tank)"}},
       {"classic@hud.pelagos_badge": {"$layout": "#hud_visible_centered"}},
       {"touch@hud.pelagos_badge": {"$layout": "#hud_visible_centered_touch"}},
       {"pocket@hud.pelagos_badge": {"$layout": "#hud_visible_not_centered", "offset": [0, -37]}}
