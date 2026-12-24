@@ -14,3 +14,6 @@ item.pelagos:titanium.name=Titanium
 item.pelagos:silver.name=Silver
 item.pelagos:lead.name=Lead
 item.pelagos:lithium.name=Lithium
+tile.pelagos:limestone_outcrop.name=Limestone Outcrop
+tile.pelagos:sandstone_outcrop.name=Sandstone Outcrop
+tile.pelagos:shale_outcrop.name=Shale Outcrop

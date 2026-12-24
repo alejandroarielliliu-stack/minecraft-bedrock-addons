@@ -1,0 +1,50 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.pelagos.limestone_outcrop",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [0, 0.75, 0]
+      },
+      "bones": [
+        {
+          "name": "base",
+          "pivot": [0, 0, 0],
+          "cubes": [
+            { "origin": [-5.0, 0, -4.0], "size": [10, 2, 8], "pivot": [0, 1.0, 0], "rotation": [0, -5, 0], "uv": [0, 0] },
+            { "origin": [-6.1, 0.16, -2.4], "size": [3, 2, 6], "pivot": [-4.6, 1.16, 0.6], "rotation": [0, 6, 0], "uv": [37, 9] },
+            { "origin": [1.8, 0.12, -4.5], "size": [4, 2, 6], "pivot": [3.8, 1.12, -1.5], "rotation": [0, -7, 0], "uv": [37, 0] },
+            { "origin": [-4.8, 0.3, -5.4], "size": [7, 1, 3], "pivot": [-1.3, 0.8, -3.9], "rotation": [0, -6, 0], "uv": [0, 30] },
+            { "origin": [-2.5, 0.22, 2.15], "size": [7, 1, 3], "pivot": [1, 0.72, 3.65], "rotation": [0, 8, 0], "uv": [21, 30] }
+          ]
+        },
+        {
+          "name": "estratos",
+          "parent": "base",
+          "pivot": [0, 0, 0],
+          "cubes": [
+            { "origin": [-5.35, 1.42, -3.1], "size": [11, 2, 7], "pivot": [0.15, 2.42, 0.4], "rotation": [0, 7, 0], "uv": [0, 11] },
+            { "origin": [-5.1, 1.58, -4.95], "size": [6, 1, 4], "pivot": [-2.1, 2.08, -2.95], "rotation": [0, -10, 0], "uv": [37, 18] },
+            { "origin": [0.1, 1.33, 1.35], "size": [5, 1, 4], "pivot": [2.6, 1.83, 3.35], "rotation": [0, 12, 0], "uv": [29, 24] },
+            { "origin": [-5.05, 2.82, -3.55], "size": [8, 2, 6], "pivot": [-1.05, 3.82, -0.55], "rotation": [0, -9, 0], "uv": [0, 21] },
+            { "origin": [2.1, 2.78, -1.15], "size": [3, 1, 4], "pivot": [3.6, 3.28, 0.85], "rotation": [0, 14, 0], "uv": [48, 24] }
+          ]
+        },
+        {
+          "name": "incrustaciones",
+          "parent": "base",
+          "pivot": [0, 0, 0],
+          "cubes": [
+            { "origin": [-4.15, 4.28, -1.8], "size": [3, 1, 2], "pivot": [-2.65, 4.78, -0.8], "rotation": [0, 15, 0], "uv": [42, 30] },
+            { "origin": [0.1, 4.14, -0.36], "size": [2, 1, 2], "pivot": [1.1, 4.64, 0.64], "rotation": [0, -18, 0], "uv": [56, 9] },
+            { "origin": [3.15, 3.35, -1.4], "size": [1, 1, 2], "pivot": [3.65, 3.85, -0.4], "rotation": [0, 9, 0], "uv": [58, 0] }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -15,6 +15,15 @@
     },
     "pelagos_airlock_hatch": {
       "textures": "textures/blocks/pelagos_airlock_hatch"
+    },
+    "pelagos_limestone_outcrop": {
+      "textures": "textures/blocks/limestone_outcrop"
+    },
+    "pelagos_sandstone_outcrop": {
+      "textures": "textures/blocks/sandstone_outcrop"
+    },
+    "pelagos_shale_outcrop": {
+      "textures": "textures/blocks/shale_outcrop"
     }
   }
 }

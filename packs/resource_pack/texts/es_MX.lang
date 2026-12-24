@@ -14,3 +14,6 @@ item.pelagos:titanium.name=Titanio
 item.pelagos:silver.name=Plata
 item.pelagos:lead.name=Plomo
 item.pelagos:lithium.name=Litio
+tile.pelagos:limestone_outcrop.name=Afloramiento de caliza
+tile.pelagos:sandstone_outcrop.name=Afloramiento de arenisca
+tile.pelagos:shale_outcrop.name=Afloramiento de esquisto

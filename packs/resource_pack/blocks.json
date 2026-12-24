@@ -11,5 +11,14 @@
   },
   "pelagos:airlock_hatch": {
     "sound": "copper"
+  },
+  "pelagos:limestone_outcrop": {
+    "sound": "stone"
+  },
+  "pelagos:sandstone_outcrop": {
+    "sound": "stone"
+  },
+  "pelagos:shale_outcrop": {
+    "sound": "deepslate"
   }
 }
