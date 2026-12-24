@@ -25,6 +25,18 @@
     },
     "pelagos_habitat_builder": {
       "textures": "textures/items/pelagos_habitat_builder"
+    },
+    "pelagos_titanium": {
+      "textures": "textures/items/titanium"
+    },
+    "pelagos_silver": {
+      "textures": "textures/items/silver"
+    },
+    "pelagos_lead": {
+      "textures": "textures/items/lead"
+    },
+    "pelagos_lithium": {
+      "textures": "textures/items/lithium"
     }
   }
 }

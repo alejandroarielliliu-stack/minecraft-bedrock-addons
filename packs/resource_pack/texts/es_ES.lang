@@ -10,3 +10,7 @@ tile.pelagos:thermal_crystal_node.name=Veta de Cristal Termal
 item.pelagos:sea_propulsor.name=Impulsor Manual
 item.pelagos:habitat_builder.name=Constructor de Hábitat
 tile.pelagos:airlock_hatch.name=Escotilla Estanca
+item.pelagos:titanium.name=Titanio
+item.pelagos:silver.name=Plata
+item.pelagos:lead.name=Plomo
+item.pelagos:lithium.name=Litio

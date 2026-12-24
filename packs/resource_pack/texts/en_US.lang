@@ -10,3 +10,7 @@ tile.pelagos:thermal_crystal_node.name=Thermal Crystal Cluster
 item.pelagos:sea_propulsor.name=PELAGOS Sea Propulsor
 item.pelagos:habitat_builder.name=PELAGOS Habitat Builder
 tile.pelagos:airlock_hatch.name=PELAGOS Airlock Hatch
+item.pelagos:titanium.name=Titanium
+item.pelagos:silver.name=Silver
+item.pelagos:lead.name=Lead
+item.pelagos:lithium.name=Lithium

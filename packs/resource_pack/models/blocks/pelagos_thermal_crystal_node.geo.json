@@ -1,68 +1,151 @@
 {
-  "format_version": "1.21.0",
+  "format_version": "1.12.0",
   "minecraft:geometry": [
     {
       "description": {
         "identifier": "geometry.pelagos_thermal_crystal_node",
-        "texture_width": 16,
-        "texture_height": 16,
-        "visible_bounds_width": 1.5,
-        "visible_bounds_height": 1.5,
-        "visible_bounds_offset": [0, 0.5, 0]
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [0, 0.75, 0]
       },
       "bones": [
         {
-          "name": "cluster",
+          "name": "base_roca",
           "pivot": [0, 0, 0],
           "cubes": [
-            {
-              "origin": [-4.5, 0, -4.5],
-              "size": [9, 3, 9],
-              "uv": {
-                "north": { "uv": [0, 11], "uv_size": [16, 5] },
-                "east":  { "uv": [0, 11], "uv_size": [16, 5] },
-                "south": { "uv": [0, 11], "uv_size": [16, 5] },
-                "west":  { "uv": [0, 11], "uv_size": [16, 5] },
-                "up":    { "uv": [0, 11], "uv_size": [16, 5] },
-                "down":  { "uv": [0, 11], "uv_size": [16, 5] }
-              }
-            },
-            {
-              "origin": [-1.5, 3, -1.5],
-              "size": [3, 8, 3],
-              "uv": {
-                "north": { "uv": [0, 0], "uv_size": [16, 11] },
-                "east":  { "uv": [0, 0], "uv_size": [16, 11] },
-                "south": { "uv": [0, 0], "uv_size": [16, 11] },
-                "west":  { "uv": [0, 0], "uv_size": [16, 11] },
-                "up":    { "uv": [4, 0], "uv_size": [8, 4] },
-                "down":  { "uv": [4, 6], "uv_size": [8, 4] }
-              }
-            },
-            {
-              "origin": [-4, 2, -1.5],
-              "size": [2.5, 5.5, 2.5],
-              "uv": {
-                "north": { "uv": [0, 1], "uv_size": [16, 10] },
-                "east":  { "uv": [0, 1], "uv_size": [16, 10] },
-                "south": { "uv": [0, 1], "uv_size": [16, 10] },
-                "west":  { "uv": [0, 1], "uv_size": [16, 10] },
-                "up":    { "uv": [4, 0], "uv_size": [8, 4] },
-                "down":  { "uv": [4, 6], "uv_size": [8, 4] }
-              }
-            },
-            {
-              "origin": [1.5, 2, 0.5],
-              "size": [2.5, 6, 2.5],
-              "uv": {
-                "north": { "uv": [0, 1], "uv_size": [16, 10] },
-                "east":  { "uv": [0, 1], "uv_size": [16, 10] },
-                "south": { "uv": [0, 1], "uv_size": [16, 10] },
-                "west":  { "uv": [0, 1], "uv_size": [16, 10] },
-                "up":    { "uv": [4, 0], "uv_size": [8, 4] },
-                "down":  { "uv": [4, 6], "uv_size": [8, 4] }
-              }
-            }
+            { "origin": [-7, 0, -7], "size": [14, 2, 14], "uv": [0, 0] },
+            { "origin": [-4, 0, -8], "size": [8, 2, 1], "uv": [40, 23] },
+            { "origin": [-3, 0, 7], "size": [8, 2, 1], "uv": [40, 26] },
+            { "origin": [-8, 0, -3], "size": [1, 2, 6], "uv": [40, 29] },
+            { "origin": [7, 0, -4], "size": [1, 2, 6], "uv": [0, 34] },
+            { "origin": [-5, 2, -5], "size": [10, 2, 10], "uv": [0, 16] },
+            { "origin": [-6.5, 1.8, -1.5], "size": [6, 2, 4], "uv": [0, 28] },
+            { "origin": [0.5, 1.6, -2.5], "size": [6, 2, 4], "uv": [20, 28] },
+            { "origin": [-3, 4, -3], "size": [6, 1, 6], "uv": [40, 16] }
+          ]
+        },
+        {
+          "name": "roca_esquirla_1",
+          "parent": "base_roca",
+          "pivot": [-5, 2, 4],
+          "rotation": [18, 25, -22],
+          "cubes": [
+            { "origin": [-6.5, 1.5, 2.5], "size": [3, 2, 3], "uv": [16, 34] }
+          ]
+        },
+        {
+          "name": "roca_esquirla_2",
+          "parent": "base_roca",
+          "pivot": [5, 2, -4],
+          "rotation": [-20, -15, 20],
+          "cubes": [
+            { "origin": [3.5, 1.5, -5.5], "size": [3, 2, 3], "uv": [28, 34] }
+          ]
+        },
+        {
+          "name": "roca_esquirla_3",
+          "parent": "base_roca",
+          "pivot": [4.5, 2, 4.5],
+          "rotation": [15, 40, 15],
+          "cubes": [
+            { "origin": [3.5, 1.5, 3.5], "size": [2, 2, 2], "uv": [56, 0] }
+          ]
+        },
+        {
+          "name": "vetas_minerales",
+          "parent": "base_roca",
+          "pivot": [0, 2, 0],
+          "cubes": [
+            { "origin": [-6, 2, 5.2], "size": [2, 1, 1], "uv": [56, 4] },
+            { "origin": [-3, 2, -6.2], "size": [2, 1, 1], "uv": [56, 6] },
+            { "origin": [1.5, 2, 5.3], "size": [2, 1, 1], "uv": [56, 8] },
+            { "origin": [5.2, 2, -2], "size": [1, 1, 2], "uv": [56, 12] }
+          ]
+        },
+        {
+          "name": "cristal_grande",
+          "parent": "base_roca",
+          "pivot": [-1.5, 3, -1.5],
+          "rotation": [-6, 14, -7],
+          "cubes": [
+            { "origin": [-3, 2.5, -3], "size": [3, 10, 3], "uv": [16, 39] },
+            { "origin": [-3.5, 2.2, -2.5], "size": [4, 7, 2], "uv": [40, 39] },
+            { "origin": [-2.5, 2.3, -3.5], "size": [2, 8, 4], "uv": [28, 39] },
+            { "origin": [-2.5, 12.5, -2.5], "size": [2, 3, 2], "uv": [52, 39] },
+            { "origin": [-2, 15.5, -2], "size": [1, 2, 1], "uv": [60, 39] }
+          ]
+        },
+        {
+          "name": "cristal_mediano",
+          "parent": "base_roca",
+          "pivot": [2, 3, -1.8],
+          "rotation": [-13, 22, 18],
+          "cubes": [
+            { "origin": [0.5, 2.5, -3.3], "size": [3, 7, 3], "uv": [0, 42] },
+            { "origin": [1, 2.2, -3.8], "size": [2, 5, 4], "uv": [0, 52] },
+            { "origin": [1, 9.5, -2.8], "size": [2, 2, 2], "uv": [52, 44] },
+            { "origin": [1.5, 11.5, -2.3], "size": [1, 2, 1], "uv": [60, 42] }
+          ]
+        },
+        {
+          "name": "cristal_pequeno",
+          "parent": "base_roca",
+          "pivot": [-2.5, 3, 2],
+          "rotation": [16, -18, -20],
+          "cubes": [
+            { "origin": [-3.5, 2.5, 1], "size": [2, 6, 2], "uv": [12, 52] },
+            { "origin": [-4, 2.2, 1.5], "size": [3, 4, 1], "uv": [20, 52] },
+            { "origin": [-3, 8.5, 1.5], "size": [1, 2, 1], "uv": [60, 45] }
+          ]
+        },
+        {
+          "name": "cristal_chico",
+          "parent": "base_roca",
+          "pivot": [2.5, 3, 2.5],
+          "rotation": [18, -24, 16],
+          "cubes": [
+            { "origin": [1.5, 2.5, 1.5], "size": [2, 4, 2], "uv": [28, 51] },
+            { "origin": [1, 2.2, 2], "size": [3, 2, 1], "uv": [20, 57] },
+            { "origin": [2, 6.5, 2], "size": [1, 2, 1], "uv": [60, 48] }
+          ]
+        },
+        {
+          "name": "aguja_trasera",
+          "parent": "base_roca",
+          "pivot": [-3.5, 3, -3],
+          "rotation": [-28, 35, -30],
+          "cubes": [
+            { "origin": [-4.5, 2.5, -4], "size": [2, 5, 2], "uv": [36, 51] },
+            { "origin": [-4, 7.5, -3.5], "size": [1, 2, 1], "uv": [60, 51] }
+          ]
+        },
+        {
+          "name": "aguja_frontal",
+          "parent": "base_roca",
+          "pivot": [-0.2, 3.5, 3.2],
+          "rotation": [32, 8, -5],
+          "cubes": [
+            { "origin": [-0.7, 3, 2.7], "size": [1, 4, 1], "uv": [44, 48] }
+          ]
+        },
+        {
+          "name": "aguja_lateral_der",
+          "parent": "base_roca",
+          "pivot": [4, 2.8, 0.2],
+          "rotation": [8, -12, 38],
+          "cubes": [
+            { "origin": [3.5, 2.3, -0.3], "size": [1, 5, 1], "uv": [48, 48] }
+          ]
+        },
+        {
+          "name": "aguja_lateral_izq",
+          "parent": "base_roca",
+          "pivot": [-4.5, 2.8, -0.3],
+          "rotation": [-6, 15, -36],
+          "cubes": [
+            { "origin": [-5, 2.3, -0.8], "size": [1, 4, 1], "uv": [52, 48] }
           ]
         }
       ]
