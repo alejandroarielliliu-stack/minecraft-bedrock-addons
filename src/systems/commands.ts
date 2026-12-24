@@ -234,7 +234,9 @@ export function registerPelagosCommands(
             "§3══════ PELAGOS — Telemetría ══════",
             `§7Coordenada Y: §f${submersion.currentY} §7| Profundidad: §b${submersion.depthMeters}m`,
             `§7Zona: ${zoneLabel} §7| Sumergido: §f${submersion.isUnderwater ? "Sí" : "No"}${submersion.isInBubbleColumn ? " §b(Burbujas)" : ""}`,
-            `§7Oxígeno: §b${Math.ceil(o2.currentOxygenSeconds)}/${Math.round(o2.maxOxygenSeconds)}s`,
+            gear.equippedTank
+              ? `§7Oxígeno: §bTanque ${Math.ceil(o2.currentOxygenSeconds)}/${Math.round(o2.maxOxygenSeconds)}s §7+ §f${o2.vanillaReserveSeconds}s burbujas vanilla`
+              : `§7Oxígeno: §f${o2.vanillaReserveSeconds}s burbujas vanilla §8(sin tanque)`,
             `§7Equipo: §fTanque=${gear.equippedTank ? "§aMk1 (Equipado)" : gear.hasUnequippedTankInInventory ? "§eEn inventario" : "§cNo"} §7| Aletas=${gear.equippedFins ? "§aSí" : "§cNo"}`,
             `§7Presión: §fProtección Tier ${gear.protectionTier} §7| Sobrepasada: ${pressure.isOverpressured ? "§cSÍ" : "§aNO"}`,
             `§7Hábitat: §f${insideBase ? "§aDentro de base" : "§7Exterior"} §7(Bases activas: §f${baseBuilderSystem.getBaseCount()}§7)`,
@@ -270,7 +272,9 @@ export function registerPelagosCommands(
 
         const state = oxygenSystem.refillPlayer(entity);
         entity.sendMessage(
-          `§3[PELAGOS]§r Oxígeno recargado al máximo (§b${Math.round(state.maxOxygenSeconds)}s§r).`
+          state.maxOxygenSeconds > 0
+            ? `§3[PELAGOS]§r Tanque Mk1 recargado al máximo (§b${Math.round(state.maxOxygenSeconds)}s§r + ${state.vanillaReserveSeconds}s burbujas vanilla).`
+            : "§3[PELAGOS]§r No llevas tanque equipado (usa tus 10 burbujas vanilla o equipa el Tanque Mk1)."
         );
       });
 

@@ -46,7 +46,8 @@ export interface PropulsorConfig extends BaseGearConfig {
 export type AnyGearConfig = OxygenTankConfig | FinsConfig | PropulsorConfig;
 
 export const PELAGOS_NAMESPACE = "pelagos";
-export const BASE_LUNG_OXYGEN_SECONDS = 45;
+/** Reserva pulmonar nativa de Minecraft Bedrock (10 burbujas vanilla = 15 s). */
+export const BASE_LUNG_OXYGEN_SECONDS = 15;
 
 export const OXYGEN_TANK_MK1_ITEM_ID = "pelagos:oxygen_tank_mk1";
 export const FINS_BASIC_ITEM_ID = "pelagos:fins_basic";
@@ -63,7 +64,7 @@ export const OXYGEN_TANKS: readonly OxygenTankConfig[] = [
     category: "oxygen_tank",
     slot: "chest",
     tier: 1,
-    bonusOxygenSeconds: 45, // 45s base + 45s = 90s (duplica el oxígeno)
+    bonusOxygenSeconds: 75, // 75s de tanque Mk1 + 15s burbujas vanilla = 90s totales
     pressureProtectionTier: 1, // Anula presión de Zona 2 (Y=41..25)
     swimSpeedPenalty: 1.0,
   },
