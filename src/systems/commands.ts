@@ -12,9 +12,13 @@ import {
 import {
   FINS_BASIC_ITEM_ID,
   FLARE_ITEM_ID,
+  HABITAT_BUILDER_ITEM_ID,
   OXYGEN_TANK_MK1_ITEM_ID,
+  SEA_PROPULSOR_ITEM_ID,
 } from "../config/gear.js";
+import { CORALLITE_TITANIUM_ITEM_ID, MARINE_KNIFE_ITEM_ID } from "../config/resources.js";
 import { getPlayerPelagosGear, getPlayerSubmersionInfo } from "../core/playerContext.js";
+import type { BaseBuilderSystem } from "./baseBuilder.js";
 import type { OxygenSystem } from "./oxygen.js";
 import type { PressureSystem } from "./pressure.js";
 
@@ -23,6 +27,9 @@ const TEST_ITEM_IDS = new Set<string>([
   OXYGEN_TANK_MK1_ITEM_ID,
   FINS_BASIC_ITEM_ID,
   FLARE_ITEM_ID,
+  MARINE_KNIFE_ITEM_ID,
+  SEA_PROPULSOR_ITEM_ID,
+  HABITAT_BUILDER_ITEM_ID,
 ]);
 
 function giveOrDropItem(player: Player, stack: ItemStack): void {
@@ -58,6 +65,12 @@ function equipSafely(player: Player, slot: EquipmentSlot, itemId: string): void 
   equippable.setEquipment(slot, new ItemStack(itemId, 1));
 }
 
+function giveBaseMaterials(player: Player): void {
+  giveOrDropItem(player, new ItemStack("minecraft:copper_ingot", 12));
+  giveOrDropItem(player, new ItemStack("minecraft:glass", 12));
+  giveOrDropItem(player, new ItemStack(CORALLITE_TITANIUM_ITEM_ID, 4));
+}
+
 function clearPelagosKit(player: Player): number {
   let removedCount = 0;
 
@@ -89,23 +102,24 @@ function clearPelagosKit(player: Player): number {
 
 /**
  * Registra los comandos de prueba rápida de PELAGOS en el evento `startup`:
- *  - `/pelagos:kit [equip|give|clear]`
+ *  - `/pelagos:kit [equip|give|base|clear]`
  *  - `/pelagos:status`
  *  - `/pelagos:refill`
  */
 export function registerPelagosCommands(
   startupEvent: StartupEvent,
   oxygenSystem: OxygenSystem,
-  pressureSystem: PressureSystem
+  pressureSystem: PressureSystem,
+  baseBuilderSystem: BaseBuilderSystem
 ): void {
   const { customCommandRegistry } = startupEvent;
 
-  customCommandRegistry.registerEnum(KIT_ACTION_ENUM, ["equip", "give", "clear"]);
+  customCommandRegistry.registerEnum(KIT_ACTION_ENUM, ["equip", "give", "base", "clear"]);
 
   customCommandRegistry.registerCommand(
     {
       name: "pelagos:kit",
-      description: "Entrega, equipa o retira el kit de prueba Mk1 de PELAGOS.",
+      description: "Entrega, equipa o retira el kit de prueba completo de PELAGOS.",
       permissionLevel: CommandPermissionLevel.Any,
       cheatsRequired: false,
       optionalParameters: [
@@ -140,12 +154,26 @@ export function registerPelagosCommands(
           return;
         }
 
+        if (action === "base") {
+          giveOrDropItem(entity, new ItemStack(HABITAT_BUILDER_ITEM_ID, 1));
+          giveOrDropItem(entity, new ItemStack(SEA_PROPULSOR_ITEM_ID, 1));
+          giveBaseMaterials(entity);
+          entity.sendMessage(
+            "§3[PELAGOS]§r Pack de Base entregado: §bConstructor de Hábitat§r, §bImpulsor Manual§r y materiales para 2 módulos (12 Cobre, 12 Vidrio, 4 Titanio Coralino)."
+          );
+          return;
+        }
+
         if (action === "give") {
           giveOrDropItem(entity, new ItemStack(OXYGEN_TANK_MK1_ITEM_ID, 1));
           giveOrDropItem(entity, new ItemStack(FINS_BASIC_ITEM_ID, 1));
+          giveOrDropItem(entity, new ItemStack(MARINE_KNIFE_ITEM_ID, 1));
+          giveOrDropItem(entity, new ItemStack(SEA_PROPULSOR_ITEM_ID, 1));
+          giveOrDropItem(entity, new ItemStack(HABITAT_BUILDER_ITEM_ID, 1));
           giveOrDropItem(entity, new ItemStack(FLARE_ITEM_ID, 16));
+          giveBaseMaterials(entity);
           entity.sendMessage(
-            "§3[PELAGOS]§r Kit Mk1 añadido al inventario: §bTanque O2 Mk1§r, §bAletas Básicas§r y §e16x Bengalas§r. Equipa tanque y aletas tocándolos."
+            "§3[PELAGOS]§r Kit completo añadido al inventario (equipo Mk1, Impulsor, Constructor, Bengalas y materiales para 2 bases)."
           );
           return;
         }
@@ -153,11 +181,15 @@ export function registerPelagosCommands(
         // Acción por defecto: "equip"
         equipSafely(entity, EquipmentSlot.Chest, OXYGEN_TANK_MK1_ITEM_ID);
         equipSafely(entity, EquipmentSlot.Feet, FINS_BASIC_ITEM_ID);
+        giveOrDropItem(entity, new ItemStack(MARINE_KNIFE_ITEM_ID, 1));
+        giveOrDropItem(entity, new ItemStack(SEA_PROPULSOR_ITEM_ID, 1));
+        giveOrDropItem(entity, new ItemStack(HABITAT_BUILDER_ITEM_ID, 1));
         giveOrDropItem(entity, new ItemStack(FLARE_ITEM_ID, 16));
+        giveBaseMaterials(entity);
         oxygenSystem.refillPlayer(entity);
 
         entity.sendMessage(
-          "§3[PELAGOS]§r Kit Mk1 equipado: §bTanque O2 Mk1§r (90s O2 + protección Zona 2), §bAletas Básicas§r y §e16x Bengalas§r. Usa §e/pelagos:kit clear§r para probar sin equipo."
+          "§3[PELAGOS]§r Kit completo equipado: §bTanque O2 Mk1§r, §bAletas§r, §bCuchillo§r, §bImpulsor Manual§r, §bConstructor de Hábitat§r, §e16× Bengalas§r y materiales para 2 bases. Usa §e/pelagos:kit clear§r para probar sin equipo."
         );
       });
 
@@ -168,7 +200,7 @@ export function registerPelagosCommands(
   customCommandRegistry.registerCommand(
     {
       name: "pelagos:status",
-      description: "Muestra telemetría de profundidad, oxígeno, presión y niebla activa.",
+      description: "Muestra telemetría de profundidad, oxígeno, presión, niebla y hábitats.",
       permissionLevel: CommandPermissionLevel.Any,
       cheatsRequired: false,
     },
@@ -190,9 +222,12 @@ export function registerPelagosCommands(
         const gear = getPlayerPelagosGear(entity);
         const o2 = oxygenSystem.getPlayerState(entity);
         const pressure = pressureSystem.getPlayerStatus(entity);
-        const zoneLabel = submersion.zone
-          ? `${submersion.zone.hudColor}${submersion.zone.displayName}`
-          : "§aSuperficie / Aire";
+        const insideBase = baseBuilderSystem.isPlayerInsideBase(entity);
+        const zoneLabel = insideBase
+          ? "§3⌂ Hábitat Presurizado"
+          : submersion.zone
+            ? `${submersion.zone.hudColor}${submersion.zone.displayName}`
+            : "§aSuperficie / Aire";
 
         entity.sendMessage(
           [
@@ -202,6 +237,7 @@ export function registerPelagosCommands(
             `§7Oxígeno: §b${Math.ceil(o2.currentOxygenSeconds)}/${Math.round(o2.maxOxygenSeconds)}s`,
             `§7Equipo: §fTanque=${gear.equippedTank ? "§aMk1 (Equipado)" : gear.hasUnequippedTankInInventory ? "§eEn inventario" : "§cNo"} §7| Aletas=${gear.equippedFins ? "§aSí" : "§cNo"}`,
             `§7Presión: §fProtección Tier ${gear.protectionTier} §7| Sobrepasada: ${pressure.isOverpressured ? "§cSÍ" : "§aNO"}`,
+            `§7Hábitat: §f${insideBase ? "§aDentro de base" : "§7Exterior"} §7(Bases activas: §f${baseBuilderSystem.getBaseCount()}§7)`,
             `§7Niebla activa: §f${pressure.activeFogId ?? "vanilla"}`,
           ].join("\n")
         );

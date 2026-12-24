@@ -10,6 +10,7 @@ import {
   getPlayerSubmersionInfo,
   isSurvivalLikeGameMode,
 } from "../core/playerContext.js";
+import type { BaseBuilderSystem } from "./baseBuilder.js";
 
 export const PELAGOS_FOG_TAG = "pelagos:depth_fog";
 
@@ -17,6 +18,7 @@ export interface PlayerPressureStatus {
   readonly playerId: string;
   readonly currentY: number;
   readonly isUnderwater: boolean;
+  readonly isInsideBase: boolean;
   readonly zone: DepthZoneConfig | undefined;
   readonly protectionTier: number;
   readonly isOverpressured: boolean;
@@ -32,6 +34,7 @@ export interface PressureSystemOptions {
 interface PlayerPressureRuntime {
   lastZoneId: DepthZoneId | undefined;
   lastProtectionTier: number;
+  wasInsideBase: boolean;
   activeFogId: string | undefined;
   submergedSeconds: number;
   secondsSinceLastDamage: number;
@@ -49,14 +52,20 @@ const DEFAULT_OPTIONS: PressureSystemOptions = {
  *  - Zona 1 (Y=62..42): segura, niebla turquesa clara.
  *  - Zona 2 (Y=41..25): presión Tier 1 (requiere `pelagos:oxygen_tank_mk1`), niebla índigo.
  *  - Presión Crítica (Y<=24): daño letal rápido, alarma y niebla abisal.
+ *  - Interior de Hábitat Submarino: anula la presión y limpia la niebla submarina.
  */
 export class PressureSystem {
   private readonly options: PressureSystemOptions;
+  private readonly baseBuilderSystem: BaseBuilderSystem | undefined;
   private readonly runtimes = new Map<string, PlayerPressureRuntime>();
   private runHandle: number | undefined;
 
-  constructor(options: Partial<PressureSystemOptions> = {}) {
+  constructor(
+    options: Partial<PressureSystemOptions> = {},
+    baseBuilderSystem?: BaseBuilderSystem
+  ) {
     this.options = { ...DEFAULT_OPTIONS, ...options };
+    this.baseBuilderSystem = baseBuilderSystem;
   }
 
   public init(): void {
@@ -78,17 +87,19 @@ export class PressureSystem {
   }
 
   public evaluatePlayer(player: Player, protectionTier = 0): PlayerPressureStatus {
+    const isInsideBase = this.baseBuilderSystem?.isPlayerInsideBase(player) !== undefined;
     const submersion = getPlayerSubmersionInfo(player);
-    const zone = submersion.isUnderwater ? submersion.zone : undefined;
+    const zone = !isInsideBase && submersion.isUnderwater ? submersion.zone : undefined;
     const isInLethalAbyss =
-      submersion.isUnderwater && submersion.currentY <= CRITICAL_PRESSURE_MAX_Y;
-    const isOverpressured = zone !== undefined && zone.pressureTier > protectionTier;
+      !isInsideBase && submersion.isUnderwater && submersion.currentY <= CRITICAL_PRESSURE_MAX_Y;
+    const isOverpressured = !isInsideBase && zone !== undefined && zone.pressureTier > protectionTier;
     const runtime = this.runtimes.get(player.id);
 
     return {
       playerId: player.id,
       currentY: submersion.currentY,
       isUnderwater: submersion.isUnderwater,
+      isInsideBase,
       zone,
       protectionTier,
       isOverpressured,
@@ -139,6 +150,7 @@ export class PressureSystem {
       runtime = {
         lastZoneId: undefined,
         lastProtectionTier: 0,
+        wasInsideBase: false,
         activeFogId: undefined,
         submergedSeconds: 0,
         secondsSinceLastDamage: 0,
@@ -147,6 +159,7 @@ export class PressureSystem {
           playerId: player.id,
           currentY,
           isUnderwater: false,
+          isInsideBase: false,
           zone: getDepthZoneForY(currentY),
           protectionTier: 0,
           isOverpressured: false,
@@ -195,6 +208,42 @@ export class PressureSystem {
       const submersion = getPlayerSubmersionInfo(player);
       const gear = getPlayerPelagosGear(player);
       const survivalLike = isSurvivalLikeGameMode(player);
+      const isInsideBase = this.baseBuilderSystem?.isPlayerInsideBase(player) !== undefined;
+
+      if (isInsideBase) {
+        runtime.submergedSeconds = 0;
+        runtime.secondsSinceLastDamage = 0;
+        runtime.secondsSinceLastWarning = 0;
+        this.syncFog(player, runtime, undefined);
+
+        if (!runtime.wasInsideBase) {
+          player.onScreenDisplay.setTitle(" ", {
+            subtitle: "§3⌂ Hábitat Presurizado — Zona segura",
+            fadeInDuration: 3,
+            stayDuration: 30,
+            fadeOutDuration: 12,
+          });
+          this.safePlaySound(player, "note.chime", 0.35, 1.15);
+        }
+
+        runtime.wasInsideBase = true;
+        runtime.lastZoneId = undefined;
+        runtime.lastProtectionTier = gear.protectionTier;
+        runtime.lastStatus = {
+          playerId: player.id,
+          currentY: submersion.currentY,
+          isUnderwater: false,
+          isInsideBase: true,
+          zone: undefined,
+          protectionTier: gear.protectionTier,
+          isOverpressured: false,
+          isInLethalAbyss: false,
+          activeFogId: runtime.activeFogId,
+        };
+        continue;
+      }
+
+      runtime.wasInsideBase = false;
 
       if (submersion.isUnderwater) {
         runtime.submergedSeconds += dtSeconds;
@@ -291,6 +340,7 @@ export class PressureSystem {
         playerId: player.id,
         currentY: submersion.currentY,
         isUnderwater: submersion.isUnderwater,
+        isInsideBase: false,
         zone,
         protectionTier: gear.protectionTier,
         isOverpressured,

@@ -5,6 +5,7 @@ export type BaseModuleCategory = "corridor" | "room" | "access" | "power" | "uti
 export interface ModuleResourceCost {
   /** Identificador de ítem en Bedrock (vanilla o custom). */
   readonly itemId: string;
+  readonly displayName: string;
   readonly amount: number;
 }
 
@@ -21,11 +22,11 @@ export interface BaseModuleConfig {
   readonly description: string;
   readonly category: BaseModuleCategory;
   /**
-   * Identificador de la estructura en `packs/behavior_pack/structures/`.
-   * Ejemplo: `pelagos:base_corridor_i` -> `structures/pelagos/base_corridor_i.mcstructure`
+   * Identificador futuro de plantilla `.mcstructure` en `packs/behavior_pack/structures/`.
+   * En Hito 2 Parte 2 se construye con un módulo modular de cobre + vidrio fácil de reemplazar.
    */
   readonly structureId: string;
-  /** Dimensiones aproximadas en bloques para validar espacio libre. */
+  /** Dimensiones exteriores en bloques para validar espacio libre. */
   readonly dimensions: ModuleDimensions;
   /** Cambio en la integridad estructural del casco al instalar este módulo. */
   readonly hullIntegrityDelta: number;
@@ -41,72 +42,27 @@ export interface BaseModuleConfig {
   readonly uiIconPath?: string;
 }
 
+export const HABITAT_CORE_MODULE_ID = "habitat_core";
+
 export const BASE_MODULES: readonly BaseModuleConfig[] = [
   {
-    id: "corridor_i",
-    displayName: "Compartimento Tubular",
-    description: "Módulo básico presurizado para conectar secciones de la base.",
-    category: "corridor",
-    structureId: "pelagos:base_corridor_i",
-    dimensions: { width: 5, height: 5, length: 7 },
-    hullIntegrityDelta: -1.0,
-    powerDelta: -0.5,
-    providesOxygen: true,
-    allowedZones: ["zone_1_shallows", "zone_2_twilight"],
-    costs: [
-      { itemId: "minecraft:copper_ingot", amount: 4 },
-      { itemId: "minecraft:glass", amount: 2 },
-    ],
-  },
-  {
-    id: "hatch",
-    displayName: "Escotilla Estanca",
-    description: "Entrada hermética para acceder a la base desde el exterior.",
-    category: "access",
-    structureId: "pelagos:base_hatch",
-    dimensions: { width: 3, height: 3, length: 2 },
-    hullIntegrityDelta: -0.5,
-    powerDelta: 0,
-    providesOxygen: false,
-    allowedZones: ["zone_1_shallows", "zone_2_twilight"],
-    costs: [
-      { itemId: "minecraft:copper_ingot", amount: 2 },
-      { itemId: "minecraft:iron_ingot", amount: 2 },
-    ],
-  },
-  {
-    id: "multipurpose_room",
-    displayName: "Módulo Hábitat Central",
-    description: "Cámara principal amplia para almacenamiento, fabricación y recarga de O2.",
+    id: HABITAT_CORE_MODULE_ID,
+    displayName: "Módulo Hábitat Submarino (5×5×5)",
+    description:
+      "Cámara estanca de cobre y vidrio con interior seco, iluminación y escotilla hermética. Recarga O2 y anula la presión de Zona 2.",
     category: "room",
-    structureId: "pelagos:base_multipurpose_room",
-    dimensions: { width: 7, height: 5, length: 7 },
-    hullIntegrityDelta: -2.0,
-    powerDelta: -1.0,
+    structureId: "pelagos:base_habitat_core",
+    dimensions: { width: 5, height: 5, length: 5 },
+    hullIntegrityDelta: 0,
+    powerDelta: 0,
     providesOxygen: true,
     allowedZones: ["zone_1_shallows", "zone_2_twilight"],
     costs: [
-      { itemId: "minecraft:copper_ingot", amount: 8 },
-      { itemId: "minecraft:iron_ingot", amount: 6 },
-      { itemId: "minecraft:glass", amount: 6 },
+      { itemId: "minecraft:copper_ingot", displayName: "Lingote de cobre", amount: 6 },
+      { itemId: "minecraft:glass", displayName: "Vidrio", amount: 6 },
+      { itemId: "pelagos:corallite_titanium", displayName: "Titanio Coralino", amount: 2 },
     ],
-  },
-  {
-    id: "solar_panel",
-    displayName: "Colector Solar Marino",
-    description: "Genera energía constante en Zona 1 cerca de la superficie.",
-    category: "power",
-    structureId: "pelagos:base_solar_panel",
-    dimensions: { width: 3, height: 2, length: 3 },
-    hullIntegrityDelta: 0,
-    powerDelta: 5.0,
-    providesOxygen: false,
-    allowedZones: ["zone_1_shallows"],
-    costs: [
-      { itemId: "minecraft:copper_ingot", amount: 4 },
-      { itemId: "minecraft:quartz", amount: 2 },
-      { itemId: "minecraft:glass", amount: 2 },
-    ],
+    uiIconPath: "textures/blocks/pelagos_airlock_hatch",
   },
 ] as const;
 

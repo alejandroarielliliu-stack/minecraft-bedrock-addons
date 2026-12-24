@@ -1,0 +1,24 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pelagos:habitat_builder",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "pelagos_habitat_builder",
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:cooldown": {
+        "category": "pelagos_builder",
+        "duration": 0.5
+      },
+      "pelagos:habitat_builder_behavior": {},
+      "minecraft:display_name": {
+        "value": "item.pelagos:habitat_builder.name"
+      }
+    }
+  }
+}

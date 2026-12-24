@@ -4,10 +4,11 @@ dist/
 packs/behavior_pack/scripts/*.js
 packs/behavior_pack/scripts/*.js.map
 
-# Empaquetados locales
+# Empaquetados locales y recursos crudos
 *.mcaddon
 *.mcpack
 *.mcworld
+raw_sprites/
 
 # Logs y temporales
 npm-debug.log*

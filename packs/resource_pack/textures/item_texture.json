@@ -10,6 +10,21 @@
     },
     "pelagos_flare": {
       "textures": "textures/items/pelagos_flare"
+    },
+    "pelagos_marine_knife": {
+      "textures": "textures/items/pelagos_marine_knife"
+    },
+    "pelagos_corallite_titanium": {
+      "textures": "textures/items/pelagos_corallite_titanium"
+    },
+    "pelagos_thermal_crystal": {
+      "textures": "textures/items/pelagos_thermal_crystal"
+    },
+    "pelagos_sea_propulsor": {
+      "textures": "textures/items/pelagos_sea_propulsor"
+    },
+    "pelagos_habitat_builder": {
+      "textures": "textures/items/pelagos_habitat_builder"
     }
   }
 }

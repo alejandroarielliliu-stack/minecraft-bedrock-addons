@@ -2,5 +2,14 @@
   "format_version": [1, 1, 0],
   "pelagos:flare": {
     "sound": "glass"
+  },
+  "pelagos:marine_nodule": {
+    "sound": "stone"
+  },
+  "pelagos:thermal_crystal_node": {
+    "sound": "glass"
+  },
+  "pelagos:airlock_hatch": {
+    "sound": "copper"
   }
 }

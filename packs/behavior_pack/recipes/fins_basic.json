@@ -6,17 +6,17 @@
     },
     "tags": ["crafting_table"],
     "pattern": [
-      "C C",
+      "L L",
       "K K",
       "K K"
     ],
     "key": {
-      "C": { "item": "minecraft:copper_ingot" },
+      "L": { "item": "minecraft:leather" },
       "K": { "item": "minecraft:dried_kelp" }
     },
     "unlock": [
       { "item": "minecraft:dried_kelp" },
-      { "item": "minecraft:copper_ingot" }
+      { "item": "minecraft:leather" }
     ],
     "result": {
       "item": "pelagos:fins_basic",

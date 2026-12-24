@@ -51,6 +51,9 @@ export const BASE_LUNG_OXYGEN_SECONDS = 45;
 export const OXYGEN_TANK_MK1_ITEM_ID = "pelagos:oxygen_tank_mk1";
 export const FINS_BASIC_ITEM_ID = "pelagos:fins_basic";
 export const FLARE_ITEM_ID = "pelagos:flare";
+export const SEA_PROPULSOR_ITEM_ID = "pelagos:sea_propulsor";
+export const HABITAT_BUILDER_ITEM_ID = "pelagos:habitat_builder";
+export const AIRLOCK_HATCH_BLOCK_ID = "pelagos:airlock_hatch";
 
 export const OXYGEN_TANKS: readonly OxygenTankConfig[] = [
   {
@@ -79,16 +82,16 @@ export const SWIM_FINS: readonly FinsConfig[] = [
   },
 ] as const;
 
-/** Reservado para Hito 2 (datos base alineados al namespace `pelagos:`). */
+/** Impulsor submarino manual activo en Hito 2. */
 export const PROPULSORS: readonly PropulsorConfig[] = [
   {
-    itemId: "pelagos:hydro_glider_mk1",
-    displayName: "Impulsor Hidrodinámico Mk1",
+    itemId: SEA_PROPULSOR_ITEM_ID,
+    displayName: "Impulsor Manual",
     category: "propulsor",
     slot: "mainhand",
     tier: 1,
-    thrustPower: 0.45,
-    maxBatterySeconds: 180,
+    thrustPower: 0.62,
+    maxBatterySeconds: 240,
     batteryDrainPerSecond: 1.0,
     hasHeadlight: false,
   },

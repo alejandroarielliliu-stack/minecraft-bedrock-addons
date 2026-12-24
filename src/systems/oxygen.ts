@@ -19,10 +19,12 @@ import {
   getPlayerSubmersionInfo,
   isSurvivalLikeGameMode,
 } from "../core/playerContext.js";
+import type { BaseBuilderSystem } from "./baseBuilder.js";
 import type { PlayerPressureStatus, PressureSystem } from "./pressure.js";
 
 const OXYGEN_DYNAMIC_PROP = "pelagos:oxygen_v1";
 const SURFACE_RECHARGE_PER_SECOND = 30;
+const BASE_RECHARGE_PER_SECOND = 35;
 const BUBBLE_RECHARGE_PER_SECOND = 25;
 const HYPOXIA_DAMAGE_INTERVAL_SECONDS = 1.0;
 const HYPOXIA_DAMAGE_AMOUNT = 2;
@@ -66,12 +68,18 @@ const DEFAULT_OPTIONS: OxygenSystemOptions = {
 export class OxygenSystem {
   private readonly options: OxygenSystemOptions;
   private readonly pressureSystem: PressureSystem | undefined;
+  private readonly baseBuilderSystem: BaseBuilderSystem | undefined;
   private readonly states = new Map<string, PlayerOxygenRuntime>();
   private runHandle: number | undefined;
 
-  constructor(options: Partial<OxygenSystemOptions> = {}, pressureSystem?: PressureSystem) {
+  constructor(
+    options: Partial<OxygenSystemOptions> = {},
+    pressureSystem?: PressureSystem,
+    baseBuilderSystem?: BaseBuilderSystem
+  ) {
     this.options = { ...DEFAULT_OPTIONS, ...options };
     this.pressureSystem = pressureSystem;
+    this.baseBuilderSystem = baseBuilderSystem;
   }
 
   public init(): void {
@@ -205,6 +213,7 @@ export class OxygenSystem {
       const submersion = getPlayerSubmersionInfo(player);
       const gear = getPlayerPelagosGear(player);
       const survivalLike = isSurvivalLikeGameMode(player);
+      const isInsideBase = this.baseBuilderSystem?.isPlayerInsideBase(player) !== undefined;
 
       // 1. Actualizar capacidad de oxígeno por Tanque Mk1 equipado
       const previousMax = runtime.maxOxygenSeconds;
@@ -213,26 +222,34 @@ export class OxygenSystem {
       runtime.equippedFins = gear.equippedFins;
       runtime.maxOxygenSeconds = newMax;
 
-      if (newMax > previousMax && (!submersion.isHeadInWater || submersion.isInBubbleColumn)) {
-        // Al equipar tanque fuera del agua o en burbujas, rellenar inmediatamente la capacidad extra
+      if (
+        newMax > previousMax &&
+        (isInsideBase || !submersion.isHeadInWater || submersion.isInBubbleColumn)
+      ) {
+        // Al equipar tanque en superficie, base o burbujas, rellenar inmediatamente la capacidad extra
         runtime.currentOxygenSeconds = newMax;
       } else if (runtime.currentOxygenSeconds > newMax) {
         runtime.currentOxygenSeconds = newMax;
       }
 
-      runtime.isSubmerged = submersion.isUnderwater;
-      runtime.isInBubbles = submersion.isInBubbleColumn;
+      runtime.isSubmerged = !isInsideBase && submersion.isUnderwater;
+      runtime.isInBubbles = !isInsideBase && submersion.isInBubbleColumn;
 
       // 2. Aplicar velocidad de nado de las Aletas (`pelagos:fins_basic`)
       this.updateFinsMovement(player, runtime, submersion, gear);
 
       // 3. Aviso útil no invasivo si lleva el Tanque Mk1 en inventario pero no en el pecho
-      if (submersion.isUnderwater && gear.hasUnequippedTankInInventory && !runtime.unequippedTankHinted) {
+      if (
+        !isInsideBase &&
+        submersion.isUnderwater &&
+        gear.hasUnequippedTankInInventory &&
+        !runtime.unequippedTankHinted
+      ) {
         runtime.unequippedTankHinted = true;
         player.sendMessage(
           "§3[PELAGOS]§r Llevas el §bTanque de O2 Mk1§r en tu inventario. Tócalo/úsalo para equiparlo en el pecho (90s de O2 + protección de Zona 2)."
         );
-      } else if (!submersion.isUnderwater) {
+      } else if (isInsideBase || !submersion.isUnderwater) {
         runtime.unequippedTankHinted = false;
       }
 
@@ -249,6 +266,18 @@ export class OxygenSystem {
         runtime.currentOxygenSeconds = runtime.maxOxygenSeconds;
         runtime.hypoxiaAccumulatorSeconds = 0;
         runtime.lowOxygenWarned = false;
+        this.removeManagedWaterBreathing(player, runtime);
+      } else if (isInsideBase) {
+        // Interior de Hábitat Submarino: recarga rápida de O2
+        isRecharging = runtime.currentOxygenSeconds < runtime.maxOxygenSeconds;
+        runtime.currentOxygenSeconds = Math.min(
+          runtime.maxOxygenSeconds,
+          runtime.currentOxygenSeconds + BASE_RECHARGE_PER_SECOND * dtSeconds
+        );
+        runtime.hypoxiaAccumulatorSeconds = 0;
+        if (runtime.currentOxygenSeconds > 20) {
+          runtime.lowOxygenWarned = false;
+        }
         this.removeManagedWaterBreathing(player, runtime);
       } else if (submersion.isInBubbleColumn) {
         // Recarga rápida bajo el agua en columnas de burbujas (soul sand / magma)
@@ -348,7 +377,8 @@ export class OxygenSystem {
         pressureStatus,
         survivalLike,
         hasVanillaWaterBreathing,
-        isRecharging
+        isRecharging,
+        isInsideBase
       );
     }
   }
@@ -454,10 +484,11 @@ export class OxygenSystem {
     pressureStatus: PlayerPressureStatus | undefined,
     survivalLike: boolean,
     hasVanillaWaterBreathing: boolean,
-    isRecharging: boolean
+    isRecharging: boolean,
+    isInsideBase: boolean
   ): void {
     const shouldShowHud =
-      submersion.isUnderwater ||
+      (!isInsideBase && submersion.isUnderwater) ||
       (survivalLike && runtime.currentOxygenSeconds < runtime.maxOxygenSeconds);
 
     if (!shouldShowHud) {
@@ -485,6 +516,15 @@ export class OxygenSystem {
     const oxygenText = hasVanillaWaterBreathing
       ? `§bO2 ${bar} §b∞${tankBadge}${finsBadge}`
       : `§bO2 ${bar} §f${currentRounded}/${maxRounded}s${tankBadge}${finsBadge}`;
+
+    if (isInsideBase) {
+      try {
+        player.onScreenDisplay.setActionBar(`${oxygenText} §7| §3⌂ Hábitat §a↑ O2`);
+      } catch {
+        // Ignorar
+      }
+      return;
+    }
 
     if (!submersion.isUnderwater) {
       try {

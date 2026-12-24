@@ -7,15 +7,17 @@
     "tags": ["crafting_table"],
     "pattern": [
       "CGC",
-      "CIC",
-      "C C"
+      "TIT",
+      "CTC"
     ],
     "key": {
       "C": { "item": "minecraft:copper_ingot" },
       "G": { "item": "minecraft:glass" },
-      "I": { "item": "minecraft:iron_ingot" }
+      "I": { "item": "minecraft:iron_ingot" },
+      "T": { "item": "pelagos:corallite_titanium" }
     },
     "unlock": [
+      { "item": "pelagos:corallite_titanium" },
       { "item": "minecraft:copper_ingot" }
     ],
     "result": {

@@ -1,0 +1,27 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "pelagos:flare_corallite_recipe"
+    },
+    "tags": ["crafting_table"],
+    "pattern": [
+      " T ",
+      "CPC",
+      " C "
+    ],
+    "key": {
+      "C": { "item": "minecraft:copper_ingot" },
+      "P": { "item": "minecraft:gunpowder" },
+      "T": { "item": "pelagos:corallite_titanium" }
+    },
+    "unlock": [
+      { "item": "pelagos:corallite_titanium" },
+      { "item": "minecraft:gunpowder" }
+    ],
+    "result": {
+      "item": "pelagos:flare",
+      "count": 3
+    }
+  }
+}

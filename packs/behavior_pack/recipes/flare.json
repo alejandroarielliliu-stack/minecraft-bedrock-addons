@@ -7,20 +7,22 @@
     "tags": ["crafting_table"],
     "pattern": [
       " G ",
-      "CTC",
+      "CPC",
       " C "
     ],
     "key": {
       "C": { "item": "minecraft:copper_ingot" },
-      "G": { "item": "minecraft:glass" },
-      "T": { "item": "minecraft:torch" }
+      "P": { "item": "minecraft:gunpowder" },
+      "G": { "item": "minecraft:glow_ink_sac" }
     },
     "unlock": [
-      { "item": "minecraft:copper_ingot" }
+      { "item": "minecraft:copper_ingot" },
+      { "item": "minecraft:glow_ink_sac" },
+      { "item": "minecraft:gunpowder" }
     ],
     "result": {
       "item": "pelagos:flare",
-      "count": 4
+      "count": 3
     }
   }
 }
