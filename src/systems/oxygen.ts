@@ -535,16 +535,16 @@ export class OxygenSystem {
 
     runtime.hudActive = true;
 
-    // Construir los 10 mini tanques sin códigos de color encima (`§r` para respetar el pixel art)
+    // Construir los 10 mini tanques con un prefijo fijo para hud_screen.json
     const tankGlyphs = hasTank
-      ? `§r${this.buildMiniTankGlyphs(runtime.currentOxygenSeconds, runtime.maxOxygenSeconds)}`
+      ? `MK1:${this.buildMiniTankGlyphs(runtime.currentOxygenSeconds, runtime.maxOxygenSeconds)}`
       : "";
 
     // Caso 1: Recargando tanque en Hábitat o Superficie
     if (!isUnderwaterOutsideBase && hasTank) {
       const locationBadge = isInsideBase ? "§3⌂ Hábitat §a↑" : "§a↑ Superficie";
       try {
-        player.onScreenDisplay.setActionBar(`${tankGlyphs} §7| ${locationBadge}`);
+        player.onScreenDisplay.setActionBar(`${tankGlyphs}${locationBadge}`);
       } catch {
         // Ignorar
       }
@@ -559,7 +559,7 @@ export class OxygenSystem {
     const modePrefix = survivalLike ? "" : "§7[Creativo] ";
 
     const line = hasTank
-      ? `${modePrefix}${tankGlyphs} §7| ${depthText} §7| ${statusText}`
+      ? `${tankGlyphs}${modePrefix}${depthText} §7| ${statusText}`
       : `${modePrefix}${depthText} §7| ${statusText}`;
 
     try {

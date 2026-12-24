@@ -1,0 +1,85 @@
+{
+  "namespace": "hud",
+  "pelagos_tanks": {
+    "type": "label",
+    "anchor_from": "bottom_middle",
+    "anchor_to": "center",
+    "text": "$tanks",
+    "localize": false,
+    "font_scale_factor": 3.0,
+    "layer": 31,
+    "alpha": "@hud.anim_actionbar_text_alpha_out",
+    "bindings": [
+      { "binding_name": "$layout", "binding_name_override": "#visible" }
+    ]
+  },
+  "hud_actionbar_text": {
+    "type": "panel",
+    "size": ["100%", "100%"],
+    "$mk1": "(('%.4s' * $actionbar_text) = 'MK1:')",
+    "$payload": "($actionbar_text - 'MK1:')",
+    "$tanks": "('%.10s' * $payload)",
+    "$message": "$actionbar_text",
+    "$badge_offset": [0, -68],
+    "variables": [
+      {
+        "requires": "($mk1 and (('%.3s' * '\uE100\uE100') = '\uE100'))",
+        "$tanks": "('%.30s' * $payload)"
+      },
+      {
+        "requires": "$mk1",
+        "$message": "($payload - $tanks)",
+        "$badge_offset": [0, -82]
+      }
+    ],
+    "controls": [
+      {
+        "badge": {
+          "type": "image",
+          "anchor_from": "bottom_middle",
+          "anchor_to": "center",
+          "offset": "$badge_offset",
+          "size": ["100%c + 12px", "100%c + 5px"],
+          "texture": "textures/ui/hud_tip_text_background",
+          "alpha": "@hud.anim_actionbar_text_background_alpha_out",
+          "controls": [
+            {
+              "actionbar_message": {
+                "type": "label",
+                "color": "$tool_tip_text",
+                "enable_profanity_filter": true,
+                "layer": 31,
+                "text": "$message",
+                "shadow": true,
+                "localize": false,
+                "alpha": "@hud.anim_actionbar_text_alpha_out"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "classic@hud.pelagos_tanks": {
+          "ignored": "(not $mk1)",
+          "$layout": "#hud_visible_centered",
+          "offset": [50, -57]
+        }
+      },
+      {
+        "touch@hud.pelagos_tanks": {
+          "ignored": "(not $mk1)",
+          "$layout": "#hud_visible_centered_touch",
+          "offset": [60, -57]
+        }
+      },
+      {
+        "pocket@hud.pelagos_tanks": {
+          "ignored": "(not $mk1)",
+          "$layout": "#hud_visible_not_centered",
+          "anchor_from": "top_right",
+          "offset": [-42, 28]
+        }
+      }
+    ]
+  }
+}
