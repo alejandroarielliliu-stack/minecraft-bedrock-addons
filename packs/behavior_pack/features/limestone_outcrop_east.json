@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "pelagos:limestone_outcrop_east"
+    },
+    "places_block": {
+      "name": "pelagos:limestone_outcrop",
+      "states": {
+        "minecraft:block_face": "east"
+      }
+    },
+    "randomize_rotation": false,
+    "enforce_placement_rules": false,
+    "enforce_survivability_rules": false,
+    "may_replace": ["minecraft:water"],
+    "may_attach_to": {
+      "west": ["minecraft:stone", "minecraft:sand", "minecraft:gravel", "minecraft:clay", "minecraft:sandstone", "minecraft:dirt", "minecraft:andesite", "minecraft:diorite", "minecraft:granite"],
+      "auto_rotate": false
+    }
+  }
+}

@@ -535,7 +535,7 @@ export class OxygenSystem {
 
     runtime.hudActive = true;
 
-    // Construir los 10 mini tanques con un prefijo fijo para hud_screen.json
+    // El HUD identifica cada posición por los llenos a la izquierda y los vacíos a la derecha.
     const tankGlyphs = hasTank
       ? `MK1:${this.buildMiniTankGlyphs(runtime.currentOxygenSeconds, runtime.maxOxygenSeconds)}`
       : "";
@@ -552,9 +552,7 @@ export class OxygenSystem {
     }
 
     // Caso 2: Bajo el agua (con o sin Tanque Mk1)
-    const zone = submersion.zone;
-    const depthColor = zone?.hudColor ?? "§b";
-    const depthText = `${depthColor}${submersion.depthMeters}m §8(Y=${submersion.currentY})`;
+    const depthText = `§f${submersion.depthMeters}m (Y=${submersion.currentY})`;
     const statusText = this.buildZoneStatusText(submersion, gear, pressureStatus);
     const modePrefix = survivalLike ? "" : "§7[Creativo] ";
 

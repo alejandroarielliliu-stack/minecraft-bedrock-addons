@@ -1,0 +1,38 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "pelagos:shale_outcrop_rule",
+      "places_feature": "pelagos:shale_outcrop_weighted"
+    },
+    "conditions": {
+      "placement_pass": "after_surface_pass",
+      "minecraft:biome_filter": [
+        {
+          "test": "has_biome_tag",
+          "operator": "==",
+          "value": "ocean"
+        }
+      ]
+    },
+    "distribution": {
+      "iterations": 208,
+      "scatter_chance": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "x": {
+        "distribution": "uniform",
+        "extent": [0, 16]
+      },
+      "y": {
+        "distribution": "uniform",
+        "extent": [-64, 25]
+      },
+      "z": {
+        "distribution": "uniform",
+        "extent": [0, 16]
+      }
+    }
+  }
+}

@@ -42,7 +42,8 @@
           }
         ]
       },
-      "minecraft:loot": "loot_tables/pelagos/empty.json"
+      "minecraft:loot": "loot_tables/pelagos/empty.json",
+      "pelagos:outcrop": {}
     },
     "permutations": [
       {

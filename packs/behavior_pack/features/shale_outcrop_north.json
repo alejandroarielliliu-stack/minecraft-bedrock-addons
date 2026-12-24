@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "pelagos:shale_outcrop_north"
+    },
+    "places_block": {
+      "name": "pelagos:shale_outcrop",
+      "states": {
+        "minecraft:block_face": "north"
+      }
+    },
+    "randomize_rotation": false,
+    "enforce_placement_rules": false,
+    "enforce_survivability_rules": false,
+    "may_replace": ["minecraft:water"],
+    "may_attach_to": {
+      "south": ["minecraft:deepslate", "minecraft:tuff", "minecraft:stone", "minecraft:basalt", "minecraft:gravel"],
+      "auto_rotate": false
+    }
+  }
+}

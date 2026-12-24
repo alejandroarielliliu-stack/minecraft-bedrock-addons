@@ -1,0 +1,15 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "pelagos:sandstone_outcrop_weighted"
+    },
+    "features": [
+      ["pelagos:sandstone_outcrop_up", 56],
+      ["pelagos:sandstone_outcrop_north", 11],
+      ["pelagos:sandstone_outcrop_south", 11],
+      ["pelagos:sandstone_outcrop_east", 11],
+      ["pelagos:sandstone_outcrop_west", 11]
+    ]
+  }
+}

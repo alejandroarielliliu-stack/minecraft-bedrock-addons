@@ -4,7 +4,7 @@ import { BaseBuilderSystem } from "./systems/baseBuilder.js";
 import { registerPelagosCommands } from "./systems/commands.js";
 import { registerFlareComponents } from "./systems/flare.js";
 import { registerMarineKnifeComponent } from "./systems/marineKnife.js";
-import { OceanNodeSystem, registerOceanNodeComponents } from "./systems/oceanNodes.js";
+import { registerOutcropComponent } from "./systems/outcrop.js";
 import { OxygenSystem } from "./systems/oxygen.js";
 import { PressureSystem } from "./systems/pressure.js";
 import { SeaPropulsorSystem } from "./systems/seaPropulsor.js";
@@ -14,7 +14,6 @@ const ADDON_TAG = "[PELAGOS v1.0]";
 const baseBuilderSystem = new BaseBuilderSystem();
 const pressureSystem = new PressureSystem({}, baseBuilderSystem);
 const oxygenSystem = new OxygenSystem({}, pressureSystem, baseBuilderSystem);
-const oceanNodeSystem = new OceanNodeSystem();
 const seaPropulsorSystem = new SeaPropulsorSystem();
 
 let initialized = false;
@@ -22,8 +21,8 @@ let initialized = false;
 // Registro obligatorio en fase `startup` de componentes custom y comandos
 system.beforeEvents.startup.subscribe((startupEvent) => {
   registerFlareComponents(startupEvent);
-  registerOceanNodeComponents(startupEvent);
   registerMarineKnifeComponent(startupEvent);
+  registerOutcropComponent(startupEvent);
   seaPropulsorSystem.registerComponent(startupEvent);
   baseBuilderSystem.registerComponents(startupEvent);
   registerPelagosCommands(startupEvent, oxygenSystem, pressureSystem, baseBuilderSystem);
@@ -38,11 +37,10 @@ function bootstrapAddon(): void {
   baseBuilderSystem.init();
   pressureSystem.init();
   oxygenSystem.init();
-  oceanNodeSystem.init();
   seaPropulsorSystem.init();
 
   console.warn(
-    `${ADDON_TAG} Sistemas inicializados (${DEPTH_ZONES.length} capas oceánicas, nodos marinos, impulsor y ${baseBuilderSystem.getBaseCount()} hábitat(s) cargados).`
+    `${ADDON_TAG} Sistemas inicializados (${DEPTH_ZONES.length} capas oceánicas, impulsor y ${baseBuilderSystem.getBaseCount()} hábitat(s) cargados).`
   );
 }
 

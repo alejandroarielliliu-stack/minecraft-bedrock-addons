@@ -31,8 +31,6 @@
       "minecraft:digger": {
         "use_efficiency": true,
         "destroy_speeds": [
-          { "block": "pelagos:marine_nodule", "speed": 10 },
-          { "block": "pelagos:thermal_crystal_node", "speed": 10 },
           { "block": "minecraft:kelp", "speed": 12 },
           { "block": "minecraft:seagrass", "speed": 12 },
           { "block": "minecraft:sea_pickle", "speed": 10 },

@@ -1,16 +1,71 @@
 {
   "namespace": "hud",
+  "pelagos_tank": {
+    "type": "image",
+    "texture": "textures/items/pelagos_oxygen_tank_mk1",
+    "size": [8, 8],
+    "bilinear": false,
+    "grayscale": "(($tanks - $full_run) = $tanks)",
+    "$tint": [1, 1, 1],
+    "variables": [
+      {
+        "requires": "(not (($tanks - $empty_run) = $tanks))",
+        "$tint": [0.22, 0.24, 0.28]
+      }
+    ],
+    "color": "$tint"
+  },
   "pelagos_tanks": {
-    "type": "label",
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "offset": [-2, 27],
+    "size": [80, 8],
+    "layer": 31,
+    "propagate_alpha": true,
+    "alpha": "@hud.anim_actionbar_text_alpha_out",
+    "controls": [
+      {"slot_1@hud.pelagos_tank": {"$full_run": "\ue100", "$empty_run": "\ue102\ue102\ue102\ue102\ue102\ue102\ue102\ue102\ue102\ue102"}},
+      {"slot_2@hud.pelagos_tank": {"$full_run": "\ue100\ue100", "$empty_run": "\ue102\ue102\ue102\ue102\ue102\ue102\ue102\ue102\ue102"}},
+      {"slot_3@hud.pelagos_tank": {"$full_run": "\ue100\ue100\ue100", "$empty_run": "\ue102\ue102\ue102\ue102\ue102\ue102\ue102\ue102"}},
+      {"slot_4@hud.pelagos_tank": {"$full_run": "\ue100\ue100\ue100\ue100", "$empty_run": "\ue102\ue102\ue102\ue102\ue102\ue102\ue102"}},
+      {"slot_5@hud.pelagos_tank": {"$full_run": "\ue100\ue100\ue100\ue100\ue100", "$empty_run": "\ue102\ue102\ue102\ue102\ue102\ue102"}},
+      {"slot_6@hud.pelagos_tank": {"$full_run": "\ue100\ue100\ue100\ue100\ue100\ue100", "$empty_run": "\ue102\ue102\ue102\ue102\ue102"}},
+      {"slot_7@hud.pelagos_tank": {"$full_run": "\ue100\ue100\ue100\ue100\ue100\ue100\ue100", "$empty_run": "\ue102\ue102\ue102\ue102"}},
+      {"slot_8@hud.pelagos_tank": {"$full_run": "\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100", "$empty_run": "\ue102\ue102\ue102"}},
+      {"slot_9@hud.pelagos_tank": {"$full_run": "\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100", "$empty_run": "\ue102\ue102"}},
+      {"slot_10@hud.pelagos_tank": {"$full_run": "\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100", "$empty_run": "\ue102"}}
+    ]
+  },
+  "pelagos_badge": {
+    "type": "image",
     "anchor_from": "bottom_middle",
     "anchor_to": "center",
-    "text": "$tanks",
-    "localize": false,
-    "font_scale_factor": 3.0,
-    "layer": 31,
-    "alpha": "@hud.anim_actionbar_text_alpha_out",
+    "offset": [0, -68],
+    "size": ["100%c + 12px", "100%c + 5px"],
+    "texture": "textures/ui/hud_tip_text_background",
+    "alpha": "@hud.anim_actionbar_text_background_alpha_out",
+    "controls": [
+      {
+        "actionbar_message": {
+          "type": "label",
+          "color": "$tool_tip_text",
+          "enable_profanity_filter": true,
+          "layer": 31,
+          "text": "$message",
+          "shadow": true,
+          "localize": false,
+          "alpha": "@hud.anim_actionbar_text_alpha_out"
+        }
+      }
+    ],
     "bindings": [
-      { "binding_name": "$layout", "binding_name_override": "#visible" }
+      {
+        "binding_name": "$layout",
+        "binding_name_override": "#visible",
+        "binding_type": "global"
+      }
     ]
   },
   "hud_actionbar_text": {
@@ -20,67 +75,21 @@
     "$payload": "($actionbar_text - 'MK1:')",
     "$tanks": "('%.10s' * $payload)",
     "$message": "$actionbar_text",
-    "$badge_offset": [0, -68],
     "variables": [
       {
-        "requires": "($mk1 and (('%.3s' * '\uE100\uE100') = '\uE100'))",
+        "requires": "($mk1 and (('%.3s' * '\ue100\ue100') = '\ue100'))",
         "$tanks": "('%.30s' * $payload)"
       },
       {
         "requires": "$mk1",
-        "$message": "($payload - $tanks)",
-        "$badge_offset": [0, -82]
+        "$message": "($payload - $tanks)"
       }
     ],
     "controls": [
-      {
-        "badge": {
-          "type": "image",
-          "anchor_from": "bottom_middle",
-          "anchor_to": "center",
-          "offset": "$badge_offset",
-          "size": ["100%c + 12px", "100%c + 5px"],
-          "texture": "textures/ui/hud_tip_text_background",
-          "alpha": "@hud.anim_actionbar_text_background_alpha_out",
-          "controls": [
-            {
-              "actionbar_message": {
-                "type": "label",
-                "color": "$tool_tip_text",
-                "enable_profanity_filter": true,
-                "layer": 31,
-                "text": "$message",
-                "shadow": true,
-                "localize": false,
-                "alpha": "@hud.anim_actionbar_text_alpha_out"
-              }
-            }
-          ]
-        }
-      },
-      {
-        "classic@hud.pelagos_tanks": {
-          "ignored": "(not $mk1)",
-          "$layout": "#hud_visible_centered",
-          "offset": [50, -57]
-        }
-      },
-      {
-        "touch@hud.pelagos_tanks": {
-          "ignored": "(not $mk1)",
-          "$layout": "#hud_visible_centered_touch",
-          "offset": [60, -57]
-        }
-      },
-      {
-        "pocket@hud.pelagos_tanks": {
-          "ignored": "(not $mk1)",
-          "$layout": "#hud_visible_not_centered",
-          "anchor_from": "top_right",
-          "anchor_to": "right_middle",
-          "offset": [-2, 27]
-        }
-      }
+      {"tanks@hud.pelagos_tanks": {"ignored": "(not $mk1)"}},
+      {"classic@hud.pelagos_badge": {"$layout": "#hud_visible_centered"}},
+      {"touch@hud.pelagos_badge": {"$layout": "#hud_visible_centered_touch"}},
+      {"pocket@hud.pelagos_badge": {"$layout": "#hud_visible_not_centered", "offset": [0, -37]}}
     ]
   }
 }
