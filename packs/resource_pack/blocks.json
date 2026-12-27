@@ -1,5 +1,9 @@
 {
-  "format_version": [1, 1, 0],
+  "format_version": [
+    1,
+    1,
+    0
+  ],
   "pelagos:flare": {
     "sound": "glass"
   },
@@ -14,5 +18,98 @@
   },
   "pelagos:shale_outcrop": {
     "sound": "deepslate"
+  },
+  "pelagos:solar_panel": {
+    "sound": "metal"
+  },
+  "pelagos:thermal_plant": {
+    "sound": "metal"
+  },
+  "pelagos:bioreactor": {
+    "sound": "metal"
+  },
+  "pelagos:nuclear_reactor": {
+    "sound": "metal"
+  },
+  "pelagos:nuclear_waste_disposal": {
+    "sound": "metal"
+  },
+  "pelagos:water_filtration_machine": {
+    "sound": "metal"
+  },
+  "pelagos:acu_core": {
+    "sound": "glass"
+  },
+  "pelagos:thermal_vent": {
+    "sound": "deepslate"
+  },
+  "pelagos:acid_brine": {
+    "sound": "slime"
+  },
+  "pelagos:sulfur_plant": {
+    "sound": "grass"
+  },
+  "pelagos:reefback_barnacle": {
+    "sound": "stone"
+  },
+  "pelagos:large_deposit_kyanite": {
+    "sound": "deepslate"
+  },
+  "pelagos:ion_cube_fabricator": {
+    "sound": "metal"
+  },
+  "pelagos:grav_trap_node": {
+    "sound": "glass"
+  },
+  "pelagos:pathfinder_disc": {
+    "sound": "glass"
+  },
+  "pelagos:death_cache": {
+    "sound": "copper"
+  },
+  "pelagos:keypad_door": {
+    "sound": "metal"
+  },
+  "pelagos:aurora_leak": {
+    "sound": "metal"
+  },
+  "pelagos:qep_terminal": {
+    "sound": "metal"
+  },
+  "pelagos:alien_arch": {
+    "sound": "stone"
+  },
+  "pelagos:neptune_platform": {
+    "sound": "metal"
+  },
+  "pelagos:fragment_sea_propulsor": {
+    "sound": "metal"
+  },
+  "pelagos:fragment_grav_trap": {
+    "sound": "metal"
+  },
+  "pelagos:fragment_bioreactor": {
+    "sound": "metal"
+  },
+  "pelagos:fragment_thermal_plant": {
+    "sound": "metal"
+  },
+  "pelagos:fragment_nuclear_reactor": {
+    "sound": "metal"
+  },
+  "pelagos:fragment_water_filtration": {
+    "sound": "metal"
+  },
+  "pelagos:fragment_acu": {
+    "sound": "metal"
+  },
+  "pelagos:fragment_seamoth": {
+    "sound": "metal"
+  },
+  "pelagos:fragment_prawn": {
+    "sound": "metal"
+  },
+  "pelagos:fragment_cyclops": {
+    "sound": "metal"
   }
 }

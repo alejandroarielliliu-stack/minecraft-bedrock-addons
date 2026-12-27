@@ -232,6 +232,10 @@ export class BaseBuilderSystem {
     return this.bases.length;
   }
 
+  public getBaseById(id: string): UnderwaterBaseRecord | undefined {
+    return this.bases.find((b) => b.id === id);
+  }
+
   /**
    * Comprueba en memoria (sin parsear JSON) si una coordenada cae dentro del interior
    * seco y presurizado de alguna base submarina construida.

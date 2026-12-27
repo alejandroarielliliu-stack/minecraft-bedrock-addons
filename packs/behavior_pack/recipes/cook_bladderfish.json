@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "pelagos:cook_bladderfish_recipe"
+    },
+    "tags": [
+      "furnace",
+      "smoker",
+      "campfire"
+    ],
+    "input": "pelagos:live_bladderfish",
+    "output": "pelagos:cooked_bladderfish",
+    "unlock": [
+      {
+        "item": "pelagos:live_bladderfish"
+      }
+    ]
+  }
+}

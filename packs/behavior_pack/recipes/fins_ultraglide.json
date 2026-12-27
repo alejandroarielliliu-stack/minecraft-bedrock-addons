@@ -1,0 +1,39 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "pelagos:fins_ultraglide_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " T ",
+      "LFL",
+      " T "
+    ],
+    "key": {
+      "T": {
+        "item": "pelagos:titanium"
+      },
+      "L": {
+        "item": "pelagos:lithium"
+      },
+      "F": {
+        "item": "pelagos:fins_basic"
+      }
+    },
+    "unlock": [
+      {
+        "item": "pelagos:fins_basic"
+      },
+      {
+        "item": "pelagos:lithium"
+      }
+    ],
+    "result": {
+      "item": "pelagos:fins_ultraglide",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "pelagos:water_filtration_machine_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "TGT",
+      "CGC",
+      "TST"
+    ],
+    "key": {
+      "T": {
+        "item": "pelagos:titanium"
+      },
+      "G": {
+        "item": "minecraft:glass"
+      },
+      "C": {
+        "item": "minecraft:copper_ingot"
+      },
+      "S": {
+        "item": "pelagos:silver"
+      }
+    },
+    "unlock": [
+      {
+        "item": "pelagos:silver"
+      },
+      {
+        "item": "pelagos:titanium"
+      }
+    ],
+    "result": {
+      "item": "pelagos:water_filtration_machine",
+      "count": 1
+    }
+  }
+}

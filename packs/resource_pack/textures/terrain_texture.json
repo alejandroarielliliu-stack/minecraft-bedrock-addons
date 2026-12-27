@@ -18,6 +18,99 @@
     },
     "pelagos_shale_outcrop": {
       "textures": "textures/blocks/shale_outcrop"
+    },
+    "pelagos_solar_panel": {
+      "textures": "textures/blocks/pelagos_solar_panel"
+    },
+    "pelagos_thermal_plant": {
+      "textures": "textures/blocks/pelagos_thermal_plant"
+    },
+    "pelagos_bioreactor": {
+      "textures": "textures/blocks/pelagos_bioreactor"
+    },
+    "pelagos_nuclear_reactor": {
+      "textures": "textures/blocks/pelagos_nuclear_reactor"
+    },
+    "pelagos_nuclear_waste_disposal": {
+      "textures": "textures/blocks/pelagos_nuclear_waste_disposal"
+    },
+    "pelagos_water_filtration_machine": {
+      "textures": "textures/blocks/pelagos_water_filtration_machine"
+    },
+    "pelagos_acu_core": {
+      "textures": "textures/blocks/pelagos_acu_core"
+    },
+    "pelagos_thermal_vent": {
+      "textures": "textures/blocks/pelagos_thermal_vent"
+    },
+    "pelagos_acid_brine": {
+      "textures": "textures/blocks/pelagos_acid_brine"
+    },
+    "pelagos_sulfur_plant": {
+      "textures": "textures/blocks/pelagos_sulfur_plant"
+    },
+    "pelagos_reefback_barnacle": {
+      "textures": "textures/blocks/pelagos_reefback_barnacle"
+    },
+    "pelagos_large_deposit_kyanite": {
+      "textures": "textures/blocks/pelagos_large_deposit_kyanite"
+    },
+    "pelagos_ion_cube_fabricator": {
+      "textures": "textures/blocks/pelagos_ion_cube_fabricator"
+    },
+    "pelagos_grav_trap_node": {
+      "textures": "textures/blocks/pelagos_grav_trap_node"
+    },
+    "pelagos_pathfinder_disc": {
+      "textures": "textures/blocks/pelagos_pathfinder_disc"
+    },
+    "pelagos_death_cache": {
+      "textures": "textures/blocks/pelagos_death_cache"
+    },
+    "pelagos_keypad_door": {
+      "textures": "textures/blocks/pelagos_keypad_door"
+    },
+    "pelagos_aurora_leak": {
+      "textures": "textures/blocks/pelagos_aurora_leak"
+    },
+    "pelagos_qep_terminal": {
+      "textures": "textures/blocks/pelagos_qep_terminal"
+    },
+    "pelagos_alien_arch": {
+      "textures": "textures/blocks/pelagos_alien_arch"
+    },
+    "pelagos_neptune_platform": {
+      "textures": "textures/blocks/pelagos_neptune_platform"
+    },
+    "pelagos_fragment_sea_propulsor": {
+      "textures": "textures/blocks/pelagos_fragment_sea_propulsor"
+    },
+    "pelagos_fragment_grav_trap": {
+      "textures": "textures/blocks/pelagos_fragment_grav_trap"
+    },
+    "pelagos_fragment_bioreactor": {
+      "textures": "textures/blocks/pelagos_fragment_bioreactor"
+    },
+    "pelagos_fragment_thermal_plant": {
+      "textures": "textures/blocks/pelagos_fragment_thermal_plant"
+    },
+    "pelagos_fragment_nuclear_reactor": {
+      "textures": "textures/blocks/pelagos_fragment_nuclear_reactor"
+    },
+    "pelagos_fragment_water_filtration": {
+      "textures": "textures/blocks/pelagos_fragment_water_filtration"
+    },
+    "pelagos_fragment_acu": {
+      "textures": "textures/blocks/pelagos_fragment_acu"
+    },
+    "pelagos_fragment_seamoth": {
+      "textures": "textures/blocks/pelagos_fragment_seamoth"
+    },
+    "pelagos_fragment_prawn": {
+      "textures": "textures/blocks/pelagos_fragment_prawn"
+    },
+    "pelagos_fragment_cyclops": {
+      "textures": "textures/blocks/pelagos_fragment_cyclops"
     }
   }
 }

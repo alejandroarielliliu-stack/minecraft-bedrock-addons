@@ -31,6 +31,138 @@
     },
     "pelagos_lithium": {
       "textures": "textures/items/lithium"
+    },
+    "pelagos_o2_tank_high_capacity": {
+      "textures": "textures/items/pelagos_o2_tank_high_capacity"
+    },
+    "pelagos_o2_tank_lightweight": {
+      "textures": "textures/items/pelagos_o2_tank_lightweight"
+    },
+    "pelagos_o2_tank_ultra": {
+      "textures": "textures/items/pelagos_o2_tank_ultra"
+    },
+    "pelagos_fins_ultraglide": {
+      "textures": "textures/items/pelagos_fins_ultraglide"
+    },
+    "pelagos_fins_swim_charge": {
+      "textures": "textures/items/pelagos_fins_swim_charge"
+    },
+    "pelagos_rebreather": {
+      "textures": "textures/items/pelagos_rebreather"
+    },
+    "pelagos_radiation_helmet": {
+      "textures": "textures/items/pelagos_radiation_helmet"
+    },
+    "pelagos_radiation_suit": {
+      "textures": "textures/items/pelagos_radiation_suit"
+    },
+    "pelagos_radiation_gloves": {
+      "textures": "textures/items/pelagos_radiation_gloves"
+    },
+    "pelagos_reinforced_dive_suit": {
+      "textures": "textures/items/pelagos_reinforced_dive_suit"
+    },
+    "pelagos_air_bladder": {
+      "textures": "textures/items/pelagos_air_bladder"
+    },
+    "pelagos_scanner": {
+      "textures": "textures/items/pelagos_scanner"
+    },
+    "pelagos_grav_trap": {
+      "textures": "textures/items/pelagos_grav_trap"
+    },
+    "pelagos_pathfinder": {
+      "textures": "textures/items/pelagos_pathfinder"
+    },
+    "pelagos_repair_tool": {
+      "textures": "textures/items/pelagos_repair_tool"
+    },
+    "pelagos_salt_deposit": {
+      "textures": "textures/items/pelagos_salt_deposit"
+    },
+    "pelagos_cave_sulfur": {
+      "textures": "textures/items/pelagos_cave_sulfur"
+    },
+    "pelagos_metal_salvage": {
+      "textures": "textures/items/pelagos_metal_salvage"
+    },
+    "pelagos_stalker_tooth": {
+      "textures": "textures/items/pelagos_stalker_tooth"
+    },
+    "pelagos_kyanite": {
+      "textures": "textures/items/pelagos_kyanite"
+    },
+    "pelagos_ion_cube": {
+      "textures": "textures/items/pelagos_ion_cube"
+    },
+    "pelagos_reactor_rod": {
+      "textures": "textures/items/pelagos_reactor_rod"
+    },
+    "pelagos_depleted_reactor_rod": {
+      "textures": "textures/items/pelagos_depleted_reactor_rod"
+    },
+    "pelagos_enzyme_42": {
+      "textures": "textures/items/pelagos_enzyme_42"
+    },
+    "pelagos_creature_egg": {
+      "textures": "textures/items/pelagos_creature_egg"
+    },
+    "pelagos_purple_tablet": {
+      "textures": "textures/items/pelagos_purple_tablet"
+    },
+    "pelagos_orange_tablet": {
+      "textures": "textures/items/pelagos_orange_tablet"
+    },
+    "pelagos_blue_tablet": {
+      "textures": "textures/items/pelagos_blue_tablet"
+    },
+    "pelagos_live_peeper": {
+      "textures": "textures/items/pelagos_live_peeper"
+    },
+    "pelagos_live_bladderfish": {
+      "textures": "textures/items/pelagos_live_bladderfish"
+    },
+    "pelagos_live_boomerang": {
+      "textures": "textures/items/pelagos_live_boomerang"
+    },
+    "pelagos_cooked_peeper": {
+      "textures": "textures/items/pelagos_cooked_peeper"
+    },
+    "pelagos_cooked_bladderfish": {
+      "textures": "textures/items/pelagos_cooked_bladderfish"
+    },
+    "pelagos_cooked_boomerang": {
+      "textures": "textures/items/pelagos_cooked_boomerang"
+    },
+    "pelagos_cured_peeper": {
+      "textures": "textures/items/pelagos_cured_peeper"
+    },
+    "pelagos_cured_bladderfish": {
+      "textures": "textures/items/pelagos_cured_bladderfish"
+    },
+    "pelagos_cured_boomerang": {
+      "textures": "textures/items/pelagos_cured_boomerang"
+    },
+    "pelagos_marblemelon": {
+      "textures": "textures/items/pelagos_marblemelon"
+    },
+    "pelagos_bulbo_sample": {
+      "textures": "textures/items/pelagos_bulbo_sample"
+    },
+    "pelagos_lantern_fruit": {
+      "textures": "textures/items/pelagos_lantern_fruit"
+    },
+    "pelagos_nutrient_block": {
+      "textures": "textures/items/pelagos_nutrient_block"
+    },
+    "pelagos_filtered_water": {
+      "textures": "textures/items/pelagos_filtered_water"
+    },
+    "pelagos_disinfected_water": {
+      "textures": "textures/items/pelagos_disinfected_water"
+    },
+    "pelagos_large_filtered_water": {
+      "textures": "textures/items/pelagos_large_filtered_water"
     }
   }
 }

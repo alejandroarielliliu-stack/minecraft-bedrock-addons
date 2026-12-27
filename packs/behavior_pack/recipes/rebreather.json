@@ -1,0 +1,42 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "pelagos:rebreather_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "TGT",
+      "S S",
+      " C "
+    ],
+    "key": {
+      "T": {
+        "item": "pelagos:titanium"
+      },
+      "G": {
+        "item": "minecraft:glass"
+      },
+      "S": {
+        "item": "pelagos:silver"
+      },
+      "C": {
+        "item": "minecraft:copper_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "pelagos:silver"
+      },
+      {
+        "item": "pelagos:titanium"
+      }
+    ],
+    "result": {
+      "item": "pelagos:rebreather",
+      "count": 1
+    }
+  }
+}

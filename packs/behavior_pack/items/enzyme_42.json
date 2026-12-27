@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pelagos:enzyme_42",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "pelagos_enzyme_42",
+      "minecraft:max_stack_size": 1,
+      "minecraft:display_name": {
+        "value": "item.pelagos:enzyme_42.name"
+      },
+      "pelagos:enzyme_42_behavior": {}
+    }
+  }
+}

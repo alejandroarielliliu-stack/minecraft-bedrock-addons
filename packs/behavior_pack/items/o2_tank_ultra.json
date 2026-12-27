@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pelagos:o2_tank_ultra",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.chestplate"
+      }
+    },
+    "components": {
+      "minecraft:icon": "pelagos_o2_tank_ultra",
+      "minecraft:max_stack_size": 1,
+      "minecraft:display_name": {
+        "value": "item.pelagos:o2_tank_ultra.name"
+      },
+      "minecraft:wearable": {
+        "slot": "slot.armor.chest",
+        "protection": 4
+      }
+    }
+  }
+}

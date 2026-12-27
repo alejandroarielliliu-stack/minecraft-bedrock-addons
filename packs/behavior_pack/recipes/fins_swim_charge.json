@@ -1,0 +1,42 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "pelagos:fins_swim_charge_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "CRC",
+      "SFS",
+      " C "
+    ],
+    "key": {
+      "C": {
+        "item": "minecraft:copper_ingot"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      },
+      "S": {
+        "item": "pelagos:silver"
+      },
+      "F": {
+        "item": "pelagos:fins_basic"
+      }
+    },
+    "unlock": [
+      {
+        "item": "pelagos:fins_basic"
+      },
+      {
+        "item": "pelagos:silver"
+      }
+    ],
+    "result": {
+      "item": "pelagos:fins_swim_charge",
+      "count": 1
+    }
+  }
+}

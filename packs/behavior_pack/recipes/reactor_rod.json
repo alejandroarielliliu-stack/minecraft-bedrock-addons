@@ -1,0 +1,36 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "pelagos:reactor_rod_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " L ",
+      "GTG",
+      " L "
+    ],
+    "key": {
+      "L": {
+        "item": "pelagos:lead"
+      },
+      "G": {
+        "item": "minecraft:glowstone_dust"
+      },
+      "T": {
+        "item": "pelagos:titanium"
+      }
+    },
+    "unlock": [
+      {
+        "item": "pelagos:lead"
+      }
+    ],
+    "result": {
+      "item": "pelagos:reactor_rod",
+      "count": 1
+    }
+  }
+}

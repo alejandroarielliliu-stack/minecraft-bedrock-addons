@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pelagos:stalker_tooth",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "pelagos_stalker_tooth",
+      "minecraft:max_stack_size": 64,
+      "minecraft:display_name": {
+        "value": "item.pelagos:stalker_tooth.name"
+      }
+    }
+  }
+}

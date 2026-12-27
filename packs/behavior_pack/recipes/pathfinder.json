@@ -1,0 +1,39 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "pelagos:pathfinder_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " G ",
+      "CRC",
+      " T "
+    ],
+    "key": {
+      "G": {
+        "item": "minecraft:glow_ink_sac"
+      },
+      "C": {
+        "item": "minecraft:copper_ingot"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      },
+      "T": {
+        "item": "pelagos:titanium"
+      }
+    },
+    "unlock": [
+      {
+        "item": "pelagos:titanium"
+      }
+    ],
+    "result": {
+      "item": "pelagos:pathfinder",
+      "count": 1
+    }
+  }
+}

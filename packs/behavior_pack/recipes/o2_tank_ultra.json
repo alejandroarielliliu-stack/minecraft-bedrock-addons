@@ -1,0 +1,39 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "pelagos:o2_tank_ultra_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "LTL",
+      "TKT",
+      "LLL"
+    ],
+    "key": {
+      "L": {
+        "item": "pelagos:lithium"
+      },
+      "T": {
+        "item": "pelagos:titanium"
+      },
+      "K": {
+        "item": "pelagos:o2_tank_high_capacity"
+      }
+    },
+    "unlock": [
+      {
+        "item": "pelagos:o2_tank_high_capacity"
+      },
+      {
+        "item": "pelagos:lithium"
+      }
+    ],
+    "result": {
+      "item": "pelagos:o2_tank_ultra",
+      "count": 1
+    }
+  }
+}

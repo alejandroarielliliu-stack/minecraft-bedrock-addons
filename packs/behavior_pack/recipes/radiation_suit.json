@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "pelagos:radiation_suit_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "L L",
+      "LTL",
+      "L L"
+    ],
+    "key": {
+      "L": {
+        "item": "pelagos:lead"
+      },
+      "T": {
+        "item": "pelagos:titanium"
+      }
+    },
+    "unlock": [
+      {
+        "item": "pelagos:lead"
+      }
+    ],
+    "result": {
+      "item": "pelagos:radiation_suit",
+      "count": 1
+    }
+  }
+}

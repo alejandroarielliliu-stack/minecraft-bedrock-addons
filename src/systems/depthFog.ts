@@ -1,28 +1,39 @@
 import { type Player, system, world } from "@minecraft/server";
+import { PelagosBridge } from "../contracts/part1Bridge.js";
 import { getPlayerSubmersionInfo } from "../core/playerContext.js";
-import type { BaseBuilderSystem } from "./baseBuilder.js";
 
 const FOG_TAG = "pelagos:depth_fog";
 
+/**
+ * Niebla submarina por capa de profundidad (`player.fogSettings`).
+ * Consulta `PelagosBridge.getPlayerHabitat(player)` para soportar tanto los módulos
+ * de `BaseBuilderSystem` como los hábitats y el Cyclops de Parte 1 (incluyendo estado inundado).
+ */
 export class DepthFogSystem {
   private readonly activeFog = new Map<string, string>();
-  private readonly insideBase = new Set<string>();
-
-  constructor(private readonly bases: BaseBuilderSystem) {}
+  private readonly insideDryHabitat = new Set<string>();
 
   public init(): void {
     system.runInterval(() => {
       for (const player of world.getAllPlayers()) {
         if (!player.isValid) continue;
-        const inside = this.bases.isPlayerInsideBase(player) !== undefined;
-        this.syncFog(player, inside ? undefined : getPlayerSubmersionInfo(player).zone?.fogId);
+        const habitat = PelagosBridge.getPlayerHabitat(player);
+        const insideDry = habitat !== undefined && !habitat.isFlooded;
+        this.syncFog(player, insideDry ? undefined : getPlayerSubmersionInfo(player).zone?.fogId);
 
-        if (!inside) {
-          this.insideBase.delete(player.id);
-        } else if (!this.insideBase.has(player.id)) {
-          this.insideBase.add(player.id);
+        if (!insideDry) {
+          this.insideDryHabitat.delete(player.id);
+        } else if (!this.insideDryHabitat.has(player.id)) {
+          this.insideDryHabitat.add(player.id);
+          const powerTag = habitat.hasPower ? "Zona segura" : "Sin energía";
+          const kindLabel =
+            habitat.kind === "cyclops"
+              ? "Cyclops"
+              : habitat.kind === "lifepod"
+                ? "Cápsula Salvavidas"
+                : "Hábitat Presurizado";
           player.onScreenDisplay.setTitle(" ", {
-            subtitle: "§3⌂ Hábitat Presurizado — Zona segura",
+            subtitle: `§3⌂ ${kindLabel} — ${powerTag}`,
             fadeInDuration: 3,
             stayDuration: 30,
             fadeOutDuration: 12,
@@ -48,7 +59,7 @@ export class DepthFogSystem {
 
   public removePlayerById(playerId: string): void {
     this.activeFog.delete(playerId);
-    this.insideBase.delete(playerId);
+    this.insideDryHabitat.delete(playerId);
   }
 
   private syncFog(player: Player, desired: string | undefined): void {

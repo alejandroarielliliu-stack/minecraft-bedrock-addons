@@ -1,0 +1,36 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "pelagos:acu_core_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "GGG",
+      "GTG",
+      "TTT"
+    ],
+    "key": {
+      "G": {
+        "item": "minecraft:glass"
+      },
+      "T": {
+        "item": "pelagos:titanium"
+      }
+    },
+    "unlock": [
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "minecraft:glass"
+      }
+    ],
+    "result": {
+      "item": "pelagos:acu_core",
+      "count": 1
+    }
+  }
+}

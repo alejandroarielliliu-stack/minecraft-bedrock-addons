@@ -1,0 +1,36 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "pelagos:air_bladder_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " K ",
+      "KBK",
+      " T "
+    ],
+    "key": {
+      "K": {
+        "item": "minecraft:dried_kelp"
+      },
+      "B": {
+        "item": "pelagos:live_bladderfish"
+      },
+      "T": {
+        "item": "pelagos:titanium"
+      }
+    },
+    "unlock": [
+      {
+        "item": "pelagos:titanium"
+      }
+    ],
+    "result": {
+      "item": "pelagos:air_bladder",
+      "count": 1
+    }
+  }
+}

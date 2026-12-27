@@ -1,0 +1,45 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "pelagos:o2_tank_high_capacity_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "GGG",
+      "TKT",
+      "SIS"
+    ],
+    "key": {
+      "G": {
+        "item": "minecraft:glass"
+      },
+      "T": {
+        "item": "pelagos:titanium"
+      },
+      "K": {
+        "item": "pelagos:oxygen_tank_mk1"
+      },
+      "S": {
+        "item": "pelagos:silver"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    "unlock": [
+      {
+        "item": "pelagos:oxygen_tank_mk1"
+      },
+      {
+        "item": "pelagos:silver"
+      }
+    ],
+    "result": {
+      "item": "pelagos:o2_tank_high_capacity",
+      "count": 1
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import {
   type Block,
+  type Dimension,
   EntityComponentTypes,
   GameMode,
   ItemStack,
@@ -8,8 +9,16 @@ import {
   system,
   type Vector3,
 } from "@minecraft/server";
-import { OUTCROPS, type OutcropConfig } from "../config/outcrop_config.js";
-import { drawOutcropItem } from "../core/shuffle_bag.js";
+import {
+  ION_CUBE_FABRICATOR_BLOCK_ID,
+  LARGE_DEPOSIT_KYANITE_BLOCK_ID,
+  OUTCROPS,
+  type OutcropConfig,
+} from "../config/outcrop_config.js";
+import { ION_CUBE_ITEM_ID, KYANITE_ITEM_ID } from "../config/resources.js";
+import { drawWeightedShuffleBag, rollLargeDepositKyanite } from "../core/shuffle_bag.js";
+
+const ION_FABRICATOR_COOLDOWN_TICKS = 60 * 20; // Regenera 1 Cubo de Iones infinito cada 60 s
 
 function playFeedback(
   player: Player,
@@ -26,16 +35,19 @@ function playFeedback(
       try {
         dimension.playSound("dig.stone", center);
       } catch {
-        // El chunk puede haberse descargado.
+        // Chunk descargado
       }
     }
   }
 
   try {
     const rare = config.rareItems.includes(itemId);
-    player.playSound(rare ? "random.orb" : "random.pop", { volume: 0.6, pitch: rare ? 1.35 : 1 });
+    player.playSound(rare ? "random.orb" : "random.pop", {
+      volume: 0.6,
+      pitch: rare ? 1.35 : 1,
+    });
   } catch {
-    // El jugador puede haberse desconectado.
+    // Jugador desconectado
   }
 
   try {
@@ -44,7 +56,7 @@ function playFeedback(
     const particle = underwater ? "minecraft:basic_bubble_particle" : "minecraft:basic_crit_particle";
     dimension.spawnParticle(particle, center);
   } catch {
-    // Las partículas son opcionales y no afectan la entrega.
+    // Opcional
   }
 }
 
@@ -53,8 +65,13 @@ function harvestOutcrop(player: Player, block: Block, blockId: string): void {
   if (!config) return;
 
   const center = block.center();
-  const key = `pelagos:bag_${config.bagKey}`;
-  const { itemId, remaining } = drawOutcropItem(player.getDynamicProperty(key), config.pool, Math.random);
+  const key = `pelagos:bag_${config.bagKey}_v2`;
+  const { itemId, remaining } = drawWeightedShuffleBag(
+    player.getDynamicProperty(key),
+    config.weightedBag,
+    Math.random,
+    config.nestedSubBag === true
+  );
   const stack = new ItemStack(itemId, 1);
   const container = player.getComponent(EntityComponentTypes.Inventory)?.container;
   player.setDynamicProperty(key, remaining);
@@ -66,10 +83,32 @@ function harvestOutcrop(player: Player, block: Block, blockId: string): void {
   playFeedback(player, block, center, config, itemId);
 }
 
+/**
+ * Hook expuesto en `PelagosBridge` para que el Sea Treader (Parte 1) genere
+ * afloramientos de Esquisto infinitos al caminar.
+ */
+export function spawnSeaTreaderShale(dimension: Dimension, location: Vector3): boolean {
+  try {
+    const block = dimension.getBlock({
+      x: Math.floor(location.x),
+      y: Math.floor(location.y),
+      z: Math.floor(location.z),
+    });
+    if (!block) return false;
+    const isWater = block.typeId === "minecraft:water" || block.typeId === "minecraft:flowing_water";
+    if (!isWater && block.typeId !== "minecraft:air") return false;
+    block.setType("pelagos:shale_outcrop");
+    if (isWater) block.setWaterlogged(true);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function registerOutcropComponent(startup: StartupEvent): void {
-  // Reserva compartida por ambas rutas y todos los jugadores, solo durante este tick.
   const claimed = new Set<string>();
   let lastTick = -1;
+  const ionFabricatorNextTick = new Map<string, number>();
 
   function claim(block: Block): boolean {
     const tick = system.currentTick;
@@ -96,10 +135,55 @@ export function registerOutcropComponent(startup: StartupEvent): void {
 
     onPlayerBreak({ player, block, brokenBlockPermutation }) {
       if (!player || player.getGameMode() !== GameMode.Survival) return;
-      // Bedrock ya retiró el bloque y restauró el líquido en la ruptura manual.
       const blockId = brokenBlockPermutation.type.id;
       if (!OUTCROPS.has(blockId) || !claim(block)) return;
       harvestOutcrop(player, block, blockId);
+    },
+  });
+
+  // Gran Depósito de Cianita (11 chunks, 25% doble gota)
+  startup.blockComponentRegistry.registerCustomComponent("pelagos:large_deposit", {
+    onPlayerBreak({ player, block, brokenBlockPermutation }) {
+      if (!player || brokenBlockPermutation.type.id !== LARGE_DEPOSIT_KYANITE_BLOCK_ID) return;
+      const amount = rollLargeDepositKyanite(Math.random);
+      const center = block.center();
+      try {
+        block.dimension.spawnItem(new ItemStack(KYANITE_ITEM_ID, amount), center);
+        player.playSound("random.orb", { volume: 0.7, pitch: 1.25 });
+        player.sendMessage(`§b[Depósito de Cianita]§r Extraídos §a${amount}× Cianita§r (11 chunks con 25% doble gota).`);
+      } catch {
+        // Ignorar
+      }
+    },
+  });
+
+  // Fuente infinita: Impresora de Cubos de Iones (§3.1)
+  startup.blockComponentRegistry.registerCustomComponent("pelagos:ion_cube_fabricator_behavior", {
+    onPlayerInteract({ player, block }) {
+      if (!player || block.typeId !== ION_CUBE_FABRICATOR_BLOCK_ID) return;
+      const key = `${block.dimension.id}:${block.x},${block.y},${block.z}`;
+      const now = system.currentTick;
+      const readyAt = ionFabricatorNextTick.get(key) ?? 0;
+
+      if (now < readyAt) {
+        const secs = Math.ceil((readyAt - now) / 20);
+        player.sendMessage(`§a[Impresora de Cubos de Iones]§r Regenerando matriz energética (${secs} s)...`);
+        return;
+      }
+
+      ionFabricatorNextTick.set(key, now + ION_FABRICATOR_COOLDOWN_TICKS);
+      const inv = player.getComponent(EntityComponentTypes.Inventory)?.container;
+      const stack = new ItemStack(ION_CUBE_ITEM_ID, 1);
+      const leftover = inv ? inv.addItem(stack) : stack;
+      if (leftover) block.dimension.spawnItem(leftover, block.center());
+
+      try {
+        player.playSound("beacon.power", { volume: 0.65, pitch: 1.35 });
+        block.dimension.spawnParticle("minecraft:endrod", block.center());
+      } catch {
+        // Ignorar
+      }
+      player.sendMessage("§a[Impresora de Cubos de Iones]§r Obtenido §21× Cubo de Iones§r (fuente infinita).");
     },
   });
 }

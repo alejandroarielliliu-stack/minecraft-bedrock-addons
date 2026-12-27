@@ -10,11 +10,13 @@ import {
 } from "@minecraft/server";
 import { SEA_PROPULSOR_ITEM_ID } from "../config/gear.js";
 import { SEA_LEVEL_Y } from "../config/zones.js";
+import { clamp } from "../core/mathUtils.js";
 import {
   isSurvivalLikeGameMode,
   isWaterLikeBlock,
   tryGetBlock,
 } from "../core/playerContext.js";
+import { HYDRO_SPEED, type HydrodynamicsSystem } from "./hydrodynamics.js";
 
 export const SEA_PROPULSOR_COMPONENT_ID = "pelagos:sea_propulsor_behavior";
 
@@ -38,6 +40,8 @@ interface ActivePropulsionState {
 export class SeaPropulsorSystem {
   private readonly activePlayers = new Map<string, ActivePropulsionState>();
   private runHandle: number | undefined;
+
+  constructor(private readonly hydro?: HydrodynamicsSystem) {}
 
   public registerComponent(startupEvent: StartupEvent): void {
     const component: ItemCustomComponent = {
@@ -144,7 +148,15 @@ export class SeaPropulsorSystem {
     const nearSurface =
       headLoc.y >= SEA_LEVEL_Y - 0.6 || !isWaterLikeBlock(aboveHead);
 
-    let horizontalScale = HORIZONTAL_THRUST;
+    const speedRatio = this.hydro
+      ? clamp(
+          this.hydro.computeForPlayer(player) / HYDRO_SPEED.SEAGLIDE_BASE_MPS,
+          0.5,
+          1.15
+        )
+      : 1;
+
+    let horizontalScale = HORIZONTAL_THRUST * speedRatio;
     let verticalStrength = Math.max(
       -MAX_VERTICAL_THRUST,
       Math.min(MAX_VERTICAL_THRUST, dir.y * VERTICAL_THRUST_FACTOR)

@@ -1,0 +1,42 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "pelagos:o2_tank_lightweight_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "TKT",
+      "LGL",
+      " T "
+    ],
+    "key": {
+      "T": {
+        "item": "pelagos:titanium"
+      },
+      "K": {
+        "item": "pelagos:o2_tank_high_capacity"
+      },
+      "L": {
+        "item": "pelagos:lithium"
+      },
+      "G": {
+        "item": "minecraft:glass"
+      }
+    },
+    "unlock": [
+      {
+        "item": "pelagos:o2_tank_high_capacity"
+      },
+      {
+        "item": "pelagos:lithium"
+      }
+    ],
+    "result": {
+      "item": "pelagos:o2_tank_lightweight",
+      "count": 1
+    }
+  }
+}

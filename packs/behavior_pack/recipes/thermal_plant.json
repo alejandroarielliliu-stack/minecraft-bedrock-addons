@@ -1,0 +1,39 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "pelagos:thermal_plant_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "TGT",
+      "TMT",
+      "TTT"
+    ],
+    "key": {
+      "T": {
+        "item": "pelagos:titanium"
+      },
+      "G": {
+        "item": "minecraft:gold_ingot"
+      },
+      "M": {
+        "item": "minecraft:magma"
+      }
+    },
+    "unlock": [
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "minecraft:gold_ingot"
+      }
+    ],
+    "result": {
+      "item": "pelagos:thermal_plant",
+      "count": 1
+    }
+  }
+}

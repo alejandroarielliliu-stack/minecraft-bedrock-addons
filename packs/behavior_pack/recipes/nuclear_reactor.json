@@ -1,0 +1,39 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "pelagos:nuclear_reactor_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "LTL",
+      "LRL",
+      "TTT"
+    ],
+    "key": {
+      "L": {
+        "item": "pelagos:lead"
+      },
+      "T": {
+        "item": "pelagos:titanium"
+      },
+      "R": {
+        "item": "pelagos:reactor_rod"
+      }
+    },
+    "unlock": [
+      {
+        "item": "pelagos:lead"
+      },
+      {
+        "item": "pelagos:titanium"
+      }
+    ],
+    "result": {
+      "item": "pelagos:nuclear_reactor",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:metal_salvage_to_titanium_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:metal_salvage"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:metal_salvage"
+      }
+    ],
+    "result": {
+      "item": "pelagos:titanium",
+      "count": 4
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "pelagos:cook_peeper_recipe"
+    },
+    "tags": [
+      "furnace",
+      "smoker",
+      "campfire"
+    ],
+    "input": "pelagos:live_peeper",
+    "output": "pelagos:cooked_peeper",
+    "unlock": [
+      {
+        "item": "pelagos:live_peeper"
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:disinfected_water_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:salt_deposit"
+      },
+      {
+        "item": "minecraft:kelp"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:salt_deposit"
+      },
+      {
+        "item": "minecraft:kelp"
+      }
+    ],
+    "result": {
+      "item": "pelagos:disinfected_water",
+      "count": 2
+    }
+  }
+}
