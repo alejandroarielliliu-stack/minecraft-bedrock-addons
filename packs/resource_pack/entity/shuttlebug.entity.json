@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "pelagos:shuttlebug",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/pelagos_shuttlebug"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.shuttlebug"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#52b788",
+        "overlay_color": "#90e0ef"
+      }
+    }
+  }
+}

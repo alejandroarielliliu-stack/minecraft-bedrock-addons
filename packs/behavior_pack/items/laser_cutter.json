@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pelagos:laser_cutter",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "pelagos_laser_cutter",
+      "minecraft:max_stack_size": 1,
+      "minecraft:display_name": {
+        "value": "item.pelagos:laser_cutter.name"
+      },
+      "minecraft:hand_equipped": true,
+      "minecraft:durability": {
+        "max_durability": 100
+      },
+      "pelagos:laser_cutter_behavior": {}
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "pelagos:fish_boomerang",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/pelagos_fish_boomerang"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.fish_boomerang"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#219ebc",
+        "overlay_color": "#fb8500"
+      }
+    }
+  }
+}

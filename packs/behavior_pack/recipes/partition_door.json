@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:partition_door_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "minecraft:quartz"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "minecraft:quartz"
+      }
+    ],
+    "result": {
+      "item": "pelagos:partition_door",
+      "count": 1
+    }
+  }
+}

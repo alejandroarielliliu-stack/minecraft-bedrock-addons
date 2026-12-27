@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "pelagos:lava_larva",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/pelagos_lava_larva"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.lava_larva"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#370617",
+        "overlay_color": "#ff6d00"
+      }
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import { type Dimension, ItemStack, type Vector3, system, world } from "@minecraft/server";
+import { pickWeightedEntry, resolveBiomeAt } from "../config/biomes.js";
 import {
   LARGE_DEPOSIT_KYANITE_BLOCK_ID,
   REEFBACK_BARNACLE_BLOCK_ID,
@@ -8,7 +9,13 @@ import { SEA_LEVEL_Y, getEffectiveDepthMeters } from "../config/zones.js";
 import { tryGetBlock } from "../core/playerContext.js";
 import { loadShardedWorldString, saveShardedWorldString } from "../core/shardedStorage.js";
 import { SULFUR_PLANT_BLOCK_ID, type FaunaSystem } from "./fauna.js";
+import { TIGER_PLANT_BLOCK_ID, type FaunaExtendedSystem } from "./faunaExtended.js";
 import { ACID_BRINE_BLOCK_ID, THERMAL_VENT_BLOCK_ID } from "./hazards.js";
+import {
+  BLUEPRINT_FRAGMENT_BLOCK_ID,
+  DATA_BOX_BLOCK_ID,
+  type ProgressionSystem,
+} from "./progression.js";
 
 const SEEDED_ZONES_SHARD_PREFIX = "pelagos:world_spawner_chunks_v1";
 const MAX_TRACKED_CHUNKS = 3500;
@@ -26,25 +33,24 @@ const NATURAL_FLOOR_BLOCKS = new Set<string>([
   "minecraft:magma",
 ]);
 
-const FRAGMENT_BLOCKS = [
-  "pelagos:fragment_sea_propulsor",
-  "pelagos:fragment_grav_trap",
-  "pelagos:fragment_bioreactor",
-  "pelagos:fragment_thermal_plant",
-  "pelagos:fragment_nuclear_reactor",
-  "pelagos:fragment_water_filtration",
-  "pelagos:fragment_acu",
-  "pelagos:fragment_seamoth",
-  "pelagos:fragment_prawn",
-  "pelagos:fragment_cyclops",
-] as const;
+const PLACEABLE_RESOURCE_BLOCKS = new Set<string>([
+  "pelagos:limestone_outcrop",
+  "pelagos:sandstone_outcrop",
+  "pelagos:shale_outcrop",
+  SULFUR_PLANT_BLOCK_ID,
+  REEFBACK_BARNACLE_BLOCK_ID,
+  THERMAL_VENT_BLOCK_ID,
+  ACID_BRINE_BLOCK_ID,
+  LARGE_DEPOSIT_KYANITE_BLOCK_ID,
+  TIGER_PLANT_BLOCK_ID,
+]);
 
 /**
- * Spawner por zona al cargar cada chunk oceánico por primera vez (Parte 2 §3.1):
- *  - Usa puntos candidatos con pesos según profundidad/bioma.
- *  - Finitos: Plantas de Azufre, Percebes Reefback, Chatarra Metálica, Fragmentos escaneables,
- *    Fumarolas Térmicas, Salmuera Ácida profunda y Grandes Depósitos de Cianita.
- *  - Blindado con almacenamiento particionado (`shardedStorage`).
+ * Spawner ponderado por los 22 Biomas al cargar cada chunk oceánico por primera vez
+ * (Parte 2 §3.1 + Bloque 4 §1.2, §3 y §5.1).
+ *  - Genera recursos, Cajas de Datos, Fragmentos escaneables, Plantas Tigre,
+ *    peces comestibles nadando y fauna Bloque 4 según los pesos del bioma.
+ *  - Nunca spawnea fauna de Parte 1 (reservada para Codex).
  */
 export class WorldSpawnerSystem {
   private readonly visited = new Set<string>();
@@ -53,7 +59,11 @@ export class WorldSpawnerSystem {
   private dirty = false;
   private persistCounter = 0;
 
-  constructor(private readonly fauna: FaunaSystem) {}
+  constructor(
+    private readonly fauna: FaunaSystem,
+    private readonly faunaExtended?: FaunaExtendedSystem,
+    private readonly progression?: ProgressionSystem
+  ) {}
 
   public init(): void {
     if (this.runHandle !== undefined) return;
@@ -61,7 +71,7 @@ export class WorldSpawnerSystem {
 
     this.runHandle = system.runInterval(() => {
       this.tick();
-    }, 80); // Cada 4 s (muy ligero en móvil y Realms)
+    }, 80); // Cada 4 s (ligero en móvil y Realms)
   }
 
   public dispose(): void {
@@ -118,10 +128,11 @@ export class WorldSpawnerSystem {
     if (!probe) return false; // Chunk aún no cargado
 
     if (probe.typeId !== "minecraft:water") {
-      return true; // Tierra firme: marcar como evaluado
+      return true;
     }
 
-    // Evaluar 3 puntos candidatos ponderados por profundidad
+    let spawnedFaunaCount = 0;
+
     for (let i = 0; i < 3; i++) {
       const x = baseX + 2 + Math.floor(Math.random() * 12);
       const z = baseZ + 2 + Math.floor(Math.random() * 12);
@@ -133,53 +144,86 @@ export class WorldSpawnerSystem {
       if (!target || target.typeId !== "minecraft:water") continue;
 
       const depthM = getEffectiveDepthMeters(targetLoc.y);
+      const biome = resolveBiomeAt(targetLoc, depthM);
+
+      // Crater Edge (Void): sin recursos ni fauna Bloque 4
+      if (biome.id === "crater_edge_void") {
+        continue;
+      }
+
       const roll = Math.random();
 
-      if (depthM < 100) {
-        // Zona superficial / Kelp / Arrecifes
-        if (roll < 0.08) {
-          this.placeWaterlogged(dim, targetLoc, SULFUR_PLANT_BLOCK_ID);
-          this.fauna.registerSulfurPlant(dim.id, targetLoc);
-        } else if (roll < 0.16) {
-          this.placeWaterlogged(dim, targetLoc, REEFBACK_BARNACLE_BLOCK_ID);
-        } else if (roll < 0.24) {
+      // 1. Recursos del bioma (~32%)
+      if (roll < 0.32 && biome.resourceSpawns.length > 0) {
+        const picked = pickWeightedEntry(biome.resourceSpawns);
+        if (picked) {
+          this.spawnBiomeResource(dim, targetLoc, picked);
+        }
+        continue;
+      }
+
+      // 2. Fragmento escaneable o Caja de Datos (~10%)
+      if (roll < 0.42 && biome.fragmentBlueprints.length > 0) {
+        const bpId =
+          biome.fragmentBlueprints[Math.floor(Math.random() * biome.fragmentBlueprints.length)]!;
+        if (Math.random() < 0.25) {
+          this.placeWaterlogged(dim, targetLoc, DATA_BOX_BLOCK_ID);
+          this.progression?.assignDataBoxBlueprint(dim.id, targetLoc, bpId);
+        } else {
+          this.placeWaterlogged(dim, targetLoc, BLUEPRINT_FRAGMENT_BLOCK_ID);
+          this.progression?.assignFragmentBlueprint(dim.id, targetLoc, bpId);
+        }
+        continue;
+      }
+
+      // 3. Fauna Bloque 4 y Peces Comestibles del bioma (máx. 1 entidad por chunk para FPS móviles)
+      if (spawnedFaunaCount === 0 && roll < 0.62 && biome.faunaSpawns.length > 0) {
+        const faunaId = pickWeightedEntry(biome.faunaSpawns);
+        if (!faunaId) continue;
+
+        if (faunaId === TIGER_PLANT_BLOCK_ID) {
+          this.placeWaterlogged(dim, targetLoc, TIGER_PLANT_BLOCK_ID);
+          this.faunaExtended?.registerTigerPlant(dim.id, targetLoc);
+        } else {
           try {
-            dim.spawnItem(new ItemStack(METAL_SALVAGE_ITEM_ID, 1), {
-              x: x + 0.5,
-              y: floorY + 1.2,
-              z: z + 0.5,
-            });
+            dim.spawnEntity(faunaId, { x: x + 0.5, y: floorY + 2.2, z: z + 0.5 });
+            spawnedFaunaCount++;
           } catch {
-            // Ignorar
+            // Ignorar si no cabe en el volumen
           }
-        } else if (roll < 0.31) {
-          const frag = FRAGMENT_BLOCKS[Math.floor(Math.random() * 4)]!;
-          this.placeWaterlogged(dim, targetLoc, frag);
-        }
-      } else if (depthM < 200) {
-        // Zona media / Talud Crepuscular
-        if (roll < 0.14) {
-          const frag = FRAGMENT_BLOCKS[3 + Math.floor(Math.random() * 5)]!;
-          this.placeWaterlogged(dim, targetLoc, frag);
-        } else if (roll < 0.22) {
-          this.placeBlock(dim, targetLoc, THERMAL_VENT_BLOCK_ID);
-        }
-      } else {
-        // Profundidad extrema (>= 200 m): Salmuera ácida, fumarolas y Cianita
-        if (roll < 0.14) {
-          this.placeBlock(dim, targetLoc, LARGE_DEPOSIT_KYANITE_BLOCK_ID);
-        } else if (roll < 0.24) {
-          this.placeBlock(dim, targetLoc, THERMAL_VENT_BLOCK_ID);
-        } else if (roll < 0.34) {
-          this.placeBlock(dim, targetLoc, ACID_BRINE_BLOCK_ID);
-        } else if (roll < 0.42) {
-          const frag = FRAGMENT_BLOCKS[7 + Math.floor(Math.random() * 3)]!;
-          this.placeWaterlogged(dim, targetLoc, frag);
         }
       }
     }
 
     return true;
+  }
+
+  private spawnBiomeResource(dim: Dimension, loc: Vector3, resourceId: string): void {
+    if (PLACEABLE_RESOURCE_BLOCKS.has(resourceId)) {
+      if (resourceId === LARGE_DEPOSIT_KYANITE_BLOCK_ID || resourceId === THERMAL_VENT_BLOCK_ID) {
+        this.placeBlock(dim, loc, resourceId);
+      } else {
+        this.placeWaterlogged(dim, loc, resourceId);
+      }
+      if (resourceId === SULFUR_PLANT_BLOCK_ID) {
+        this.fauna.registerSulfurPlant(dim.id, loc);
+      } else if (resourceId === TIGER_PLANT_BLOCK_ID) {
+        this.faunaExtended?.registerTigerPlant(dim.id, loc);
+      }
+      return;
+    }
+
+    // Ítem suelto (Chatarra, Sal, Rubí, Uraninita, Níquel, Saco de Gel, etc.)
+    try {
+      const itemId = resourceId === "pelagos:metal_salvage" ? METAL_SALVAGE_ITEM_ID : resourceId;
+      dim.spawnItem(new ItemStack(itemId, 1), {
+        x: loc.x + 0.5,
+        y: loc.y + 0.25,
+        z: loc.z + 0.5,
+      });
+    } catch {
+      // Ignorar
+    }
   }
 
   private placeWaterlogged(dim: Dimension, loc: Vector3, blockId: string): void {
@@ -207,7 +251,11 @@ export class WorldSpawnerSystem {
     for (let y = 58; y >= -40; y -= 2) {
       const blk = tryGetBlock(dim, { x, y, z });
       if (!blk) return undefined;
-      if (blk.typeId === "minecraft:water" || blk.typeId === "minecraft:kelp" || blk.typeId === "minecraft:seagrass") {
+      if (
+        blk.typeId === "minecraft:water" ||
+        blk.typeId === "minecraft:kelp" ||
+        blk.typeId === "minecraft:seagrass"
+      ) {
         continue;
       }
       const oneAbove = tryGetBlock(dim, { x, y: y + 1, z });

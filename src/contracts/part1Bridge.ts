@@ -115,6 +115,7 @@ export interface IPart2WorldApi {
   rollLargeDepositKyanite(random?: () => number): number;
   spawnSeaTreaderShale(dimension: Dimension, location: Vector3): boolean;
   applyEmpDisable(dimensionId: string, center: Vector3, radius: number, durationTicks: number): number;
+  getBiomeIdAt?(dimensionId: string, location: Vector3, playerId?: string): string;
 }
 
 /**
@@ -248,8 +249,62 @@ export class DefaultFifoPowerGrid implements IPowerGridAdapter {
 
 export type DepthResolver = (y: number) => number;
 
+export interface ActiveCreatureDecoy {
+  readonly id: string;
+  readonly dimensionId: string;
+  readonly location: Vector3;
+  readonly radius: number;
+}
+
+export interface ActiveLightSource {
+  readonly id: string;
+  readonly dimensionId: string;
+  readonly location: Vector3;
+  readonly radius: number;
+}
+
+export interface MoonpoolDockAnchor {
+  readonly id: string;
+  readonly baseId: string;
+  readonly dimensionId: string;
+  readonly location: Vector3;
+}
+
+export type VehicleDamageKind = "bite" | "claw" | "fireball" | "ram" | "emp" | "grab" | "electric";
+
+export interface LeviathanGrabRequest {
+  readonly leviathanEntityId: string;
+  readonly leviathanTypeId: string;
+  readonly vehicleEntityId: string;
+  readonly vehicleKind: VehicleKind;
+  readonly minDamagePercent: number;
+  readonly maxDamagePercent: number;
+}
+
 /**
- * Registro central de puentes entre Parte 1 y Parte 2.
+ * Interfaz de combate y física de vehículos que Parte 1C implementará e inyectará en `PelagosBridge`
+ * para que Parte 1B (Crabsquid, Warper, Lava Larva, Reaper, Ghost, Sea Dragon) interactúe sin acoplamiento.
+ */
+export interface IPart1VehicleCombatAdapter {
+  getPlayerNoiseRadius?(player: Player): number;
+  applyVehicleDamage?(player: Player, amount: number, kind: VehicleDamageKind): boolean;
+  startLeviathanGrab?(player: Player, req: LeviathanGrabRequest): boolean;
+  ejectPlayerFromVehicle?(player: Player, allowCyclops?: boolean): boolean;
+  isVehicleShieldActive?(player: Player): boolean;
+  drainVehicleEnergy?(vehicleEntityId: string, amount: number): boolean;
+}
+
+export interface ThermalAttackPayload {
+  readonly attackerId: string;
+  readonly targetId: string;
+  readonly targetTypeId: string;
+  readonly baseDamage: number;
+  readonly thermalDamage: number;
+  readonly isThermal: true;
+}
+
+/**
+ * Registro central de puentes entre Parte 1, Parte 2 y Bloque 3.
  * Permite registrar adaptadores externos en cualquier orden durante `startup` o `worldLoad`.
  */
 export class PelagosBridgeRegistry {
@@ -259,6 +314,30 @@ export class PelagosBridgeRegistry {
   private depthResolver: DepthResolver | undefined;
   private part2Api: IPart2WorldApi | undefined;
   private readonly empListeners: ((dimensionId: string, center: Vector3, radius: number, durationTicks: number) => number)[] = [];
+  private readonly fireExtinguishListeners: ((dimensionId: string, center: Vector3, radius: number) => number)[] = [];
+  private readonly tigerPlantBaseHitListeners: ((dimensionId: string, blockLocation: Vector3, damage: number) => void)[] = [];
+  private readonly lightSourceProviders: (() => readonly ActiveLightSource[])[] = [];
+  private readonly stasisImmuneEntityTypes = new Set<string>(["pelagos:warper"]);
+  private readonly stasisImmunePredicates: ((entityTypeId: string, entityId: string) => boolean)[] = [];
+  private containerOccupancyChecker:
+    | ((dimensionId: string, min: Vector3, max: Vector3) => boolean)
+    | undefined;
+  private moonpoolProvider: (() => readonly MoonpoolDockAnchor[]) | undefined;
+  private vehicleCombatAdapter: IPart1VehicleCombatAdapter | undefined;
+  private readonly vehicleShieldListeners: ((vehicleId: string) => void)[] = [];
+  /** Mapa `vehicleId -> Set<larvaEntityId>` (soporta 44 sockets Cyclops / 12 P.R.A.W.N.). */
+  private readonly attachedLarvaeByVehicle = new Map<string, Set<string>>();
+  private readonly larvaToVehicle = new Map<string, string>();
+  private readonly heatImmuneEntityTypes = new Set<string>([
+    "pelagos:sea_dragon",
+    "pelagos:sea_dragon_leviathan",
+    "pelagos:lava_lizard",
+    "pelagos:lava_larva",
+    "minecraft:blaze",
+    "minecraft:magma_cube",
+  ]);
+  private decoyProvider: (() => readonly ActiveCreatureDecoy[]) | undefined;
+  private lastThermalAttack: ThermalAttackPayload | undefined;
 
   public registerHabitatProvider(provider: IPart1HabitatProvider, priorityFront = false): void {
     if (priorityFront) {
@@ -346,6 +425,250 @@ export class PelagosBridgeRegistry {
       if (ctx) return ctx;
     }
     return undefined;
+  }
+
+  /** Permite a Parte 1 registrar criaturas inmunes al +20 daño térmico del Termocuchillo. */
+  public registerHeatImmuneEntityType(entityTypeId: string): void {
+    this.heatImmuneEntityTypes.add(entityTypeId);
+  }
+
+  public isEntityHeatImmune(entityTypeId: string): boolean {
+    return this.heatImmuneEntityTypes.has(entityTypeId);
+  }
+
+  public recordThermalAttack(payload: ThermalAttackPayload): void {
+    this.lastThermalAttack = payload;
+  }
+
+  public getLastThermalAttack(): ThermalAttackPayload | undefined {
+    return this.lastThermalAttack;
+  }
+
+  /** Hook para que el Extintor apague también futuros incendios en el Cyclops de Parte 1. */
+  public registerFireExtinguishListener(
+    listener: (dimensionId: string, center: Vector3, radius: number) => number
+  ): void {
+    this.fireExtinguishListeners.push(listener);
+  }
+
+  public broadcastFireExtinguish(dimensionId: string, center: Vector3, radius: number): number {
+    let extinguished = 0;
+    for (const listener of this.fireExtinguishListeners) {
+      extinguished += listener(dimensionId, center, radius);
+    }
+    return extinguished;
+  }
+
+  /** Hook de Señuelos de Criaturas para fauna de Parte 2 y depredadores de Parte 1. */
+  public setDecoyProvider(provider: () => readonly ActiveCreatureDecoy[]): void {
+    this.decoyProvider = provider;
+  }
+
+  public getActiveDecoys(): readonly ActiveCreatureDecoy[] {
+    return this.decoyProvider ? this.decoyProvider() : [];
+  }
+
+  /** Hook para que Parte 1 pueda abrir fugas/brechas si una espina de Planta Tigre impacta un bloque de base. */
+  public registerTigerPlantBaseHitListener(
+    listener: (dimensionId: string, blockLocation: Vector3, damage: number) => void
+  ): void {
+    this.tigerPlantBaseHitListeners.push(listener);
+  }
+
+  public broadcastTigerPlantBaseHit(
+    dimensionId: string,
+    blockLocation: Vector3,
+    damage: number
+  ): void {
+    for (const listener of this.tigerPlantBaseHitListeners) {
+      listener(dimensionId, blockLocation, damage);
+    }
+  }
+
+  /** Fuentes de luz activas (linternas, bengalas, focos y futuros faros de vehículos de Parte 1) para Boneshark. */
+  public registerLightSourceProvider(provider: () => readonly ActiveLightSource[]): void {
+    this.lightSourceProviders.push(provider);
+  }
+
+  public getActiveLightSources(): ActiveLightSource[] {
+    const all: ActiveLightSource[] = [];
+    for (const p of this.lightSourceProviders) {
+      all.push(...p());
+    }
+    return all;
+  }
+
+  /** Inmunidad al Rifle de Estasis (ej. Warpers y Crabsnakes ocultos en Parte 1B). */
+  public registerStasisImmuneEntityType(entityTypeId: string): void {
+    this.stasisImmuneEntityTypes.add(entityTypeId);
+  }
+
+  public registerStasisImmunePredicate(
+    predicate: (entityTypeId: string, entityId: string) => boolean
+  ): void {
+    this.stasisImmunePredicates.push(predicate);
+  }
+
+  public isStasisImmune(entityTypeId: string, entityId = ""): boolean {
+    if (this.stasisImmuneEntityTypes.has(entityTypeId)) {
+      return true;
+    }
+    for (const pred of this.stasisImmunePredicates) {
+      if (pred(entityTypeId, entityId)) return true;
+    }
+    return false;
+  }
+
+  /** Consulta de contenedores ocupados (taquillas/cofres) para bloquear desconstrucción (§1.4). */
+  public setContainerOccupancyChecker(
+    checker: (dimensionId: string, min: Vector3, max: Vector3) => boolean
+  ): void {
+    this.containerOccupancyChecker = checker;
+  }
+
+  public hasOccupiedContainerInBox(dimensionId: string, min: Vector3, max: Vector3): boolean {
+    return this.containerOccupancyChecker ? this.containerOccupancyChecker(dimensionId, min, max) : false;
+  }
+
+  /** Hook de Moonpools construidos listo para acoplamiento de Seamoth / P.R.A.W.N. en Parte 1C. */
+  public setMoonpoolProvider(provider: () => readonly MoonpoolDockAnchor[]): void {
+    this.moonpoolProvider = provider;
+  }
+
+  public getMoonpools(): readonly MoonpoolDockAnchor[] {
+    return this.moonpoolProvider ? this.moonpoolProvider() : [];
+  }
+
+  /** Helper conveniente con duración en milisegundos (para Crabsquid EMP Parte 1B). */
+  public applyEmpPulseMs(
+    dimensionId: string,
+    center: Vector3,
+    radius: number,
+    durationMs: number,
+    nowTick: number
+  ): number {
+    const durationTicks = Math.max(1, Math.ceil(durationMs / 50));
+    return this.broadcastEmp(dimensionId, center, radius, durationTicks, nowTick);
+  }
+
+  // ── Hooks Parte 1B <-> Parte 1C (Vehículos, Ruido, Agarre, Expulsión, Escudo, Larvas) ──
+
+  public setVehicleCombatAdapter(adapter: IPart1VehicleCombatAdapter | undefined): void {
+    this.vehicleCombatAdapter = adapter;
+  }
+
+  /** Radio de esfera de ruido (m) del jugador o vehículo actual (0 si Cyclops apagado). */
+  public getPlayerNoiseRadius(player: Player): number {
+    if (this.vehicleCombatAdapter?.getPlayerNoiseRadius) {
+      return Math.max(0, this.vehicleCombatAdapter.getPlayerNoiseRadius(player));
+    }
+    return player.isSneaking ? 8 : 18;
+  }
+
+  public applyVehicleDamage(
+    player: Player,
+    amount: number,
+    kind: VehicleDamageKind
+  ): boolean {
+    if (this.vehicleCombatAdapter?.applyVehicleDamage) {
+      return this.vehicleCombatAdapter.applyVehicleDamage(player, amount, kind);
+    }
+    return false;
+  }
+
+  public startLeviathanGrab(player: Player, req: LeviathanGrabRequest): boolean {
+    if (this.vehicleCombatAdapter?.startLeviathanGrab) {
+      return this.vehicleCombatAdapter.startLeviathanGrab(player, req);
+    }
+    return false;
+  }
+
+  /**
+   * Expulsa al jugador de su vehículo (usado por Warper).
+   * Regla estricta (§1.2): NUNCA expulsa del Cyclops cuando `allowCyclops === false`.
+   */
+  public ejectPlayerFromVehicle(player: Player, allowCyclops = false): boolean {
+    const vehicle = this.getPlayerVehicle(player);
+    if (!vehicle) return false;
+    if (vehicle.kind === "cyclops" && !allowCyclops) {
+      return false;
+    }
+    if (this.vehicleCombatAdapter?.ejectPlayerFromVehicle) {
+      return this.vehicleCombatAdapter.ejectPlayerFromVehicle(player, allowCyclops);
+    }
+    return true;
+  }
+
+  public isVehicleShieldActive(player: Player): boolean {
+    return this.vehicleCombatAdapter?.isVehicleShieldActive?.(player) ?? false;
+  }
+
+  public drainVehicleEnergy(vehicleEntityId: string, amount: number): boolean {
+    return this.vehicleCombatAdapter?.drainVehicleEnergy?.(vehicleEntityId, amount) ?? false;
+  }
+
+  public registerVehicleShieldListener(listener: (vehicleId: string) => void): void {
+    this.vehicleShieldListeners.push(listener);
+  }
+
+  /** Cuando el Escudo del Cyclops se activa, despega al instante todas las Lava Larvas adheridas. */
+  public broadcastVehicleShieldActivated(vehicleId: string): number {
+    const detached = this.detachAllLavaLarvae(vehicleId);
+    for (const listener of this.vehicleShieldListeners) {
+      listener(vehicleId);
+    }
+    return detached;
+  }
+
+  /**
+   * Adhiere una Lava Larva a un socket libre del vehículo (44 Cyclops / 12 P.R.A.W.N.).
+   */
+  public attachLavaLarvaToVehicle(
+    larvaEntityId: string,
+    vehicleId: string,
+    maxSockets: number
+  ): boolean {
+    const currentVeh = this.larvaToVehicle.get(larvaEntityId);
+    if (currentVeh === vehicleId) return true;
+    if (currentVeh) {
+      this.attachedLarvaeByVehicle.get(currentVeh)?.delete(larvaEntityId);
+    }
+    let set = this.attachedLarvaeByVehicle.get(vehicleId);
+    if (!set) {
+      set = new Set<string>();
+      this.attachedLarvaeByVehicle.set(vehicleId, set);
+    }
+    if (set.size >= maxSockets) {
+      return false;
+    }
+    set.add(larvaEntityId);
+    this.larvaToVehicle.set(larvaEntityId, vehicleId);
+    return true;
+  }
+
+  public detachLavaLarva(larvaEntityId: string): boolean {
+    const vehId = this.larvaToVehicle.get(larvaEntityId);
+    if (!vehId) return false;
+    this.larvaToVehicle.delete(larvaEntityId);
+    this.attachedLarvaeByVehicle.get(vehId)?.delete(larvaEntityId);
+    return true;
+  }
+
+  public detachAllLavaLarvae(vehicleId: string): number {
+    const set = this.attachedLarvaeByVehicle.get(vehicleId);
+    if (!set) return 0;
+    const count = set.size;
+    for (const larvaId of set) {
+      this.larvaToVehicle.delete(larvaId);
+    }
+    set.clear();
+    this.attachedLarvaeByVehicle.delete(vehicleId);
+    return count;
+  }
+
+  public getAttachedLavaLarvae(vehicleId: string): readonly string[] {
+    const set = this.attachedLarvaeByVehicle.get(vehicleId);
+    return set ? Array.from(set) : [];
   }
 }
 

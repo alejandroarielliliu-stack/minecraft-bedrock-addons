@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:bleach_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:salt_deposit"
+      },
+      {
+        "item": "pelagos:coral_tube_sample"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:salt_deposit"
+      },
+      {
+        "item": "pelagos:coral_tube_sample"
+      }
+    ],
+    "result": {
+      "item": "pelagos:bleach",
+      "count": 1
+    }
+  }
+}

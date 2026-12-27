@@ -8,6 +8,7 @@ import {
   type Vector3,
 } from "@minecraft/server";
 import {
+  COMPASS_ITEM_ID,
   type FinsConfig,
   OXYGEN_TANK_BY_ITEM_ID,
   OXYGEN_TANK_UHC_ITEM_ID,
@@ -18,6 +19,7 @@ import {
   REBREATHER_ITEM_ID,
   REINFORCED_DIVE_SUIT_ITEM_ID,
   SEA_PROPULSOR_ITEM_ID,
+  STILLSUIT_ITEM_ID,
   SWIM_FINS_BY_ITEM_ID,
   HELD_PENALTY_TOOL_IDS,
 } from "../config/gear.js";
@@ -59,6 +61,8 @@ export interface PlayerPelagosGear {
   readonly hasUnequippedFinsInInventory: boolean;
   readonly hasRebreather: boolean;
   readonly hasReinforcedDiveSuit: boolean;
+  readonly hasStillsuit: boolean;
+  readonly hasCompass: boolean;
   readonly hasFullRadiationSuit: boolean;
   readonly radiationPiecesEquipped: number;
   readonly holdingSeaglide: boolean;
@@ -166,6 +170,8 @@ export function getPlayerPelagosGear(player: Player): PlayerPelagosGear {
   let equippedFins: FinsConfig | undefined;
   let hasRebreather = false;
   let hasReinforcedDiveSuit = false;
+  let hasStillsuit = false;
+  let hasCompass = false;
   let hasRadHelmet = false;
   let hasRadSuit = false;
   let hasRadGloves = false;
@@ -192,6 +198,7 @@ export function getPlayerPelagosGear(player: Player): PlayerPelagosGear {
     if (legsItem) {
       if (legsItem.typeId === RADIATION_SUIT_ITEM_ID) hasRadSuit = true;
       if (legsItem.typeId === REINFORCED_DIVE_SUIT_ITEM_ID) hasReinforcedDiveSuit = true;
+      if (legsItem.typeId === STILLSUIT_ITEM_ID) hasStillsuit = true;
     }
 
     const feetItem = equippable.getEquipment(EquipmentSlot.Feet);
@@ -202,6 +209,9 @@ export function getPlayerPelagosGear(player: Player): PlayerPelagosGear {
     const offhandItem = equippable.getEquipment(EquipmentSlot.Offhand);
     if (offhandItem?.typeId === RADIATION_GLOVES_ITEM_ID) {
       hasRadGloves = true;
+    }
+    if (offhandItem?.typeId === COMPASS_ITEM_ID) {
+      hasCompass = true;
     }
 
     const mainItem = equippable.getEquipment(EquipmentSlot.Mainhand);
@@ -232,6 +242,9 @@ export function getPlayerPelagosGear(player: Player): PlayerPelagosGear {
       if (item.typeId === OXYGEN_TANK_UHC_ITEM_ID) {
         extraUhcTanksInInventory += item.amount;
       }
+      if (item.typeId === COMPASS_ITEM_ID) {
+        hasCompass = true;
+      }
     }
   }
 
@@ -245,6 +258,8 @@ export function getPlayerPelagosGear(player: Player): PlayerPelagosGear {
     hasUnequippedFinsInInventory,
     hasRebreather,
     hasReinforcedDiveSuit,
+    hasStillsuit,
+    hasCompass,
     hasFullRadiationSuit: radiationPiecesEquipped === 3,
     radiationPiecesEquipped,
     holdingSeaglide,

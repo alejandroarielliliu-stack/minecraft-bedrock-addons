@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pelagos:pda",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "pelagos_pda",
+      "minecraft:max_stack_size": 1,
+      "minecraft:display_name": {
+        "value": "item.pelagos:pda.name"
+      },
+      "pelagos:pda_behavior": {}
+    }
+  }
+}

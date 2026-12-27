@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "pelagos:rabbit_ray",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/pelagos_rabbit_ray"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.rabbit_ray"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#00b4d8",
+        "overlay_color": "#ffffff"
+      }
+    }
+  }
+}

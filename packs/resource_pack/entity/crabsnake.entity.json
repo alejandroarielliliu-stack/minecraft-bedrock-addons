@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "pelagos:crabsnake",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/pelagos_crabsnake"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.crabsnake"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#b5179e",
+        "overlay_color": "#ff4d6d"
+      }
+    }
+  }
+}

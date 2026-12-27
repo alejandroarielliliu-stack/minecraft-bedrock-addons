@@ -1,0 +1,37 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:hydrochloric_acid_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:deep_shroom"
+      },
+      {
+        "item": "pelagos:deep_shroom"
+      },
+      {
+        "item": "pelagos:deep_shroom"
+      },
+      {
+        "item": "pelagos:salt_deposit"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:deep_shroom"
+      },
+      {
+        "item": "pelagos:salt_deposit"
+      }
+    ],
+    "result": {
+      "item": "pelagos:hydrochloric_acid",
+      "count": 1
+    }
+  }
+}

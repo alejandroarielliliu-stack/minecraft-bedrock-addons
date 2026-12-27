@@ -111,6 +111,186 @@
     },
     "pelagos_fragment_cyclops": {
       "textures": "textures/blocks/pelagos_fragment_cyclops"
+    },
+    "pelagos_fabricator": {
+      "textures": "textures/blocks/pelagos_fabricator"
+    },
+    "pelagos_modification_station": {
+      "textures": "textures/blocks/pelagos_modification_station"
+    },
+    "pelagos_radio_console": {
+      "textures": "textures/blocks/pelagos_radio_console"
+    },
+    "pelagos_medkit_fabricator": {
+      "textures": "textures/blocks/pelagos_medkit_fabricator"
+    },
+    "pelagos_lifepod_locker": {
+      "textures": "textures/blocks/pelagos_lifepod_locker"
+    },
+    "pelagos_exterior_growbed": {
+      "textures": "textures/blocks/pelagos_exterior_growbed"
+    },
+    "pelagos_interior_growbed": {
+      "textures": "textures/blocks/pelagos_interior_growbed"
+    },
+    "pelagos_plant_pot": {
+      "textures": "textures/blocks/pelagos_plant_pot"
+    },
+    "pelagos_chair": {
+      "textures": "textures/blocks/pelagos_chair"
+    },
+    "pelagos_bench": {
+      "textures": "textures/blocks/pelagos_bench"
+    },
+    "pelagos_bed": {
+      "textures": "textures/blocks/pelagos_bed"
+    },
+    "pelagos_battery_charger": {
+      "textures": "textures/blocks/pelagos_battery_charger"
+    },
+    "pelagos_power_cell_charger": {
+      "textures": "textures/blocks/pelagos_power_cell_charger"
+    },
+    "pelagos_coffee_machine": {
+      "textures": "textures/blocks/pelagos_coffee_machine"
+    },
+    "pelagos_vending_machine": {
+      "textures": "textures/blocks/pelagos_vending_machine"
+    },
+    "pelagos_standing_locker": {
+      "textures": "textures/blocks/pelagos_standing_locker"
+    },
+    "pelagos_wall_locker": {
+      "textures": "textures/blocks/pelagos_wall_locker"
+    },
+    "pelagos_waterproof_locker": {
+      "textures": "textures/blocks/pelagos_waterproof_locker"
+    },
+    "pelagos_small_aquarium": {
+      "textures": "textures/blocks/pelagos_small_aquarium"
+    },
+    "pelagos_floodlight": {
+      "textures": "textures/blocks/pelagos_floodlight"
+    },
+    "pelagos_wall_sign": {
+      "textures": "textures/blocks/pelagos_wall_sign"
+    },
+    "pelagos_beacon_node": {
+      "textures": "textures/blocks/pelagos_beacon_node"
+    },
+    "pelagos_creature_decoy_node": {
+      "textures": "textures/blocks/pelagos_creature_decoy_node"
+    },
+    "pelagos_sealed_door": {
+      "textures": "textures/blocks/pelagos_sealed_door"
+    },
+    "pelagos_aurora_fire": {
+      "textures": "textures/blocks/pelagos_aurora_fire"
+    },
+    "pelagos_tiger_plant": {
+      "textures": "textures/blocks/pelagos_tiger_plant"
+    },
+    "pelagos_gas_pod_node": {
+      "textures": "textures/blocks/pelagos_gas_pod_node"
+    },
+    "pelagos_floating_air_pump": {
+      "textures": "textures/blocks/pelagos_floating_air_pump"
+    },
+    "pelagos_base_air_pump": {
+      "textures": "textures/blocks/pelagos_base_air_pump"
+    },
+    "pelagos_pipe": {
+      "textures": "textures/blocks/pelagos_pipe"
+    },
+    "pelagos_data_box": {
+      "textures": "textures/blocks/pelagos_data_box"
+    },
+    "pelagos_blueprint_fragment": {
+      "textures": "textures/blocks/pelagos_blueprint_fragment"
+    },
+    "pelagos_tablet_pedestal_purple": {
+      "textures": "textures/blocks/pelagos_tablet_pedestal_purple"
+    },
+    "pelagos_tablet_pedestal_orange": {
+      "textures": "textures/blocks/pelagos_tablet_pedestal_orange"
+    },
+    "pelagos_tablet_pedestal_blue": {
+      "textures": "textures/blocks/pelagos_tablet_pedestal_blue"
+    },
+    "pelagos_force_field": {
+      "textures": "textures/blocks/pelagos_force_field"
+    },
+    "pelagos_pcf_incubator": {
+      "textures": "textures/blocks/pelagos_pcf_incubator"
+    },
+    "pelagos_reinforcement": {
+      "textures": "textures/blocks/pelagos_reinforcement"
+    },
+    "pelagos_bulkhead": {
+      "textures": "textures/blocks/pelagos_bulkhead"
+    },
+    "pelagos_foundation": {
+      "textures": "textures/blocks/pelagos_foundation"
+    },
+    "pelagos_vertical_connector": {
+      "textures": "textures/blocks/pelagos_vertical_connector"
+    },
+    "pelagos_compartment_i": {
+      "textures": "textures/blocks/pelagos_compartment_i"
+    },
+    "pelagos_compartment_l": {
+      "textures": "textures/blocks/pelagos_compartment_l"
+    },
+    "pelagos_compartment_t": {
+      "textures": "textures/blocks/pelagos_compartment_t"
+    },
+    "pelagos_compartment_x": {
+      "textures": "textures/blocks/pelagos_compartment_x"
+    },
+    "pelagos_glass_compartment_i": {
+      "textures": "textures/blocks/pelagos_glass_compartment_i"
+    },
+    "pelagos_glass_compartment_l": {
+      "textures": "textures/blocks/pelagos_glass_compartment_l"
+    },
+    "pelagos_multipurpose_room": {
+      "textures": "textures/blocks/pelagos_multipurpose_room"
+    },
+    "pelagos_large_room": {
+      "textures": "textures/blocks/pelagos_large_room"
+    },
+    "pelagos_multipurpose_glass_dome": {
+      "textures": "textures/blocks/pelagos_multipurpose_glass_dome"
+    },
+    "pelagos_large_room_glass_dome": {
+      "textures": "textures/blocks/pelagos_large_room_glass_dome"
+    },
+    "pelagos_moonpool": {
+      "textures": "textures/blocks/pelagos_moonpool"
+    },
+    "pelagos_scanner_room": {
+      "textures": "textures/blocks/pelagos_scanner_room"
+    },
+    "pelagos_observatory": {
+      "textures": "textures/blocks/pelagos_observatory"
+    },
+    "pelagos_base_hatch": {
+      "textures": "textures/blocks/pelagos_base_hatch"
+    },
+    "pelagos_base_window": {
+      "textures": "textures/blocks/pelagos_base_window"
+    },
+    "pelagos_partition": {
+      "textures": "textures/blocks/pelagos_partition"
+    },
+    "pelagos_partition_door": {
+      "textures": "textures/blocks/pelagos_partition_door"
+    },
+    "pelagos_hull_breach": {
+      "textures": "textures/blocks/pelagos_hull_breach"
+    },
+    "pelagos_power_transmitter": {
+      "textures": "textures/blocks/pelagos_power_transmitter"
     }
   }
 }

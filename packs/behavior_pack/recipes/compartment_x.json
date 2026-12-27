@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "pelagos:compartment_x_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " T ",
+      "T T"
+    ],
+    "key": {
+      "T": {
+        "item": "pelagos:titanium"
+      }
+    },
+    "unlock": [
+      {
+        "item": "pelagos:titanium"
+      }
+    ],
+    "result": {
+      "item": "pelagos:compartment_x",
+      "count": 1
+    }
+  }
+}

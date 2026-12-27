@@ -1,4 +1,5 @@
 import { type Player, system, world } from "@minecraft/server";
+import { resolveBiomeAt } from "../config/biomes.js";
 import { PelagosBridge } from "../contracts/part1Bridge.js";
 import { getPlayerSubmersionInfo } from "../core/playerContext.js";
 
@@ -19,7 +20,13 @@ export class DepthFogSystem {
         if (!player.isValid) continue;
         const habitat = PelagosBridge.getPlayerHabitat(player);
         const insideDry = habitat !== undefined && !habitat.isFlooded;
-        this.syncFog(player, insideDry ? undefined : getPlayerSubmersionInfo(player).zone?.fogId);
+        const sub = getPlayerSubmersionInfo(player);
+        const desiredFog = insideDry
+          ? undefined
+          : sub.isUnderwater
+            ? resolveBiomeAt(player.location, sub.effectiveDepthMeters, player.id).fogId
+            : undefined;
+        this.syncFog(player, desiredFog);
 
         if (!insideDry) {
           this.insideDryHabitat.delete(player.id);

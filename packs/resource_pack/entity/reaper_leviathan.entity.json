@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "pelagos:reaper_leviathan",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/pelagos_reaper_leviathan"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.reaper_leviathan"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#f8f9fa",
+        "overlay_color": "#d90429"
+      }
+    }
+  }
+}

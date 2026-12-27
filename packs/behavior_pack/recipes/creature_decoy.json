@@ -1,0 +1,37 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:creature_decoy_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "pelagos:wiring_kit"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "pelagos:wiring_kit"
+      }
+    ],
+    "result": {
+      "item": "pelagos:creature_decoy",
+      "count": 3
+    }
+  }
+}

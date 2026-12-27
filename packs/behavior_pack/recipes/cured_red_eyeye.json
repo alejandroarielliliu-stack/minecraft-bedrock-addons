@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:cured_red_eyeye_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:live_red_eyeye"
+      },
+      {
+        "item": "pelagos:salt_deposit"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:live_red_eyeye"
+      },
+      {
+        "item": "pelagos:salt_deposit"
+      }
+    ],
+    "result": {
+      "item": "pelagos:cured_red_eyeye",
+      "count": 1
+    }
+  }
+}

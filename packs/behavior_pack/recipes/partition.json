@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "pelagos:partition_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "T "
+    ],
+    "key": {
+      "T": {
+        "item": "pelagos:titanium"
+      }
+    },
+    "unlock": [
+      {
+        "item": "pelagos:titanium"
+      }
+    ],
+    "result": {
+      "item": "pelagos:partition",
+      "count": 1
+    }
+  }
+}

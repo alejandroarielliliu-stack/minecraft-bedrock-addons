@@ -49,12 +49,37 @@ interface ActiveScanSession {
 export class ScannerSystem {
   private readonly activeScans = new Map<string, ActiveScanSession>();
   private readonly progressCache = new Map<string, Record<string, number>>();
+  private dynamicFragmentResolver: ((dimensionId: string, location: Vector3) => string | undefined) | undefined;
   private runHandle: number | undefined;
 
   constructor(
     private readonly gameModes: GameModeManager,
     private readonly kharaa?: KharaaSystem
   ) {}
+
+  public setDynamicFragmentResolver(
+    resolver: (dimensionId: string, location: Vector3) => string | undefined
+  ): void {
+    this.dynamicFragmentResolver = resolver;
+  }
+
+  /**
+   * Desbloquea el plano completo al instante (usado por Cajas de Datos `pelagos:data_box`).
+   */
+  public unlockBlueprintFull(
+    player: Player,
+    blueprintId: string
+  ): { wasDuplicate: boolean; displayName: string } {
+    const bp = BLUEPRINT_BY_ID.get(blueprintId) ?? BLUEPRINTS[0]!;
+    const progress = this.getPlayerProgress(player);
+    const current = progress[bp.id] ?? 0;
+    const wasDuplicate = current >= bp.requiredFragments;
+    if (!wasDuplicate) {
+      progress[bp.id] = bp.requiredFragments;
+      this.savePlayerProgress(player, progress);
+    }
+    return { wasDuplicate, displayName: bp.displayName };
+  }
 
   public registerComponents(startupEvent: StartupEvent): void {
     const comp: ItemCustomComponent = {
@@ -162,9 +187,13 @@ export class ScannerSystem {
 
     if (hitBlock?.block) {
       const typeId = hitBlock.block.typeId;
-      const bp = BLUEPRINT_BY_SCAN_TARGET.get(typeId);
+      const loc = hitBlock.block.location;
+      let bp = BLUEPRINT_BY_SCAN_TARGET.get(typeId);
+      if (!bp && typeId === "pelagos:blueprint_fragment" && this.dynamicFragmentResolver) {
+        const resolvedId = this.dynamicFragmentResolver(hitBlock.block.dimension.id, loc);
+        if (resolvedId) bp = BLUEPRINT_BY_ID.get(resolvedId);
+      }
       if (bp) {
-        const loc = hitBlock.block.location;
         const targetKey = `${hitBlock.block.dimension.id}:${loc.x},${loc.y},${loc.z}`;
         const existing = this.activeScans.get(player.id);
         if (existing?.targetKey === targetKey) {
@@ -176,7 +205,8 @@ export class ScannerSystem {
           blueprintId: bp.id,
           dimensionId: hitBlock.block.dimension.id,
           location: loc,
-          isFragmentBlock: typeId.startsWith("pelagos:fragment_"),
+          isFragmentBlock:
+            typeId.startsWith("pelagos:fragment_") || typeId === "pelagos:blueprint_fragment",
           elapsedSeconds: 0,
           energyRemainder: 0,
         });

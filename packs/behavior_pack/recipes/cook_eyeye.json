@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "pelagos:cook_eyeye_recipe"
+    },
+    "tags": [
+      "furnace",
+      "smoker",
+      "campfire"
+    ],
+    "input": "pelagos:live_eyeye",
+    "output": "pelagos:cooked_eyeye",
+    "unlock": [
+      {
+        "item": "pelagos:live_eyeye"
+      }
+    ]
+  }
+}

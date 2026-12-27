@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "pelagos:fish_hoverfish",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/pelagos_fish_hoverfish"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.fish_hoverfish"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#2ec4b6",
+        "overlay_color": "#cbf3f0"
+      }
+    }
+  }
+}

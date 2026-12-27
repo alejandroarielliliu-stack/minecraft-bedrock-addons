@@ -1,0 +1,111 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.pelagos.ghost_leviathan_adult",
+        "texture_width": 32,
+        "texture_height": 32,
+        "visible_bounds_width": 44,
+        "visible_bounds_height": 10,
+        "visible_bounds_offset": [
+          0,
+          1.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            12,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -44,
+                12,
+                -320
+              ],
+              "size": [
+                88,
+                24,
+                48
+              ],
+              "uv": [
+                0,
+                16
+              ]
+            },
+            {
+              "origin": [
+                -22,
+                8,
+                -272
+              ],
+              "size": [
+                44,
+                34,
+                120
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -18,
+                10,
+                -152
+              ],
+              "size": [
+                36,
+                30,
+                160
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -14,
+                12,
+                8
+              ],
+              "size": [
+                28,
+                24,
+                160
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -8,
+                14,
+                168
+              ],
+              "size": [
+                16,
+                18,
+                152
+              ],
+              "uv": [
+                0,
+                16
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

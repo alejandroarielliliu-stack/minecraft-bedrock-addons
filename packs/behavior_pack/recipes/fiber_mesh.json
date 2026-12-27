@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:fiber_mesh_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:creepvine_sample"
+      },
+      {
+        "item": "pelagos:creepvine_sample"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:creepvine_sample"
+      }
+    ],
+    "result": {
+      "item": "pelagos:fiber_mesh",
+      "count": 1
+    }
+  }
+}

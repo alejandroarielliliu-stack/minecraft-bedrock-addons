@@ -1,0 +1,46 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:laser_cutter_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:diamond"
+      },
+      {
+        "item": "minecraft:diamond"
+      },
+      {
+        "item": "pelagos:battery"
+      },
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "pelagos:cave_sulfur"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:diamond"
+      },
+      {
+        "item": "pelagos:battery"
+      },
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "pelagos:cave_sulfur"
+      }
+    ],
+    "result": {
+      "item": "pelagos:laser_cutter",
+      "count": 1
+    }
+  }
+}

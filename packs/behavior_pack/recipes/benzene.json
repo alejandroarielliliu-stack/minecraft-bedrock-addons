@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:benzene_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:blood_oil"
+      },
+      {
+        "item": "pelagos:blood_oil"
+      },
+      {
+        "item": "pelagos:blood_oil"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:blood_oil"
+      }
+    ],
+    "result": {
+      "item": "pelagos:benzene",
+      "count": 1
+    }
+  }
+}

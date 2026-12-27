@@ -1,0 +1,175 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.pelagos.reaper_leviathan",
+        "texture_width": 32,
+        "texture_height": 32,
+        "visible_bounds_width": 32,
+        "visible_bounds_height": 8,
+        "visible_bounds_offset": [
+          0,
+          1.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            12,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -20,
+                6,
+                -224
+              ],
+              "size": [
+                40,
+                32,
+                64
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -30,
+                14,
+                -260
+              ],
+              "size": [
+                10,
+                12,
+                42
+              ],
+              "uv": [
+                0,
+                16
+              ]
+            },
+            {
+              "origin": [
+                20,
+                14,
+                -260
+              ],
+              "size": [
+                10,
+                12,
+                42
+              ],
+              "uv": [
+                0,
+                16
+              ]
+            },
+            {
+              "origin": [
+                -26,
+                2,
+                -252
+              ],
+              "size": [
+                8,
+                10,
+                36
+              ],
+              "uv": [
+                0,
+                16
+              ]
+            },
+            {
+              "origin": [
+                18,
+                2,
+                -252
+              ],
+              "size": [
+                8,
+                10,
+                36
+              ],
+              "uv": [
+                0,
+                16
+              ]
+            },
+            {
+              "origin": [
+                -18,
+                8,
+                -160
+              ],
+              "size": [
+                36,
+                28,
+                128
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -14,
+                10,
+                -32
+              ],
+              "size": [
+                28,
+                24,
+                128
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -10,
+                12,
+                96
+              ],
+              "size": [
+                20,
+                18,
+                96
+              ],
+              "uv": [
+                0,
+                16
+              ]
+            },
+            {
+              "origin": [
+                -4,
+                6,
+                192
+              ],
+              "size": [
+                8,
+                30,
+                44
+              ],
+              "uv": [
+                0,
+                16
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

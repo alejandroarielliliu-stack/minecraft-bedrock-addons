@@ -8,6 +8,11 @@ import {
   world,
 } from "@minecraft/server";
 import {
+  getBiomeAmbientTemperatureC,
+  resolveBiomeAt,
+} from "../config/biomes.js";
+import { getEffectiveDepthMeters } from "../config/zones.js";
+import {
   AURORA_RADIATION_DAMAGE_SUBNAUTICA,
   AURORA_RADIATION_INTERVAL_SECONDS,
 } from "../config/worldConstants.js";
@@ -47,13 +52,20 @@ export interface IRadiationStateProvider {
  * Calcula temperatura ambiental (°C) cerca de bloques térmicos (`pelagos:thermal_vent`, `lava`, `magma`).
  * Usado tanto por Peligros Ambientales (§1.5) como por Plantas Térmicas (§2.1).
  */
-export function sampleAmbientTemperatureC(dimension: Dimension, location: Vector3): number {
+export function sampleAmbientTemperatureC(
+  dimension: Dimension,
+  location: Vector3,
+  playerId?: string
+): number {
   const cx = Math.floor(location.x);
   const cy = Math.floor(location.y);
   const cz = Math.floor(location.z);
 
-  // Base oceánica realista (~22 °C en superficie, ~16 °C profundo)
-  let maxTemp = clamp(24 - Math.max(0, 62 - cy) * 0.08, 12, 26);
+  // Temperatura ambiental base según los 22 biomas (ej. Crash Zone ~27 °C, ILZ 49.5-51 °C, ALZ 60-70.5 °C)
+  const depthM = getEffectiveDepthMeters(location.y);
+  const biome = resolveBiomeAt(location, depthM, playerId);
+  let maxTemp = getBiomeAmbientTemperatureC(biome, depthM);
+  const ventPeak = biome.id === "underwater_islands" ? 110 : 92;
 
   // Escaneo compacto en radio 6 (paso 2 para extremos, paso 1 cerca) -> muy ligero en móvil
   const radius = 6;
@@ -65,7 +77,7 @@ export function sampleAmbientTemperatureC(dimension: Dimension, location: Vector
 
         let sourcePeak = 0;
         if (blk.typeId === THERMAL_VENT_BLOCK_ID) {
-          sourcePeak = 92;
+          sourcePeak = ventPeak;
         } else if (blk.typeId === "minecraft:lava" || blk.typeId === "minecraft:flowing_lava") {
           sourcePeak = 100;
         } else if (blk.typeId === "minecraft:magma") {
@@ -184,7 +196,7 @@ export class EnvironmentalHazardsSystem {
       const habitat = PelagosBridge.getPlayerHabitat(player);
 
       // 1. Temperatura y daño térmico (>50 °C base, >70 °C con Traje Reforzado)
-      const tempC = sampleAmbientTemperatureC(player.dimension, player.location);
+      const tempC = sampleAmbientTemperatureC(player.dimension, player.location, player.id);
       const heatThreshold = gear.hasReinforcedDiveSuit
         ? HEAT_DAMAGE_REINFORCED_C
         : HEAT_DAMAGE_BASE_C;

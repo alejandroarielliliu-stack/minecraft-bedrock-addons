@@ -63,12 +63,20 @@ export function computeItemFreshnessRatio(
 
 /**
  * Función pura de paso de vitales (usada tanto en runtime como en verificación unitaria).
+ * Cuando `isSeated === true` (Silla o Banco, Bloque 3 §4.1), el drenaje de Comida y Agua se CONGELA.
  */
 export function stepVitalsTick(
   food: number,
   water: number,
-  dtSeconds: number
+  dtSeconds: number,
+  isSeated = false
 ): { food: number; water: number } {
+  if (isSeated) {
+    return {
+      food: clamp(food, 0, VITALS_CONSTANTS.FOOD_OVERFEED_MAX),
+      water: clamp(water, 0, VITALS_CONSTANTS.WATER_MAX),
+    };
+  }
   return {
     food: clamp(
       food - VITALS_CONSTANTS.FOOD_DRAIN_PER_SECOND * dtSeconds,
@@ -85,15 +93,33 @@ export function stepVitalsTick(
 
 /**
  * Sistema de Comida (0..200), Agua (0..100), Regeneración (0.41666 HP/10s si F+W>=150)
- * y Frescura por ítem (Parte 2 §1.2).
+ * y Frescura por ítem (Parte 2 §1.2 + congelación al sentarse Bloque 3 §4.1).
  */
 export class VitalsSystem {
   private readonly states = new Map<string, PlayerVitalsRuntime>();
+  private readonly seatedPlayers = new Set<string>();
+  private oxygenGainCallback: ((player: Player, seconds: number) => void) | undefined;
   private runHandle: number | undefined;
   private freshnessHandle: number | undefined;
   private consumeUnsub: (() => void) | undefined;
 
   constructor(private readonly gameModes: GameModeManager) {}
+
+  public setOxygenGainCallback(cb: (player: Player, seconds: number) => void): void {
+    this.oxygenGainCallback = cb;
+  }
+
+  public setPlayerSeated(playerId: string, seated: boolean): void {
+    if (seated) {
+      this.seatedPlayers.add(playerId);
+    } else {
+      this.seatedPlayers.delete(playerId);
+    }
+  }
+
+  public isPlayerSeated(playerId: string): boolean {
+    return this.seatedPlayers.has(playerId);
+  }
 
   public init(): void {
     if (this.runHandle !== undefined) return;
@@ -157,6 +183,7 @@ export class VitalsSystem {
 
   public removePlayerById(playerId: string): void {
     this.states.delete(playerId);
+    this.seatedPlayers.delete(playerId);
   }
 
   /** Aplica un consumible (comida o agua) respetando tope de sobrealimentación 200 y agua rígido 100. */
@@ -252,7 +279,8 @@ export class VitalsSystem {
         continue;
       }
 
-      const stepped = stepVitalsTick(rt.food, rt.water, dtSeconds);
+      const isSeated = this.seatedPlayers.has(player.id);
+      const stepped = stepVitalsTick(rt.food, rt.water, dtSeconds, isSeated);
       rt.food = stepped.food;
       rt.water = stepped.water;
 
@@ -380,6 +408,17 @@ export class VitalsSystem {
     }
 
     this.applyConsumableDelta(player, foodGain, waterGain);
+
+    // Pez Vejiga crudo otorga +15 s de O2 instantáneo (Bloque 3 §3.1)
+    if (spec.instantOxygenSeconds && spec.instantOxygenSeconds > 0) {
+      this.oxygenGainCallback?.(player, spec.instantOxygenSeconds);
+      try {
+        player.playSound("bubble.pop", { volume: 0.65, pitch: 1.35 });
+        player.sendMessage(`§b[PELAGOS]§r +${spec.instantOxygenSeconds} s de O2 recuperados.`);
+      } catch {
+        // Ignorar
+      }
+    }
   }
 
   private tickFreshness(): void {

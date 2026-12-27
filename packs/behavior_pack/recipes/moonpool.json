@@ -1,0 +1,43 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:moonpool_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:titanium_ingot"
+      },
+      {
+        "item": "pelagos:titanium_ingot"
+      },
+      {
+        "item": "pelagos:lubricant"
+      },
+      {
+        "item": "pelagos:lead"
+      },
+      {
+        "item": "pelagos:lead"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:titanium_ingot"
+      },
+      {
+        "item": "pelagos:lubricant"
+      },
+      {
+        "item": "pelagos:lead"
+      }
+    ],
+    "result": {
+      "item": "pelagos:moonpool",
+      "count": 1
+    }
+  }
+}

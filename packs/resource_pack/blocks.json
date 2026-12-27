@@ -111,5 +111,185 @@
   },
   "pelagos:fragment_cyclops": {
     "sound": "metal"
+  },
+  "pelagos:fabricator": {
+    "sound": "metal"
+  },
+  "pelagos:modification_station": {
+    "sound": "metal"
+  },
+  "pelagos:radio_console": {
+    "sound": "metal"
+  },
+  "pelagos:medkit_fabricator": {
+    "sound": "metal"
+  },
+  "pelagos:lifepod_locker": {
+    "sound": "metal"
+  },
+  "pelagos:exterior_growbed": {
+    "sound": "metal"
+  },
+  "pelagos:interior_growbed": {
+    "sound": "metal"
+  },
+  "pelagos:plant_pot": {
+    "sound": "stone"
+  },
+  "pelagos:chair": {
+    "sound": "metal"
+  },
+  "pelagos:bench": {
+    "sound": "metal"
+  },
+  "pelagos:bed": {
+    "sound": "cloth"
+  },
+  "pelagos:battery_charger": {
+    "sound": "metal"
+  },
+  "pelagos:power_cell_charger": {
+    "sound": "metal"
+  },
+  "pelagos:coffee_machine": {
+    "sound": "metal"
+  },
+  "pelagos:vending_machine": {
+    "sound": "metal"
+  },
+  "pelagos:standing_locker": {
+    "sound": "metal"
+  },
+  "pelagos:wall_locker": {
+    "sound": "metal"
+  },
+  "pelagos:waterproof_locker": {
+    "sound": "metal"
+  },
+  "pelagos:small_aquarium": {
+    "sound": "glass"
+  },
+  "pelagos:floodlight": {
+    "sound": "glass"
+  },
+  "pelagos:wall_sign": {
+    "sound": "metal"
+  },
+  "pelagos:beacon_node": {
+    "sound": "metal"
+  },
+  "pelagos:creature_decoy_node": {
+    "sound": "metal"
+  },
+  "pelagos:sealed_door": {
+    "sound": "metal"
+  },
+  "pelagos:aurora_fire": {
+    "sound": "cloth"
+  },
+  "pelagos:tiger_plant": {
+    "sound": "grass"
+  },
+  "pelagos:gas_pod_node": {
+    "sound": "slime"
+  },
+  "pelagos:floating_air_pump": {
+    "sound": "metal"
+  },
+  "pelagos:base_air_pump": {
+    "sound": "metal"
+  },
+  "pelagos:pipe": {
+    "sound": "metal"
+  },
+  "pelagos:data_box": {
+    "sound": "metal"
+  },
+  "pelagos:blueprint_fragment": {
+    "sound": "metal"
+  },
+  "pelagos:tablet_pedestal_purple": {
+    "sound": "stone"
+  },
+  "pelagos:tablet_pedestal_orange": {
+    "sound": "stone"
+  },
+  "pelagos:tablet_pedestal_blue": {
+    "sound": "stone"
+  },
+  "pelagos:force_field": {
+    "sound": "glass"
+  },
+  "pelagos:pcf_incubator": {
+    "sound": "stone"
+  },
+  "pelagos:reinforcement": {
+    "sound": "metal"
+  },
+  "pelagos:bulkhead": {
+    "sound": "metal"
+  },
+  "pelagos:foundation": {
+    "sound": "metal"
+  },
+  "pelagos:vertical_connector": {
+    "sound": "metal"
+  },
+  "pelagos:compartment_i": {
+    "sound": "metal"
+  },
+  "pelagos:compartment_l": {
+    "sound": "metal"
+  },
+  "pelagos:compartment_t": {
+    "sound": "metal"
+  },
+  "pelagos:compartment_x": {
+    "sound": "metal"
+  },
+  "pelagos:glass_compartment_i": {
+    "sound": "glass"
+  },
+  "pelagos:glass_compartment_l": {
+    "sound": "glass"
+  },
+  "pelagos:multipurpose_room": {
+    "sound": "metal"
+  },
+  "pelagos:large_room": {
+    "sound": "metal"
+  },
+  "pelagos:multipurpose_glass_dome": {
+    "sound": "glass"
+  },
+  "pelagos:large_room_glass_dome": {
+    "sound": "glass"
+  },
+  "pelagos:moonpool": {
+    "sound": "metal"
+  },
+  "pelagos:scanner_room": {
+    "sound": "metal"
+  },
+  "pelagos:observatory": {
+    "sound": "glass"
+  },
+  "pelagos:base_hatch": {
+    "sound": "metal"
+  },
+  "pelagos:base_window": {
+    "sound": "glass"
+  },
+  "pelagos:partition": {
+    "sound": "metal"
+  },
+  "pelagos:partition_door": {
+    "sound": "metal"
+  },
+  "pelagos:hull_breach": {
+    "sound": "metal"
+  },
+  "pelagos:power_transmitter": {
+    "sound": "metal"
   }
 }

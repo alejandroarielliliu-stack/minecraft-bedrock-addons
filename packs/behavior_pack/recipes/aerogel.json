@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:aerogel_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:gel_sack"
+      },
+      {
+        "item": "pelagos:ruby"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:gel_sack"
+      },
+      {
+        "item": "pelagos:ruby"
+      }
+    ],
+    "result": {
+      "item": "pelagos:aerogel",
+      "count": 1
+    }
+  }
+}

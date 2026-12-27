@@ -1,0 +1,40 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:repulsion_cannon_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:propulsion_cannon"
+      },
+      {
+        "item": "pelagos:computer_chip"
+      },
+      {
+        "item": "pelagos:magnetite"
+      },
+      {
+        "item": "pelagos:magnetite"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:propulsion_cannon"
+      },
+      {
+        "item": "pelagos:computer_chip"
+      },
+      {
+        "item": "pelagos:magnetite"
+      }
+    ],
+    "result": {
+      "item": "pelagos:repulsion_cannon",
+      "count": 1
+    }
+  }
+}

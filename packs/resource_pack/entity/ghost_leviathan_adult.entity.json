@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "pelagos:ghost_leviathan_adult",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/pelagos_ghost_leviathan_adult"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.ghost_leviathan_adult"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#0077b6",
+        "overlay_color": "#90e0ef"
+      }
+    }
+  }
+}

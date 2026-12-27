@@ -1,0 +1,37 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:bulkhead_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "pelagos:silicone_rubber"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "pelagos:silicone_rubber"
+      }
+    ],
+    "result": {
+      "item": "pelagos:bulkhead",
+      "count": 1
+    }
+  }
+}

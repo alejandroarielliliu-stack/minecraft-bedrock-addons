@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:thermoblade_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:marine_knife"
+      },
+      {
+        "item": "pelagos:battery"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:marine_knife"
+      },
+      {
+        "item": "pelagos:battery"
+      }
+    ],
+    "result": {
+      "item": "pelagos:thermoblade",
+      "count": 1
+    }
+  }
+}

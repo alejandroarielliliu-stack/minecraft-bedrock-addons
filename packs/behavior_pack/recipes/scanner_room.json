@@ -1,0 +1,58 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:scanner_room_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "minecraft:copper_ingot"
+      },
+      {
+        "item": "minecraft:copper_ingot"
+      },
+      {
+        "item": "minecraft:gold_ingot"
+      },
+      {
+        "item": "pelagos:table_coral_sample"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "minecraft:copper_ingot"
+      },
+      {
+        "item": "minecraft:gold_ingot"
+      },
+      {
+        "item": "pelagos:table_coral_sample"
+      }
+    ],
+    "result": {
+      "item": "pelagos:scanner_room",
+      "count": 1
+    }
+  }
+}

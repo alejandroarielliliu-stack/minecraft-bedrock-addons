@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "pelagos:cook_holefish_recipe"
+    },
+    "tags": [
+      "furnace",
+      "smoker",
+      "campfire"
+    ],
+    "input": "pelagos:live_holefish",
+    "output": "pelagos:cooked_holefish",
+    "unlock": [
+      {
+        "item": "pelagos:live_holefish"
+      }
+    ]
+  }
+}

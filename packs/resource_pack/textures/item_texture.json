@@ -163,6 +163,336 @@
     },
     "pelagos_large_filtered_water": {
       "textures": "textures/items/pelagos_large_filtered_water"
+    },
+    "pelagos_pda": {
+      "textures": "textures/items/pelagos_pda"
+    },
+    "pelagos_beacon": {
+      "textures": "textures/items/pelagos_beacon"
+    },
+    "pelagos_compass": {
+      "textures": "textures/items/pelagos_compass"
+    },
+    "pelagos_thermoblade": {
+      "textures": "textures/items/pelagos_thermoblade"
+    },
+    "pelagos_flashlight": {
+      "textures": "textures/items/pelagos_flashlight"
+    },
+    "pelagos_fire_extinguisher": {
+      "textures": "textures/items/pelagos_fire_extinguisher"
+    },
+    "pelagos_laser_cutter": {
+      "textures": "textures/items/pelagos_laser_cutter"
+    },
+    "pelagos_stillsuit": {
+      "textures": "textures/items/pelagos_stillsuit"
+    },
+    "pelagos_creature_decoy": {
+      "textures": "textures/items/pelagos_creature_decoy"
+    },
+    "pelagos_first_aid_kit": {
+      "textures": "textures/items/pelagos_first_aid_kit"
+    },
+    "pelagos_enzyme_peeper": {
+      "textures": "textures/items/pelagos_enzyme_peeper"
+    },
+    "pelagos_reclaimed_water": {
+      "textures": "textures/items/pelagos_reclaimed_water"
+    },
+    "pelagos_coffee": {
+      "textures": "textures/items/pelagos_coffee"
+    },
+    "pelagos_snacks": {
+      "textures": "textures/items/pelagos_snacks"
+    },
+    "pelagos_uraninite": {
+      "textures": "textures/items/pelagos_uraninite"
+    },
+    "pelagos_magnetite": {
+      "textures": "textures/items/pelagos_magnetite"
+    },
+    "pelagos_ruby": {
+      "textures": "textures/items/pelagos_ruby"
+    },
+    "pelagos_coral_tube_sample": {
+      "textures": "textures/items/pelagos_coral_tube_sample"
+    },
+    "pelagos_titanium_ingot": {
+      "textures": "textures/items/pelagos_titanium_ingot"
+    },
+    "pelagos_plasteel_ingot": {
+      "textures": "textures/items/pelagos_plasteel_ingot"
+    },
+    "pelagos_enameled_glass": {
+      "textures": "textures/items/pelagos_enameled_glass"
+    },
+    "pelagos_silicone_rubber": {
+      "textures": "textures/items/pelagos_silicone_rubber"
+    },
+    "pelagos_lubricant": {
+      "textures": "textures/items/pelagos_lubricant"
+    },
+    "pelagos_fiber_mesh": {
+      "textures": "textures/items/pelagos_fiber_mesh"
+    },
+    "pelagos_aerogel": {
+      "textures": "textures/items/pelagos_aerogel"
+    },
+    "pelagos_bleach": {
+      "textures": "textures/items/pelagos_bleach"
+    },
+    "pelagos_benzene": {
+      "textures": "textures/items/pelagos_benzene"
+    },
+    "pelagos_hydrochloric_acid": {
+      "textures": "textures/items/pelagos_hydrochloric_acid"
+    },
+    "pelagos_polyaniline": {
+      "textures": "textures/items/pelagos_polyaniline"
+    },
+    "pelagos_synthetic_fibers": {
+      "textures": "textures/items/pelagos_synthetic_fibers"
+    },
+    "pelagos_copper_wire": {
+      "textures": "textures/items/pelagos_copper_wire"
+    },
+    "pelagos_wiring_kit": {
+      "textures": "textures/items/pelagos_wiring_kit"
+    },
+    "pelagos_advanced_wiring_kit": {
+      "textures": "textures/items/pelagos_advanced_wiring_kit"
+    },
+    "pelagos_computer_chip": {
+      "textures": "textures/items/pelagos_computer_chip"
+    },
+    "pelagos_battery": {
+      "textures": "textures/items/pelagos_battery"
+    },
+    "pelagos_power_cell": {
+      "textures": "textures/items/pelagos_power_cell"
+    },
+    "pelagos_ion_battery": {
+      "textures": "textures/items/pelagos_ion_battery"
+    },
+    "pelagos_ion_power_cell": {
+      "textures": "textures/items/pelagos_ion_power_cell"
+    },
+    "pelagos_live_reginald": {
+      "textures": "textures/items/pelagos_live_reginald"
+    },
+    "pelagos_cooked_reginald": {
+      "textures": "textures/items/pelagos_cooked_reginald"
+    },
+    "pelagos_cured_reginald": {
+      "textures": "textures/items/pelagos_cured_reginald"
+    },
+    "pelagos_live_oculus": {
+      "textures": "textures/items/pelagos_live_oculus"
+    },
+    "pelagos_cooked_oculus": {
+      "textures": "textures/items/pelagos_cooked_oculus"
+    },
+    "pelagos_cured_oculus": {
+      "textures": "textures/items/pelagos_cured_oculus"
+    },
+    "pelagos_live_hoverfish": {
+      "textures": "textures/items/pelagos_live_hoverfish"
+    },
+    "pelagos_cooked_hoverfish": {
+      "textures": "textures/items/pelagos_cooked_hoverfish"
+    },
+    "pelagos_cured_hoverfish": {
+      "textures": "textures/items/pelagos_cured_hoverfish"
+    },
+    "pelagos_live_spadefish": {
+      "textures": "textures/items/pelagos_live_spadefish"
+    },
+    "pelagos_cooked_spadefish": {
+      "textures": "textures/items/pelagos_cooked_spadefish"
+    },
+    "pelagos_cured_spadefish": {
+      "textures": "textures/items/pelagos_cured_spadefish"
+    },
+    "pelagos_live_hoopfish": {
+      "textures": "textures/items/pelagos_live_hoopfish"
+    },
+    "pelagos_cooked_hoopfish": {
+      "textures": "textures/items/pelagos_cooked_hoopfish"
+    },
+    "pelagos_cured_hoopfish": {
+      "textures": "textures/items/pelagos_cured_hoopfish"
+    },
+    "pelagos_live_spinefish": {
+      "textures": "textures/items/pelagos_live_spinefish"
+    },
+    "pelagos_cooked_spinefish": {
+      "textures": "textures/items/pelagos_cooked_spinefish"
+    },
+    "pelagos_cured_spinefish": {
+      "textures": "textures/items/pelagos_cured_spinefish"
+    },
+    "pelagos_live_holefish": {
+      "textures": "textures/items/pelagos_live_holefish"
+    },
+    "pelagos_cooked_holefish": {
+      "textures": "textures/items/pelagos_cooked_holefish"
+    },
+    "pelagos_cured_holefish": {
+      "textures": "textures/items/pelagos_cured_holefish"
+    },
+    "pelagos_live_magmarang": {
+      "textures": "textures/items/pelagos_live_magmarang"
+    },
+    "pelagos_cooked_magmarang": {
+      "textures": "textures/items/pelagos_cooked_magmarang"
+    },
+    "pelagos_cured_magmarang": {
+      "textures": "textures/items/pelagos_cured_magmarang"
+    },
+    "pelagos_live_eyeye": {
+      "textures": "textures/items/pelagos_live_eyeye"
+    },
+    "pelagos_cooked_eyeye": {
+      "textures": "textures/items/pelagos_cooked_eyeye"
+    },
+    "pelagos_cured_eyeye": {
+      "textures": "textures/items/pelagos_cured_eyeye"
+    },
+    "pelagos_live_red_eyeye": {
+      "textures": "textures/items/pelagos_live_red_eyeye"
+    },
+    "pelagos_cooked_red_eyeye": {
+      "textures": "textures/items/pelagos_cooked_red_eyeye"
+    },
+    "pelagos_cured_red_eyeye": {
+      "textures": "textures/items/pelagos_cured_red_eyeye"
+    },
+    "pelagos_live_garryfish": {
+      "textures": "textures/items/pelagos_live_garryfish"
+    },
+    "pelagos_cooked_garryfish": {
+      "textures": "textures/items/pelagos_cooked_garryfish"
+    },
+    "pelagos_cured_garryfish": {
+      "textures": "textures/items/pelagos_cured_garryfish"
+    },
+    "pelagos_bulbo_tree": {
+      "textures": "textures/items/pelagos_bulbo_tree"
+    },
+    "pelagos_chinese_potato": {
+      "textures": "textures/items/pelagos_chinese_potato"
+    },
+    "pelagos_gel_sack": {
+      "textures": "textures/items/pelagos_gel_sack"
+    },
+    "pelagos_acid_mushroom": {
+      "textures": "textures/items/pelagos_acid_mushroom"
+    },
+    "pelagos_deep_shroom": {
+      "textures": "textures/items/pelagos_deep_shroom"
+    },
+    "pelagos_blood_oil": {
+      "textures": "textures/items/pelagos_blood_oil"
+    },
+    "pelagos_creepvine_sample": {
+      "textures": "textures/items/pelagos_creepvine_sample"
+    },
+    "pelagos_creepvine_seed_cluster": {
+      "textures": "textures/items/pelagos_creepvine_seed_cluster"
+    },
+    "pelagos_table_coral_sample": {
+      "textures": "textures/items/pelagos_table_coral_sample"
+    },
+    "pelagos_brain_coral_sample": {
+      "textures": "textures/items/pelagos_brain_coral_sample"
+    },
+    "pelagos_sea_crown_seed": {
+      "textures": "textures/items/pelagos_sea_crown_seed"
+    },
+    "pelagos_ghost_weed_seed": {
+      "textures": "textures/items/pelagos_ghost_weed_seed"
+    },
+    "pelagos_eye_stalk_seed": {
+      "textures": "textures/items/pelagos_eye_stalk_seed"
+    },
+    "pelagos_fungal_sample": {
+      "textures": "textures/items/pelagos_fungal_sample"
+    },
+    "pelagos_egg_crashfish": {
+      "textures": "textures/items/pelagos_egg_crashfish"
+    },
+    "pelagos_egg_cuddlefish": {
+      "textures": "textures/items/pelagos_egg_cuddlefish"
+    },
+    "pelagos_egg_mesmer": {
+      "textures": "textures/items/pelagos_egg_mesmer"
+    },
+    "pelagos_egg_rabbit_ray": {
+      "textures": "textures/items/pelagos_egg_rabbit_ray"
+    },
+    "pelagos_egg_shuttlebug": {
+      "textures": "textures/items/pelagos_egg_shuttlebug"
+    },
+    "pelagos_egg_spadefish": {
+      "textures": "textures/items/pelagos_egg_spadefish"
+    },
+    "pelagos_egg_ampeel": {
+      "textures": "textures/items/pelagos_egg_ampeel"
+    },
+    "pelagos_egg_boneshark": {
+      "textures": "textures/items/pelagos_egg_boneshark"
+    },
+    "pelagos_egg_crabsnake": {
+      "textures": "textures/items/pelagos_egg_crabsnake"
+    },
+    "pelagos_egg_crabsquid": {
+      "textures": "textures/items/pelagos_egg_crabsquid"
+    },
+    "pelagos_egg_gasopod": {
+      "textures": "textures/items/pelagos_egg_gasopod"
+    },
+    "pelagos_egg_jellyray": {
+      "textures": "textures/items/pelagos_egg_jellyray"
+    },
+    "pelagos_egg_stalker": {
+      "textures": "textures/items/pelagos_egg_stalker"
+    },
+    "pelagos_egg_lava_lizard": {
+      "textures": "textures/items/pelagos_egg_lava_lizard"
+    },
+    "pelagos_egg_sand_shark": {
+      "textures": "textures/items/pelagos_egg_sand_shark"
+    },
+    "pelagos_egg_reefback": {
+      "textures": "textures/items/pelagos_egg_reefback"
+    },
+    "pelagos_nickel_ore": {
+      "textures": "textures/items/pelagos_nickel_ore"
+    },
+    "pelagos_gas_pod": {
+      "textures": "textures/items/pelagos_gas_pod"
+    },
+    "pelagos_hatching_enzymes": {
+      "textures": "textures/items/pelagos_hatching_enzymes"
+    },
+    "pelagos_stasis_rifle": {
+      "textures": "textures/items/pelagos_stasis_rifle"
+    },
+    "pelagos_propulsion_cannon": {
+      "textures": "textures/items/pelagos_propulsion_cannon"
+    },
+    "pelagos_repulsion_cannon": {
+      "textures": "textures/items/pelagos_repulsion_cannon"
+    },
+    "pelagos_scanner_hud_chip": {
+      "textures": "textures/items/pelagos_scanner_hud_chip"
+    },
+    "pelagos_scanner_range_module": {
+      "textures": "textures/items/pelagos_scanner_range_module"
+    },
+    "pelagos_scanner_speed_module": {
+      "textures": "textures/items/pelagos_scanner_speed_module"
     }
   }
 }

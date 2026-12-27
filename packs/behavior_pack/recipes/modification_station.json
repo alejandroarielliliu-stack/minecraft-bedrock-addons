@@ -1,0 +1,43 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:modification_station_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:computer_chip"
+      },
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "minecraft:diamond"
+      },
+      {
+        "item": "pelagos:lead"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:computer_chip"
+      },
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "minecraft:diamond"
+      },
+      {
+        "item": "pelagos:lead"
+      }
+    ],
+    "result": {
+      "item": "pelagos:modification_station",
+      "count": 1
+    }
+  }
+}

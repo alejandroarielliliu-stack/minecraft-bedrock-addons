@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "pelagos:cook_spadefish_recipe"
+    },
+    "tags": [
+      "furnace",
+      "smoker",
+      "campfire"
+    ],
+    "input": "pelagos:live_spadefish",
+    "output": "pelagos:cooked_spadefish",
+    "unlock": [
+      {
+        "item": "pelagos:live_spadefish"
+      }
+    ]
+  }
+}

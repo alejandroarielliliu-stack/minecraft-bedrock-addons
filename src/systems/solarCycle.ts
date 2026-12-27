@@ -48,6 +48,17 @@ export function computeSolarFactor(
 }
 
 /**
+ * Calcula el segundo de inicio del próximo amanecer en el ciclo de 20 min (1200 s).
+ * Usado por la Cama (Bloque 3 §4.1) para saltar la noche de forma sincronizada.
+ */
+export function computeNextDawnSeconds(currentElapsedSeconds: number): number {
+  const safe = Math.max(0, currentElapsedSeconds);
+  const currentCycleIndex = Math.floor(safe / DAY_CYCLE_SECONDS);
+  // Avanzar al inicio claro del siguiente día (+60 s de amanecer)
+  return (currentCycleIndex + 1) * DAY_CYCLE_SECONDS + 60;
+}
+
+/**
  * Ciclo Día/Noche determinista de 20 min (15 día / 5 noche) + Eclipses (~10-20 s)
  * ligado directamente a la producción de los Paneles Solares.
  */
@@ -96,6 +107,30 @@ export class SolarCycleSystem {
       this.state.eclipseRemainingSeconds,
       this.state.eclipseTotalSeconds
     );
+  }
+
+  /**
+   * Salta la noche al próximo amanecer sincronizado con el ciclo de 20 min (Cama — Bloque 3 §4.1).
+   * Retorna los segundos avanzados (0 si ya es de día y `onlyAtNight === true`).
+   */
+  public skipToNextDawn(onlyAtNight = true): number {
+    if (onlyAtNight && this.isDaytime()) {
+      return 0;
+    }
+    const prev = this.state.elapsedSeconds;
+    const next = computeNextDawnSeconds(prev);
+    this.state.elapsedSeconds = next;
+    this.state.eclipseRemainingSeconds = 0;
+    this.state.eclipseTotalSeconds = 0;
+    this.saveState();
+
+    try {
+      world.setTimeOfDay(1000);
+    } catch {
+      // Ignorar si no está disponible en pruebas
+    }
+
+    return Math.max(0, next - prev);
   }
 
   /** Dispara un eclipse inmediato de 10-20 s (útil para pruebas o eventos). */

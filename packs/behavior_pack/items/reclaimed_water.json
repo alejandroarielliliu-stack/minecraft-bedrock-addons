@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pelagos:reclaimed_water",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "pelagos_reclaimed_water",
+      "minecraft:max_stack_size": 16,
+      "minecraft:display_name": {
+        "value": "item.pelagos:reclaimed_water.name"
+      },
+      "minecraft:food": {
+        "nutrition": 1,
+        "saturation_modifier": 0.3,
+        "can_always_eat": true
+      },
+      "minecraft:use_modifiers": {
+        "use_duration": 1,
+        "movement_modifier": 0.45
+      },
+      "minecraft:use_animation": "drink"
+    }
+  }
+}

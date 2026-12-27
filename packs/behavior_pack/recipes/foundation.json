@@ -1,0 +1,37 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:foundation_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "pelagos:lead"
+      },
+      {
+        "item": "pelagos:lead"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "pelagos:lead"
+      }
+    ],
+    "result": {
+      "item": "pelagos:foundation",
+      "count": 1
+    }
+  }
+}

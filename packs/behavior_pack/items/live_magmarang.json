@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pelagos:live_magmarang",
+      "menu_category": {
+        "category": "nature"
+      }
+    },
+    "components": {
+      "minecraft:icon": "pelagos_live_magmarang",
+      "minecraft:max_stack_size": 16,
+      "minecraft:display_name": {
+        "value": "item.pelagos:live_magmarang.name"
+      },
+      "minecraft:food": {
+        "nutrition": 2,
+        "saturation_modifier": 0.3,
+        "can_always_eat": true
+      },
+      "minecraft:use_modifiers": {
+        "use_duration": 1.25,
+        "movement_modifier": 0.45
+      },
+      "minecraft:use_animation": "eat"
+    }
+  }
+}

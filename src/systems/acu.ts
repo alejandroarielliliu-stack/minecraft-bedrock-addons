@@ -8,6 +8,11 @@ import {
   system,
 } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
+import {
+  ACU_EGG_BY_ITEM_ID,
+  ACU_EGG_BY_SPECIES,
+  type AcuEggSpec,
+} from "../config/acuEggs.js";
 import { CREATURE_EGG_ITEM_ID } from "../config/resources.js";
 import {
   ACU_BREED_INTERVAL_SECONDS,
@@ -15,6 +20,7 @@ import {
   ACU_CAP_MULTIPURPOSE,
   ACU_HATCH_MAX_SECONDS,
   ACU_HATCH_MIN_SECONDS,
+  DAY_CYCLE_SECONDS,
 } from "../config/worldConstants.js";
 import { PelagosBridge } from "../contracts/part1Bridge.js";
 import { loadShardedWorldString, saveShardedWorldString } from "../core/shardedStorage.js";
@@ -26,6 +32,7 @@ const ACU_SHARD_PREFIX = "pelagos:acu_units_v1";
 
 interface AcuEggEntry {
   readonly species: string;
+  readonly displayName: string;
   elapsedSeconds: number;
   readonly hatchDurationSeconds: number;
 }
@@ -33,6 +40,8 @@ interface AcuEggEntry {
 interface AcuCreatureEntry {
   readonly species: string;
   readonly docile: true;
+  growthElapsedSeconds?: number;
+  growthRequiredSeconds?: number;
 }
 
 interface AcuUnitRecord {
@@ -45,9 +54,13 @@ interface AcuUnitRecord {
   breedAccumulatorSeconds: number;
 }
 
-const HATCHABLE_SPECIES = ["peeper", "bladderfish", "boomerang", "stalker", "crashfish"] as const;
+const GENERIC_HATCHABLE_SPECIES = ["peeper", "bladderfish", "boomerang", "spadefish", "stalker"] as const;
 
 function speciesToDropItem(species: string): string {
+  const eggSpec = ACU_EGG_BY_SPECIES.get(species);
+  if (eggSpec?.harvestItemId) {
+    return eggSpec.harvestItemId;
+  }
   switch (species) {
     case "peeper":
       return "pelagos:live_peeper";
@@ -56,13 +69,15 @@ function speciesToDropItem(species: string): string {
     case "boomerang":
       return "pelagos:live_boomerang";
     default:
-      return "pelagos:live_peeper";
+      return eggSpec ? eggSpec.itemId : "pelagos:live_peeper";
   }
 }
 
 /**
- * Unidad de Contención Alienígena — ACU (Parte 2 §3.2):
- *  - Eclosión de huevos en 1–3 días de 20 min (20–60 min).
+ * Unidad de Contención Alienígena — ACU (Parte 2 §3.2 + Bloque 3 §3.3):
+ *  - Soporta los 16 huevos específicos con tiempos exactos de 1 día (20 min),
+ *    2 días (40 min, Crabsnake con 1.5 d crecimiento) y 3 días (60 min, Reefback),
+ *    más compatibilidad con `pelagos:creature_egg`.
  *  - Capacidad: 10 criaturas (Sala Multiusos) / 20 criaturas (Sala Grande).
  *  - Crianza automática de fauna 100% dócil cuando hay >= 2 individuos de la misma especie.
  */
@@ -99,7 +114,7 @@ export class AcuSystem {
 
     this.runHandle = system.runInterval(() => {
       this.tick(5);
-    }, 100); // Cada 5 s
+    }, 100);
   }
 
   public dispose(): void {
@@ -138,17 +153,33 @@ export class AcuSystem {
     for (const unit of this.units.values()) {
       const cap = this.getCapacityFor(unit.roomClass);
 
-      // 1. Eclosión de huevos (1-3 días de 20 min)
+      // 1. Eclosión de huevos (1, 2 o 3 días de 20 min exactos)
       for (let i = unit.eggs.length - 1; i >= 0; i--) {
         const egg = unit.eggs[i]!;
         egg.elapsedSeconds += dtSeconds;
         if (egg.elapsedSeconds >= egg.hatchDurationSeconds && unit.creatures.length < cap) {
           unit.eggs.splice(i, 1);
-          unit.creatures.push({ species: egg.species, docile: true });
+          const spec = ACU_EGG_BY_SPECIES.get(egg.species);
+          unit.creatures.push({
+            species: egg.species,
+            docile: true,
+            growthElapsedSeconds: 0,
+            growthRequiredSeconds: spec?.growthDays ? spec.growthDays * DAY_CYCLE_SECONDS : 0,
+          });
         }
       }
 
-      // 2. Crianza automática de fauna dócil si hay >= 2 de la misma especie y cupo disponible
+      // 2. Maduración (ej. Crabsnake 1.5 días)
+      for (const c of unit.creatures) {
+        if (c.growthRequiredSeconds && (c.growthElapsedSeconds ?? 0) < c.growthRequiredSeconds) {
+          c.growthElapsedSeconds = Math.min(
+            c.growthRequiredSeconds,
+            (c.growthElapsedSeconds ?? 0) + dtSeconds
+          );
+        }
+      }
+
+      // 3. Crianza automática de fauna dócil si hay >= 2 de la misma especie y cupo
       if (unit.creatures.length >= 2 && unit.creatures.length < cap) {
         unit.breedAccumulatorSeconds += dtSeconds;
         if (unit.breedAccumulatorSeconds >= ACU_BREED_INTERVAL_SECONDS) {
@@ -176,16 +207,34 @@ export class AcuSystem {
 
   private async openAcuUi(player: Player, unit: AcuUnitRecord): Promise<void> {
     const cap = this.getCapacityFor(unit.roomClass);
-    const roomLabel = unit.roomClass === "large_room" ? "Sala Grande (cap 20)" : "Sala Multiusos (cap 10)";
+    const roomLabel =
+      unit.roomClass === "large_room" ? "Sala Grande (cap 20)" : "Sala Multiusos (cap 10)";
     const eggSummary =
       unit.eggs.length > 0
         ? unit.eggs
-            .map(
-              (e) =>
-                `• Huevo (${e.species}): ${Math.min(100, Math.round((e.elapsedSeconds / e.hatchDurationSeconds) * 100))}%`
-            )
+            .map((e) => {
+              const pct = Math.min(100, Math.round((e.elapsedSeconds / e.hatchDurationSeconds) * 100));
+              const remMin = Math.max(0, Math.ceil((e.hatchDurationSeconds - e.elapsedSeconds) / 60));
+              return `• ${e.displayName ?? e.species}: §e${pct}%§7 (~${remMin}m)`;
+            })
             .join("\n")
         : "§8Sin huevos incubando";
+
+    const creatureSummary =
+      unit.creatures.length > 0
+        ? unit.creatures
+            .slice(0, 6)
+            .map((c) => {
+              const growing =
+                c.growthRequiredSeconds &&
+                c.growthRequiredSeconds > 0 &&
+                (c.growthElapsedSeconds ?? 0) < c.growthRequiredSeconds
+                  ? ` §e(${Math.round(((c.growthElapsedSeconds ?? 0) / c.growthRequiredSeconds) * 100)}% crec.)`
+                  : " §a(dócil)";
+              return `• ${c.species}${growing}`;
+            })
+            .join("\n")
+        : "§8Sin fauna aún";
 
     const form = new ActionFormData()
       .title("Unidad de Contención Alienígena")
@@ -193,11 +242,14 @@ export class AcuSystem {
         [
           `§7Tipo de sala: §b${roomLabel}`,
           `§7Fauna dócil: §a${unit.creatures.length}/${cap} §7| Huevos: §e${unit.eggs.length}`,
+          "§fIncubando:",
           eggSummary,
+          "§fEspécimes:",
+          creatureSummary,
         ].join("\n")
       )
-      .button("Depositar Huevo de Criatura")
-      .button("Recoger 1 Pez Dócil criado")
+      .button("Depositar Huevo del inventario")
+      .button("Recoger 1 criatura dócil")
       .button(
         unit.roomClass === "multipurpose"
           ? "Cambiar a Sala Grande (cap 20)"
@@ -233,7 +285,11 @@ export class AcuSystem {
 
     for (let i = 0; i < inv.size; i++) {
       const stack = inv.getItem(i);
-      if (stack?.typeId !== CREATURE_EGG_ITEM_ID) continue;
+      if (!stack) continue;
+
+      const specificEgg: AcuEggSpec | undefined = ACU_EGG_BY_ITEM_ID.get(stack.typeId);
+      const isGeneric = stack.typeId === CREATURE_EGG_ITEM_ID;
+      if (!specificEgg && !isGeneric) continue;
 
       if (stack.amount <= 1) inv.setItem(i, undefined);
       else {
@@ -241,20 +297,39 @@ export class AcuSystem {
         inv.setItem(i, stack);
       }
 
-      const species = HATCHABLE_SPECIES[Math.floor(Math.random() * HATCHABLE_SPECIES.length)]!;
+      if (specificEgg) {
+        unit.eggs.push({
+          species: specificEgg.species,
+          displayName: specificEgg.displayName,
+          elapsedSeconds: 0,
+          hatchDurationSeconds: specificEgg.hatchSeconds,
+        });
+        this.saveAll();
+        player.sendMessage(
+          `§a[ACU]§r ${specificEgg.displayName} depositado (eclosión en ${specificEgg.hatchDays} día(s) = ${Math.round(specificEgg.hatchSeconds / 60)} min).`
+        );
+        return;
+      }
+
+      const species =
+        GENERIC_HATCHABLE_SPECIES[Math.floor(Math.random() * GENERIC_HATCHABLE_SPECIES.length)]!;
       const hatchDur = Math.round(
         ACU_HATCH_MIN_SECONDS + Math.random() * (ACU_HATCH_MAX_SECONDS - ACU_HATCH_MIN_SECONDS)
       );
-      unit.eggs.push({ species, elapsedSeconds: 0, hatchDurationSeconds: hatchDur });
+      unit.eggs.push({
+        species,
+        displayName: `Huevo (${species})`,
+        elapsedSeconds: 0,
+        hatchDurationSeconds: hatchDur,
+      });
       this.saveAll();
-
       player.sendMessage(
         `§a[ACU]§r Huevo de §b${species}§r depositado (eclosión en ~${Math.round(hatchDur / 60)} min).`
       );
       return;
     }
 
-    player.sendMessage("§e[ACU]§r Necesitas un §bHuevo de Criatura§r (`pelagos:creature_egg`) en tu inventario.");
+    player.sendMessage("§e[ACU]§r Lleva cualquiera de los 16 huevos de criatura (`pelagos:egg_*`) en tu inventario.");
   }
 
   private harvestCreature(player: Player, unit: AcuUnitRecord): void {

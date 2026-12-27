@@ -1,0 +1,37 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:battery_charger_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:wiring_kit"
+      },
+      {
+        "item": "pelagos:copper_wire"
+      },
+      {
+        "item": "pelagos:titanium"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:wiring_kit"
+      },
+      {
+        "item": "pelagos:copper_wire"
+      },
+      {
+        "item": "pelagos:titanium"
+      }
+    ],
+    "result": {
+      "item": "pelagos:battery_charger",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "pelagos:gasopod",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/pelagos_gasopod"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.gasopod"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#606c38",
+        "overlay_color": "#ccff33"
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pelagos:wiring_kit",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "pelagos_wiring_kit",
+      "minecraft:max_stack_size": 16,
+      "minecraft:display_name": {
+        "value": "item.pelagos:wiring_kit.name"
+      }
+    }
+  }
+}

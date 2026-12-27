@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "pelagos:fish_red_eyeye",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/pelagos_fish_red_eyeye"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.fish_red_eyeye"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#d62828",
+        "overlay_color": "#ff9f1c"
+      }
+    }
+  }
+}

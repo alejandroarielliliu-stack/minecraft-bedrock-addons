@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "pelagos:cuddlefish",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/pelagos_cuddlefish"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.cuddlefish"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#4cc9f0",
+        "overlay_color": "#f72585"
+      }
+    }
+  }
+}

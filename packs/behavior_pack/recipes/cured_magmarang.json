@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:cured_magmarang_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:live_magmarang"
+      },
+      {
+        "item": "pelagos:salt_deposit"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:live_magmarang"
+      },
+      {
+        "item": "pelagos:salt_deposit"
+      }
+    ],
+    "result": {
+      "item": "pelagos:cured_magmarang",
+      "count": 1
+    }
+  }
+}

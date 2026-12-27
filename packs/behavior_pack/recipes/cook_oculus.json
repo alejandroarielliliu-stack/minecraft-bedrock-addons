@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "pelagos:cook_oculus_recipe"
+    },
+    "tags": [
+      "furnace",
+      "smoker",
+      "campfire"
+    ],
+    "input": "pelagos:live_oculus",
+    "output": "pelagos:cooked_oculus",
+    "unlock": [
+      {
+        "item": "pelagos:live_oculus"
+      }
+    ]
+  }
+}

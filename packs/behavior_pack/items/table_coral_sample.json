@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pelagos:table_coral_sample",
+      "menu_category": {
+        "category": "nature"
+      }
+    },
+    "components": {
+      "minecraft:icon": "pelagos_table_coral_sample",
+      "minecraft:max_stack_size": 16,
+      "minecraft:display_name": {
+        "value": "item.pelagos:table_coral_sample.name"
+      }
+    }
+  }
+}

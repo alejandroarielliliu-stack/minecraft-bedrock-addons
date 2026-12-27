@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:lubricant_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:creepvine_seed_cluster"
+      },
+      {
+        "item": "minecraft:kelp"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:creepvine_seed_cluster"
+      },
+      {
+        "item": "minecraft:kelp"
+      }
+    ],
+    "result": {
+      "item": "pelagos:lubricant",
+      "count": 1
+    }
+  }
+}

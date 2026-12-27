@@ -1,0 +1,40 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:advanced_wiring_kit_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:wiring_kit"
+      },
+      {
+        "item": "minecraft:gold_ingot"
+      },
+      {
+        "item": "minecraft:gold_ingot"
+      },
+      {
+        "item": "pelagos:computer_chip"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:wiring_kit"
+      },
+      {
+        "item": "minecraft:gold_ingot"
+      },
+      {
+        "item": "pelagos:computer_chip"
+      }
+    ],
+    "result": {
+      "item": "pelagos:advanced_wiring_kit",
+      "count": 1
+    }
+  }
+}

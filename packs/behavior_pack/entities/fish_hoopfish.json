@@ -1,0 +1,62 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "pelagos:fish_hoopfish",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "mob",
+          "pelagos_fauna",
+          "fish_hoopfish"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.45,
+        "height": 0.4
+      },
+      "minecraft:health": {
+        "value": 10,
+        "max": 10
+      },
+      "minecraft:movement": {
+        "value": 0.1
+      },
+      "minecraft:underwater_movement": {
+        "value": 0.16
+      },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:despawn": {
+        "despawn_from_distance": {}
+      },
+      "minecraft:breathable": {
+        "breathes_air": false,
+        "breathes_water": true,
+        "suffocate_time": 0
+      },
+      "minecraft:physics": {
+        "has_gravity": false
+      },
+      "minecraft:movement.sway": {
+        "sway_amplitude": 0.05
+      },
+      "minecraft:navigation.swim": {
+        "can_path_over_water": false,
+        "avoid_damage_blocks": true
+      },
+      "minecraft:behavior.random_swim": {
+        "priority": 5,
+        "speed_multiplier": 1,
+        "xz_dist": 12,
+        "y_dist": 6
+      }
+    }
+  }
+}

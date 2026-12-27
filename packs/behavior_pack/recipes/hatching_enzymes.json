@@ -1,0 +1,49 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:hatching_enzymes_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:sea_crown_seed"
+      },
+      {
+        "item": "pelagos:ghost_weed_seed"
+      },
+      {
+        "item": "pelagos:eye_stalk_seed"
+      },
+      {
+        "item": "pelagos:fungal_sample"
+      },
+      {
+        "item": "pelagos:bulbo_sample"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:sea_crown_seed"
+      },
+      {
+        "item": "pelagos:ghost_weed_seed"
+      },
+      {
+        "item": "pelagos:eye_stalk_seed"
+      },
+      {
+        "item": "pelagos:fungal_sample"
+      },
+      {
+        "item": "pelagos:bulbo_sample"
+      }
+    ],
+    "result": {
+      "item": "pelagos:hatching_enzymes",
+      "count": 1
+    }
+  }
+}

@@ -69,8 +69,12 @@ export const RADIATION_HELMET_ITEM_ID = "pelagos:radiation_helmet";
 export const RADIATION_SUIT_ITEM_ID = "pelagos:radiation_suit";
 export const RADIATION_GLOVES_ITEM_ID = "pelagos:radiation_gloves";
 export const REINFORCED_DIVE_SUIT_ITEM_ID = "pelagos:reinforced_dive_suit";
+export const STILLSUIT_ITEM_ID = "pelagos:stillsuit";
+export const COMPASS_ITEM_ID = "pelagos:compass";
 
 // ── Herramientas ──────────────────────────────────────────────────────────────
+export const PDA_ITEM_ID = "pelagos:pda";
+export const BEACON_ITEM_ID = "pelagos:beacon";
 export const FLARE_ITEM_ID = "pelagos:flare";
 export const SEA_PROPULSOR_ITEM_ID = "pelagos:sea_propulsor";
 export const HABITAT_BUILDER_ITEM_ID = "pelagos:habitat_builder";
@@ -79,6 +83,20 @@ export const SCANNER_ITEM_ID = "pelagos:scanner";
 export const GRAV_TRAP_ITEM_ID = "pelagos:grav_trap";
 export const PATHFINDER_ITEM_ID = "pelagos:pathfinder";
 export const REPAIR_TOOL_ITEM_ID = "pelagos:repair_tool";
+export const THERMOBLADE_ITEM_ID = "pelagos:thermoblade";
+export const FLASHLIGHT_ITEM_ID = "pelagos:flashlight";
+export const FIRE_EXTINGUISHER_ITEM_ID = "pelagos:fire_extinguisher";
+export const LASER_CUTTER_ITEM_ID = "pelagos:laser_cutter";
+export const CREATURE_DECOY_ITEM_ID = "pelagos:creature_decoy";
+export const FIRST_AID_KIT_ITEM_ID = "pelagos:first_aid_kit";
+
+// ── Herramientas y Chips Parte 1A ─────────────────────────────────────────────
+export const STASIS_RIFLE_ITEM_ID = "pelagos:stasis_rifle";
+export const PROPULSION_CANNON_ITEM_ID = "pelagos:propulsion_cannon";
+export const REPULSION_CANNON_ITEM_ID = "pelagos:repulsion_cannon";
+export const SCANNER_HUD_CHIP_ITEM_ID = "pelagos:scanner_hud_chip";
+export const SCANNER_RANGE_MODULE_ITEM_ID = "pelagos:scanner_range_module";
+export const SCANNER_SPEED_MODULE_ITEM_ID = "pelagos:scanner_speed_module";
 
 // ── Bloques clave ─────────────────────────────────────────────────────────────
 export const AIRLOCK_HATCH_BLOCK_ID = "pelagos:airlock_hatch";
@@ -180,22 +198,28 @@ export const PROPULSORS: readonly PropulsorConfig[] = [
 /** Herramientas que aplican -0.75 m/s al llevarlas en mano y se conservan al morir. */
 export const HELD_PENALTY_TOOL_IDS: ReadonlySet<string> = new Set<string>([
   "pelagos:marine_knife",
+  THERMOBLADE_ITEM_ID,
   FLARE_ITEM_ID,
+  FLASHLIGHT_ITEM_ID,
+  FIRE_EXTINGUISHER_ITEM_ID,
   HABITAT_BUILDER_ITEM_ID,
   AIR_BLADDER_ITEM_ID,
   SCANNER_ITEM_ID,
   GRAV_TRAP_ITEM_ID,
   PATHFINDER_ITEM_ID,
   REPAIR_TOOL_ITEM_ID,
+  LASER_CUTTER_ITEM_ID,
   "pelagos:stasis_rifle",
   "pelagos:propulsion_cannon",
   "pelagos:repulsion_cannon",
-  "pelagos:laser_cutter",
 ]);
 
 /** Herramientas y equipo conservados siempre al morir (Checkpoint §1.3). */
 export const ALWAYS_KEPT_TOOL_IDS: ReadonlySet<string> = new Set<string>([
   ...HELD_PENALTY_TOOL_IDS,
+  PDA_ITEM_ID,
+  COMPASS_ITEM_ID,
+  SCANNER_HUD_CHIP_ITEM_ID,
   SEA_PROPULSOR_ITEM_ID,
   OXYGEN_TANK_MK1_ITEM_ID,
   OXYGEN_TANK_HC_ITEM_ID,
@@ -209,6 +233,7 @@ export const ALWAYS_KEPT_TOOL_IDS: ReadonlySet<string> = new Set<string>([
   RADIATION_SUIT_ITEM_ID,
   RADIATION_GLOVES_ITEM_ID,
   REINFORCED_DIVE_SUIT_ITEM_ID,
+  STILLSUIT_ITEM_ID,
 ]);
 
 /** Objetos de historia (tablillas, enzima, cubos) siempre conservados al morir (§1.3). */
@@ -227,10 +252,11 @@ export const RECHARGEABLE_TOOL_IDS: ReadonlySet<string> = new Set<string>([
   HABITAT_BUILDER_ITEM_ID,
   PATHFINDER_ITEM_ID,
   REPAIR_TOOL_ITEM_ID,
+  FLASHLIGHT_ITEM_ID,
+  LASER_CUTTER_ITEM_ID,
   "pelagos:stasis_rifle",
   "pelagos:propulsion_cannon",
   "pelagos:repulsion_cannon",
-  "pelagos:laser_cutter",
 ]);
 
 export const OXYGEN_TANK_BY_ITEM_ID: ReadonlyMap<string, OxygenTankConfig> = new Map(

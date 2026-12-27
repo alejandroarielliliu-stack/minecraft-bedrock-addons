@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "pelagos:sea_treader",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/pelagos_sea_treader"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.sea_treader"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#2b2d42",
+        "overlay_color": "#4cc9f0"
+      }
+    }
+  }
+}

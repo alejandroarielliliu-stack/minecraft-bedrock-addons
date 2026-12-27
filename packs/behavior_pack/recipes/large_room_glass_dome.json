@@ -1,0 +1,55 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:large_room_glass_dome_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:enameled_glass"
+      },
+      {
+        "item": "pelagos:enameled_glass"
+      },
+      {
+        "item": "pelagos:enameled_glass"
+      },
+      {
+        "item": "pelagos:enameled_glass"
+      },
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "pelagos:lithium"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:enameled_glass"
+      },
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "pelagos:lithium"
+      }
+    ],
+    "result": {
+      "item": "pelagos:large_room_glass_dome",
+      "count": 1
+    }
+  }
+}

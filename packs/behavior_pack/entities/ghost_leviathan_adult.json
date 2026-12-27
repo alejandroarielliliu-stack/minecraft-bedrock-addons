@@ -1,0 +1,66 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "pelagos:ghost_leviathan_adult",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "mob",
+          "pelagos_fauna",
+          "pelagos_leviathan",
+          "ghost_leviathan_adult"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 3.6,
+        "height": 3
+      },
+      "minecraft:health": {
+        "value": 8000,
+        "max": 8000
+      },
+      "minecraft:movement": {
+        "value": 0.1
+      },
+      "minecraft:underwater_movement": {
+        "value": 0.3
+      },
+      "minecraft:breathable": {
+        "breathes_air": false,
+        "breathes_water": true,
+        "suffocate_time": 0
+      },
+      "minecraft:physics": {
+        "has_gravity": false
+      },
+      "minecraft:movement.sway": {
+        "sway_amplitude": 0.04
+      },
+      "minecraft:navigation.swim": {
+        "can_path_over_water": false,
+        "avoid_damage_blocks": true
+      },
+      "minecraft:behavior.random_swim": {
+        "priority": 5,
+        "speed_multiplier": 1,
+        "xz_dist": 24,
+        "y_dist": 8
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:despawn": {
+        "despawn_from_distance": {
+          "min_distance": 64,
+          "max_distance": 128
+        }
+      }
+    }
+  }
+}

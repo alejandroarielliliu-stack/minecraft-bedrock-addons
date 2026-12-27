@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "pelagos:cook_magmarang_recipe"
+    },
+    "tags": [
+      "furnace",
+      "smoker",
+      "campfire"
+    ],
+    "input": "pelagos:live_magmarang",
+    "output": "pelagos:cooked_magmarang",
+    "unlock": [
+      {
+        "item": "pelagos:live_magmarang"
+      }
+    ]
+  }
+}

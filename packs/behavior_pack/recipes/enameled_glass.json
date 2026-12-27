@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:enameled_glass_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:glass"
+      },
+      {
+        "item": "pelagos:stalker_tooth"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:glass"
+      },
+      {
+        "item": "pelagos:stalker_tooth"
+      }
+    ],
+    "result": {
+      "item": "pelagos:enameled_glass",
+      "count": 1
+    }
+  }
+}

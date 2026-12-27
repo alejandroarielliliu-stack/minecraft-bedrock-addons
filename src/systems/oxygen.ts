@@ -103,6 +103,7 @@ export function computeMaxOxygenSeconds(tankBonusSeconds: number): number {
 export class OxygenSystem {
   private readonly options: OxygenSystemOptions;
   private readonly states = new Map<string, PlayerOxygenRuntime>();
+  private hudSuffixProvider: ((player: Player) => string) | undefined;
   private runHandle: number | undefined;
   private ascentHandle: number | undefined;
 
@@ -113,6 +114,25 @@ export class OxygenSystem {
     private readonly hydro?: HydrodynamicsSystem
   ) {
     this.options = { ...DEFAULT_OPTIONS, ...options };
+  }
+
+  public setHudSuffixProvider(provider: (player: Player) => string): void {
+    this.hudSuffixProvider = provider;
+  }
+
+  /** Suma oxígeno instantáneo al jugador (ej. Pez Vejiga crudo +15 O2 o Coral Cerebro). */
+  public addOxygenSeconds(player: Player, deltaSeconds: number): PlayerOxygenState {
+    const runtime = this.getOrCreateRuntime(player);
+    runtime.currentOxygenSeconds = clamp(
+      runtime.currentOxygenSeconds + deltaSeconds,
+      0,
+      runtime.maxOxygenSeconds
+    );
+    if (runtime.currentOxygenSeconds > 0) {
+      runtime.drowningSeconds = 0;
+    }
+    this.saveOxygenProperty(player, runtime.currentOxygenSeconds);
+    return runtime;
   }
 
   public registerComponents(startupEvent: StartupEvent): void {
@@ -564,8 +584,12 @@ export class OxygenSystem {
       vitalsState !== undefined &&
       (vitalsState.food <= 35 || vitalsState.water <= 35);
 
+    const extraSuffix = this.hudSuffixProvider ? this.hudSuffixProvider(player) : "";
     const shouldShowHud =
-      isUnderwaterOutsideBase || (survivalLike && isRecharging) || vitalsLow;
+      isUnderwaterOutsideBase ||
+      (survivalLike && isRecharging) ||
+      vitalsLow ||
+      extraSuffix.length > 0;
 
     if (!shouldShowHud) {
       if (runtime.hudActive) {
@@ -601,7 +625,7 @@ export class OxygenSystem {
           : "§7Superficie";
       try {
         player.onScreenDisplay.setActionBar(
-          `${tankPrefix}§b${o2Sec}/${o2Max}s ${locTag}${vitalsBadge}`
+          `${tankPrefix}§b${o2Sec}/${o2Max}s ${locTag}${vitalsBadge}${extraSuffix}`
         );
       } catch {
         // Ignorar
@@ -622,7 +646,7 @@ export class OxygenSystem {
           : `${submersion.zone?.hudColor ?? "§b"}${submersion.zone?.shortLabel ?? "Agua"}${rateTag}${rebreatherTag}`;
 
     const modePrefix = survivalLike ? "" : "§7[Creativo] ";
-    const line = `${tankPrefix}${modePrefix}§b${o2Sec}/${o2Max}s §7| ${depthText} §7| ${statusText}${speedTag}${vitalsBadge}`;
+    const line = `${tankPrefix}${modePrefix}§b${o2Sec}/${o2Max}s §7| ${depthText} §7| ${statusText}${speedTag}${vitalsBadge}${extraSuffix}`;
 
     try {
       player.onScreenDisplay.setActionBar(line);

@@ -14,6 +14,7 @@
         "block": "pelagos:flare",
         "replace_block_item": true
       },
+      "pelagos:flare_throw_behavior": {},
       "minecraft:display_name": {
         "value": "item.pelagos:flare.name"
       }
