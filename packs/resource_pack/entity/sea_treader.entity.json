@@ -4,7 +4,8 @@
     "description": {
       "identifier": "pelagos:sea_treader",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/pelagos_sea_treader"
@@ -12,12 +13,24 @@
       "geometry": {
         "default": "geometry.pelagos.sea_treader"
       },
+      "animations": {
+        "idle": "animation.pelagos.sea_treader.idle",
+        "swim": "animation.pelagos.sea_treader.swim"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "swim": "math.clamp(query.modified_move_speed * 2.5, 0.35, 1.0)"
+          }
+        ]
+      },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.pelagos_fauna"
       ],
       "spawn_egg": {
-        "base_color": "#2b2d42",
-        "overlay_color": "#4cc9f0"
+        "base_color": "#223042",
+        "overlay_color": "#cf7b2b"
       }
     }
   }

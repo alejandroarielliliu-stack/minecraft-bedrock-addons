@@ -4,7 +4,8 @@
     "description": {
       "identifier": "pelagos:reaper_leviathan",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/pelagos_reaper_leviathan"
@@ -12,12 +13,24 @@
       "geometry": {
         "default": "geometry.pelagos.reaper_leviathan"
       },
+      "animations": {
+        "idle": "animation.pelagos.reaper_leviathan.idle",
+        "swim": "animation.pelagos.reaper_leviathan.swim"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "swim": "math.clamp(query.modified_move_speed * 2.5, 0.35, 1.0)"
+          }
+        ]
+      },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.pelagos_fauna"
       ],
       "spawn_egg": {
-        "base_color": "#f8f9fa",
-        "overlay_color": "#d90429"
+        "base_color": "#d8e3ea",
+        "overlay_color": "#b01e24"
       }
     }
   }

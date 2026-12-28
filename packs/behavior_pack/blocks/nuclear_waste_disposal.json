@@ -9,11 +9,13 @@
     },
     "components": {
       "minecraft:display_name": "tile.pelagos:nuclear_waste_disposal.name",
-      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:geometry": "geometry.pelagos.nuclear_waste_disposal",
       "minecraft:material_instances": {
         "*": {
           "texture": "pelagos_nuclear_waste_disposal",
-          "render_method": "opaque"
+          "render_method": "alpha_test",
+          "ambient_occlusion": false,
+          "face_dimming": false
         }
       },
       "minecraft:light_emission": 2,

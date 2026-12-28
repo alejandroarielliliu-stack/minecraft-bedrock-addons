@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pelagos:prawn_depth_mk1",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "pelagos_prawn_depth_mk1",
+      "minecraft:max_stack_size": 1,
+      "minecraft:display_name": {
+        "value": "item.pelagos:prawn_depth_mk1.name"
+      }
+    }
+  }
+}

@@ -276,6 +276,7 @@ export class FaunaSystem {
   }
 
   private tickCrashfish(fish: Entity, players: readonly Player[]): void {
+    if (fish.hasTag("pelagos_tamed")) return;
     const health = fish.getComponent(EntityComponentTypes.Health);
     if (!health || health.currentValue <= 0) {
       // Muerto antes de explotar -> cancela explosión
@@ -445,7 +446,8 @@ export class FaunaSystem {
       // Ignorar
     }
 
-    // 2. Si NO está dócil, territorialidad leve hacia jugadores muy cercanos (< 6 m)
+    // 2. Si NO está dócil (ni criado en ACU), territorialidad leve hacia jugadores muy cercanos (< 6 m)
+    if (stalker.hasTag("pelagos_tamed")) return;
     if (nowTick < rt.docileUntilTick) return;
     if (nowTick - rt.lastBiteTick < 40) return;
 

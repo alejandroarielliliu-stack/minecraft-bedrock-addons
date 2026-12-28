@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pelagos:gas_torpedo",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "pelagos_gas_torpedo",
+      "minecraft:max_stack_size": 16,
+      "minecraft:display_name": {
+        "value": "item.pelagos:gas_torpedo.name"
+      }
+    }
+  }
+}

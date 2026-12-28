@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "pelagos:brain_coral_sample",
+      "materials": {
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/blocks/pelagos_brain_coral"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.brain_coral"
+      },
+      "animations": {
+        "hold_first_person": "animation.pelagos.prop_small.hold_first_person",
+        "hold_third_person": "animation.pelagos.prop_small.hold_third_person",
+        "idle": "animation.pelagos.brain_coral.pulse"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "hold_first_person": "c.is_first_person"
+          },
+          {
+            "hold_third_person": "!c.is_first_person"
+          },
+          "idle"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.pelagos_attachable"
+      ]
+    }
+  }
+}

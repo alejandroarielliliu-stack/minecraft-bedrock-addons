@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:vehicle_hull_reinforcement_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "pelagos:lithium"
+      },
+      {
+        "item": "minecraft:diamond"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:lithium"
+      }
+    ],
+    "result": {
+      "item": "pelagos:vehicle_hull_reinforcement",
+      "count": 1
+    }
+  }
+}

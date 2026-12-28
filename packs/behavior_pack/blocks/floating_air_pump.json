@@ -9,11 +9,13 @@
     },
     "components": {
       "minecraft:display_name": "tile.pelagos:floating_air_pump.name",
-      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:geometry": "geometry.pelagos.floating_air_pump",
       "minecraft:material_instances": {
         "*": {
           "texture": "pelagos_floating_air_pump",
-          "render_method": "opaque"
+          "render_method": "alpha_test",
+          "ambient_occlusion": false,
+          "face_dimming": false
         }
       },
       "minecraft:light_emission": 4,
@@ -32,7 +34,32 @@
           }
         ]
       },
-      "pelagos:air_pump_behavior": {}
+      "pelagos:air_pump_behavior": {},
+      "minecraft:light_dampening": 0,
+      "minecraft:selection_box": {
+        "origin": [
+          -7,
+          0,
+          -7
+        ],
+        "size": [
+          14,
+          15,
+          14
+        ]
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -7,
+          0,
+          -7
+        ],
+        "size": [
+          14,
+          15,
+          14
+        ]
+      }
     }
   }
 }

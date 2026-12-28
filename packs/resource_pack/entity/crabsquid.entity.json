@@ -4,7 +4,9 @@
     "description": {
       "identifier": "pelagos:crabsquid",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "translucent": "entity_alphablend",
+        "emissive": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/pelagos_crabsquid"
@@ -12,12 +14,24 @@
       "geometry": {
         "default": "geometry.pelagos.crabsquid"
       },
+      "animations": {
+        "idle": "animation.pelagos.crabsquid.idle",
+        "swim": "animation.pelagos.crabsquid.swim"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "swim": "math.clamp(query.modified_move_speed * 2.5, 0.35, 1.0)"
+          }
+        ]
+      },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.pelagos_fauna_translucent"
       ],
       "spawn_egg": {
-        "base_color": "#2b4c59",
-        "overlay_color": "#48cae4"
+        "base_color": "#526875",
+        "overlay_color": "#26cfa8"
       }
     }
   }

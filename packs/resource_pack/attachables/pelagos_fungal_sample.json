@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "pelagos:fungal_sample",
+      "materials": {
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/blocks/pelagos_fungal_sample"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.fungal_sample"
+      },
+      "animations": {
+        "hold_first_person": "animation.pelagos.prop_small.hold_first_person",
+        "hold_third_person": "animation.pelagos.prop_small.hold_third_person"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "hold_first_person": "c.is_first_person"
+          },
+          {
+            "hold_third_person": "!c.is_first_person"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.pelagos_attachable"
+      ]
+    }
+  }
+}

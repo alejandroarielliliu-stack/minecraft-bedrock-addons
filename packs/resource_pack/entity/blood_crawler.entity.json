@@ -4,7 +4,8 @@
     "description": {
       "identifier": "pelagos:blood_crawler",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/pelagos_blood_crawler"
@@ -12,12 +13,24 @@
       "geometry": {
         "default": "geometry.pelagos.blood_crawler"
       },
+      "animations": {
+        "idle": "animation.pelagos.blood_crawler.idle",
+        "walk": "animation.pelagos.blood_crawler.walk"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "walk": "math.clamp(query.modified_move_speed * 2.5, 0.0, 1.0)"
+          }
+        ]
+      },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.pelagos_fauna"
       ],
       "spawn_egg": {
-        "base_color": "#6a040f",
-        "overlay_color": "#dc2f02"
+        "base_color": "#9bb0bf",
+        "overlay_color": "#7a0d19"
       }
     }
   }

@@ -4,7 +4,9 @@
     "description": {
       "identifier": "pelagos:fish_hoverfish",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "translucent": "entity_alphablend",
+        "emissive": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/pelagos_fish_hoverfish"
@@ -12,12 +14,24 @@
       "geometry": {
         "default": "geometry.pelagos.fish_hoverfish"
       },
+      "animations": {
+        "idle": "animation.pelagos.fish_hoverfish.idle",
+        "swim": "animation.pelagos.fish_hoverfish.swim"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "swim": "math.clamp(query.modified_move_speed * 2.5, 0.35, 1.0)"
+          }
+        ]
+      },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.pelagos_fauna_translucent"
       ],
       "spawn_egg": {
-        "base_color": "#2ec4b6",
-        "overlay_color": "#cbf3f0"
+        "base_color": "#2660a4",
+        "overlay_color": "#f7c838"
       }
     }
   }

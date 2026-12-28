@@ -13,6 +13,7 @@ import {
   ACU_EGG_BY_SPECIES,
   type AcuEggSpec,
 } from "../config/acuEggs.js";
+import { EDIBLE_FISH_SPECS } from "../config/consumables.js";
 import { CREATURE_EGG_ITEM_ID } from "../config/resources.js";
 import {
   ACU_BREED_INTERVAL_SECONDS,
@@ -23,12 +24,15 @@ import {
   DAY_CYCLE_SECONDS,
 } from "../config/worldConstants.js";
 import { PelagosBridge } from "../contracts/part1Bridge.js";
+import { isWaterLikeBlock, tryGetBlock } from "../core/playerContext.js";
 import { loadShardedWorldString, saveShardedWorldString } from "../core/shardedStorage.js";
 
 export const ACU_CORE_BLOCK_ID = "pelagos:acu_core";
 export const ACU_CORE_COMPONENT_ID = "pelagos:acu_core_behavior";
+export const TAMED_FAUNA_TAG = "pelagos_tamed";
 
 const ACU_SHARD_PREFIX = "pelagos:acu_units_v1";
+const EDIBLE_FISH_SLUGS = new Set<string>(EDIBLE_FISH_SPECS.map((f) => f.slug));
 
 interface AcuEggEntry {
   readonly species: string;
@@ -56,21 +60,46 @@ interface AcuUnitRecord {
 
 const GENERIC_HATCHABLE_SPECIES = ["peeper", "bladderfish", "boomerang", "spadefish", "stalker"] as const;
 
-function speciesToDropItem(species: string): string {
+export function speciesToEntityId(species: string): string {
+  if (EDIBLE_FISH_SLUGS.has(species)) {
+    return `pelagos:fish_${species}`;
+  }
+  return `pelagos:${species}`;
+}
+
+export function speciesToDropItem(species: string): string {
   const eggSpec = ACU_EGG_BY_SPECIES.get(species);
   if (eggSpec?.harvestItemId) {
     return eggSpec.harvestItemId;
   }
-  switch (species) {
-    case "peeper":
-      return "pelagos:live_peeper";
-    case "bladderfish":
-      return "pelagos:live_bladderfish";
-    case "boomerang":
-      return "pelagos:live_boomerang";
-    default:
-      return eggSpec ? eggSpec.itemId : "pelagos:live_peeper";
+  if (EDIBLE_FISH_SLUGS.has(species)) {
+    return `pelagos:live_${species}`;
   }
+  return eggSpec ? eggSpec.itemId : "pelagos:live_peeper";
+}
+
+/**
+ * Función pura unit-testeable — Regla de liberación/recogida del ACU:
+ *  - Fuera de base (o liberación explícita al océano): spawnea la entidad real con tag `pelagos_tamed` (dócil).
+ *  - Dentro de base/ACU (traslado): devuelve el ítem de traslado seguro al inventario.
+ */
+export function resolveAcuReleaseAction(
+  species: string,
+  releaseToOcean: boolean
+):
+  | { readonly mode: "spawn_tamed"; readonly entityId: string; readonly tag: string }
+  | { readonly mode: "give_item"; readonly itemId: string } {
+  if (releaseToOcean) {
+    return {
+      mode: "spawn_tamed",
+      entityId: speciesToEntityId(species),
+      tag: TAMED_FAUNA_TAG,
+    };
+  }
+  return {
+    mode: "give_item",
+    itemId: speciesToDropItem(species),
+  };
 }
 
 /**
@@ -249,7 +278,8 @@ export class AcuSystem {
         ].join("\n")
       )
       .button("Depositar Huevo del inventario")
-      .button("Recoger 1 criatura dócil")
+      .button("Liberar 1 criatura al océano (dócil)")
+      .button("Recoger 1 criatura (traslado seguro)")
       .button(
         unit.roomClass === "multipurpose"
           ? "Cambiar a Sala Grande (cap 20)"
@@ -263,8 +293,11 @@ export class AcuSystem {
     if (resp.selection === 0) {
       this.depositEgg(player, unit);
     } else if (resp.selection === 1) {
-      this.harvestCreature(player, unit);
+      this.harvestCreature(player, unit, true);
     } else if (resp.selection === 2) {
+      const insideBase = PelagosBridge.getPlayerHabitat(player) !== undefined;
+      this.harvestCreature(player, unit, !insideBase);
+    } else if (resp.selection === 3) {
       unit.roomClass = unit.roomClass === "multipurpose" ? "large_room" : "multipurpose";
       this.saveAll();
       player.sendMessage(
@@ -332,20 +365,68 @@ export class AcuSystem {
     player.sendMessage("§e[ACU]§r Lleva cualquiera de los 16 huevos de criatura (`pelagos:egg_*`) en tu inventario.");
   }
 
-  private harvestCreature(player: Player, unit: AcuUnitRecord): void {
+  private harvestCreature(player: Player, unit: AcuUnitRecord, releaseToOcean: boolean): void {
     const creature = unit.creatures.pop();
     if (!creature) {
-      player.sendMessage("§7[ACU]§r No hay criaturas adultas listas para recoger.");
+      player.sendMessage("§7[ACU]§r No hay criaturas adultas listas para sacar.");
       return;
     }
-    this.saveAll();
 
+    const action = resolveAcuReleaseAction(creature.species, releaseToOcean);
+    if (action.mode === "spawn_tamed") {
+      const spawnLoc = this.findNearbyWaterSpawn(player, unit.location);
+      try {
+        const ent = player.dimension.spawnEntity(action.entityId, spawnLoc);
+        ent.addTag(action.tag);
+        player.dimension.spawnParticle("minecraft:heart_particle", {
+          x: spawnLoc.x,
+          y: spawnLoc.y + 0.8,
+          z: spawnLoc.z,
+        });
+        player.playSound("random.orb", { volume: 0.7, pitch: 1.35 });
+        this.saveAll();
+        player.sendMessage(
+          `§a[ACU]§r Liberaste a §b${creature.species}§r al océano como fauna §adócil§r (${action.tag}).`
+        );
+        return;
+      } catch {
+        // Fallback seguro si no pudo spawnear en volumen
+      }
+    }
+
+    this.saveAll();
     const inv = player.getComponent(EntityComponentTypes.Inventory)?.container;
-    const itemId = speciesToDropItem(creature.species);
+    const itemId = action.mode === "give_item" ? action.itemId : speciesToDropItem(creature.species);
     const stack = new ItemStack(itemId, 1);
     const leftover = inv ? inv.addItem(stack) : stack;
     if (leftover) player.dimension.spawnItem(leftover, player.location);
-    player.sendMessage(`§a[ACU]§r Recogiste una criatura dócil (${creature.species}).`);
+    player.sendMessage(`§a[ACU]§r Recogiste una criatura dócil (${creature.species}) para traslado seguro.`);
+  }
+
+  private findNearbyWaterSpawn(player: Player, unitLoc: Vector3): Vector3 {
+    if (player.isInWater) {
+      return {
+        x: player.location.x + 1.5,
+        y: player.location.y + 0.6,
+        z: player.location.z + 1.5,
+      };
+    }
+    const dim = player.dimension;
+    for (const r of [4, 7, 10]) {
+      for (const [dx, dz] of [
+        [r, 0],
+        [-r, 0],
+        [0, r],
+        [0, -r],
+      ] as const) {
+        const probe: Vector3 = { x: unitLoc.x + dx, y: unitLoc.y + 1, z: unitLoc.z + dz };
+        const blk = tryGetBlock(dim, probe);
+        if (blk && isWaterLikeBlock(blk)) {
+          return { x: probe.x + 0.5, y: probe.y + 0.5, z: probe.z + 0.5 };
+        }
+      }
+    }
+    return { x: player.location.x, y: player.location.y + 1.0, z: player.location.z };
   }
 
   private loadAll(): void {

@@ -4,7 +4,8 @@
     "description": {
       "identifier": "pelagos:fish_oculus",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/pelagos_fish_oculus"
@@ -12,12 +13,24 @@
       "geometry": {
         "default": "geometry.pelagos.fish_oculus"
       },
+      "animations": {
+        "idle": "animation.pelagos.fish_oculus.idle",
+        "swim": "animation.pelagos.fish_oculus.swim"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "swim": "math.clamp(query.modified_move_speed * 2.5, 0.35, 1.0)"
+          }
+        ]
+      },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.pelagos_fauna"
       ],
       "spawn_egg": {
-        "base_color": "#7209b7",
-        "overlay_color": "#4cc9f0"
+        "base_color": "#103b45",
+        "overlay_color": "#ff3db8"
       }
     }
   }

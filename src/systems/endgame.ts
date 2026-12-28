@@ -1,5 +1,7 @@
 import {
   type BlockCustomComponent,
+  type Dimension,
+  type Entity,
   EntityComponentTypes,
   EquipmentSlot,
   type Player,
@@ -20,6 +22,28 @@ export const ALIEN_ARCH_BLOCK_ID = "pelagos:alien_arch";
 export const ALIEN_ARCH_COMPONENT_ID = "pelagos:alien_arch_behavior";
 export const NEPTUNE_PLATFORM_BLOCK_ID = "pelagos:neptune_platform";
 export const NEPTUNE_PLATFORM_COMPONENT_ID = "pelagos:neptune_platform_behavior";
+export const NEPTUNE_ROCKET_ENTITY_ID = "pelagos:neptune_escape_rocket";
+
+export type NeptuneVisualEvent =
+  | "pelagos:stage_1"
+  | "pelagos:stage_2"
+  | "pelagos:stage_3"
+  | "pelagos:stage_4";
+
+/**
+ * Función pura unit-testeable — Mapeo de las 5 etapas del Cohete Neptuno a las
+ * 4 variantes/animaciones 3D de `pelagos:neptune_escape_rocket`:
+ *  - Etapas 1-2 (Plataforma / Torre Gantry) -> `pelagos:stage_1` (variant 0: stage_gantry)
+ *  - Etapa 3 (Propulsores / Boosters)       -> `pelagos:stage_2` (variant 1: stage_boosters)
+ *  - Etapa 4 (Reserva de Combustible)       -> `pelagos:stage_3` (variant 2: stage_fuel)
+ *  - Etapa 5 (Cabina / Cohete Completo)     -> `pelagos:stage_4` (variant 3: stage_complete)
+ */
+export function neptuneStageToVisualEvent(stage: number): NeptuneVisualEvent {
+  if (stage <= 2) return "pelagos:stage_1";
+  if (stage === 3) return "pelagos:stage_2";
+  if (stage === 4) return "pelagos:stage_3";
+  return "pelagos:stage_4";
+}
 
 const ARCHES_SHARD_PREFIX = "pelagos:alien_arches_v1";
 const NEPTUNE_WORLD_PROP = "pelagos:neptune_state_v1";
@@ -35,6 +59,9 @@ interface AlienArchRecord {
 interface NeptuneState {
   stage: number; // 0..5 (5 etapas secuenciales)
   launched: boolean;
+  platformDimId?: string;
+  platformLocation?: Vector3;
+  rocketEntityId?: string;
 }
 
 function countInInventory(player: Player, itemId: string): number {
@@ -268,21 +295,30 @@ export class EndgameSystem {
       }
 
       this.neptune.stage++;
-      this.saveNeptune();
+      this.neptune.platformDimId = dimensionId;
+      this.neptune.platformLocation = {
+        x: Math.floor(loc.x),
+        y: Math.floor(loc.y),
+        z: Math.floor(loc.z),
+      };
 
-      // Construir representación visual vertical placeholder de cada etapa
+      // Instanciar y actualizar la entidad visual 3D real del Cohete Neptuno por etapa
       try {
         const dim = world.getDimension(dimensionId);
-        const yBuild = Math.floor(loc.y) + this.neptune.stage;
-        const blk = dim.getBlock({ x: Math.floor(loc.x), y: yBuild, z: Math.floor(loc.z) });
-        if (blk) {
-          blk.setType(this.neptune.stage === 5 ? "minecraft:sea_lantern" : "minecraft:iron_block");
+        this.syncNeptuneRocketEntity(dim, this.neptune.platformLocation);
+        player.playSound("random.anvil_use", { volume: 0.75, pitch: 1.15 });
+        for (let i = 0; i < 6; i++) {
+          dim.spawnParticle("minecraft:endrod", {
+            x: this.neptune.platformLocation.x + 0.5 + (Math.random() - 0.5) * 3,
+            y: this.neptune.platformLocation.y + 1.5 + i * 1.4,
+            z: this.neptune.platformLocation.z + 0.5 + (Math.random() - 0.5) * 3,
+          });
         }
-        player.playSound("random.anvil_use", { volume: 0.7, pitch: 1.15 });
       } catch {
         // Ignorar
       }
 
+      this.saveNeptune();
       player.sendMessage(`§a[Neptuno]§r ¡${nextStage.name} completada (${this.neptune.stage}/5)!`);
       return;
     }
@@ -297,6 +333,7 @@ export class EndgameSystem {
 
     this.neptune.launched = true;
     this.saveNeptune();
+    this.animateRocketLiftoff(dimensionId, loc);
 
     for (const p of world.getAllPlayers()) {
       if (!p.isValid) continue;
@@ -312,6 +349,95 @@ export class EndgameSystem {
         // Ignorar
       }
     }
+  }
+
+  private syncNeptuneRocketEntity(dim: Dimension, platformLoc: Vector3): Entity | undefined {
+    const anchor: Vector3 = {
+      x: Math.floor(platformLoc.x) + 0.5,
+      y: Math.floor(platformLoc.y) + 1.0,
+      z: Math.floor(platformLoc.z) + 0.5,
+    };
+
+    let rocket: Entity | undefined;
+    if (this.neptune.rocketEntityId) {
+      try {
+        const existing = world.getEntity(this.neptune.rocketEntityId);
+        if (existing?.isValid) rocket = existing;
+      } catch {
+        // Buscar cerca o crear
+      }
+    }
+
+    if (!rocket) {
+      try {
+        const nearby = dim.getEntities({
+          type: NEPTUNE_ROCKET_ENTITY_ID,
+          location: anchor,
+          maxDistance: 8,
+        });
+        if (nearby.length > 0 && nearby[0]?.isValid) {
+          rocket = nearby[0];
+        } else {
+          rocket = dim.spawnEntity(NEPTUNE_ROCKET_ENTITY_ID, anchor);
+          rocket.addTag("pelagos_neptune_visual");
+        }
+      } catch {
+        return undefined;
+      }
+    }
+
+    this.neptune.rocketEntityId = rocket.id;
+    try {
+      rocket.triggerEvent(neptuneStageToVisualEvent(this.neptune.stage));
+    } catch {
+      // Ignorar fuera de runtime completo
+    }
+    return rocket;
+  }
+
+  private animateRocketLiftoff(dimensionId: string, platformLoc: Vector3): void {
+    let dim: Dimension;
+    try {
+      dim = world.getDimension(dimensionId);
+    } catch {
+      return;
+    }
+    const rocket = this.syncNeptuneRocketEntity(dim, platformLoc);
+    if (!rocket) return;
+
+    let step = 0;
+    const handle = system.runInterval(() => {
+      step++;
+      if (!rocket.isValid) {
+        system.clearRun(handle);
+        return;
+      }
+      const cur = rocket.location;
+      try {
+        for (let i = 0; i < 4; i++) {
+          dim.spawnParticle("minecraft:lava_particle", {
+            x: cur.x + (Math.random() - 0.5) * 1.8,
+            y: cur.y,
+            z: cur.z + (Math.random() - 0.5) * 1.8,
+          });
+          dim.spawnParticle("minecraft:campfire_smoke_particle", {
+            x: cur.x + (Math.random() - 0.5) * 2.4,
+            y: Math.max(platformLoc.y + 1, cur.y - 1.2),
+            z: cur.z + (Math.random() - 0.5) * 2.4,
+          });
+        }
+        if (step >= 12) {
+          rocket.remove();
+          this.neptune.rocketEntityId = undefined;
+          this.saveNeptune();
+          system.clearRun(handle);
+          return;
+        }
+        rocket.teleport({ x: cur.x, y: cur.y + 2.5, z: cur.z }, { dimension: dim });
+      } catch {
+        system.clearRun(handle);
+      }
+    }, 5);
   }
 
   private loadAll(): void {
@@ -334,6 +460,9 @@ export class EndgameSystem {
         this.neptune = {
           stage: typeof parsed.stage === "number" ? parsed.stage : 0,
           launched: parsed.launched === true,
+          platformDimId: parsed.platformDimId,
+          platformLocation: parsed.platformLocation,
+          rocketEntityId: parsed.rocketEntityId,
         };
       }
     } catch {

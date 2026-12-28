@@ -4,7 +4,8 @@
     "description": {
       "identifier": "pelagos:rabbit_ray",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/pelagos_rabbit_ray"
@@ -12,12 +13,24 @@
       "geometry": {
         "default": "geometry.pelagos.rabbit_ray"
       },
+      "animations": {
+        "idle": "animation.pelagos.rabbit_ray.idle",
+        "swim": "animation.pelagos.rabbit_ray.swim"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "swim": "math.clamp(query.modified_move_speed * 2.5, 0.35, 1.0)"
+          }
+        ]
+      },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.pelagos_fauna"
       ],
       "spawn_egg": {
-        "base_color": "#00b4d8",
-        "overlay_color": "#ffffff"
+        "base_color": "#2a3a54",
+        "overlay_color": "#f57a22"
       }
     }
   }

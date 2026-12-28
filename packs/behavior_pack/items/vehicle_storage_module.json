@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pelagos:vehicle_storage_module",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "pelagos_vehicle_storage_module",
+      "minecraft:max_stack_size": 1,
+      "minecraft:display_name": {
+        "value": "item.pelagos:vehicle_storage_module.name"
+      }
+    }
+  }
+}

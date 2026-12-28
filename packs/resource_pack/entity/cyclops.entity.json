@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "pelagos:cyclops",
+      "materials": {
+        "default": "entity_alphatest",
+        "translucent": "entity_alphablend",
+        "emissive": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/pelagos_cyclops"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.cyclops"
+      },
+      "animations": {
+        "idle": "animation.pelagos.cyclops.idle",
+        "drive": "animation.pelagos.cyclops.drive"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "drive": "math.clamp(query.ground_speed * 2.0, 0.0, 1.0)"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.pelagos_vehicle"
+      ],
+      "spawn_egg": {
+        "base_color": "#cfd8e3",
+        "overlay_color": "#1a569e"
+      }
+    }
+  }
+}

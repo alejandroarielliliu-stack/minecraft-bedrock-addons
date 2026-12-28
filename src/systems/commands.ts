@@ -63,6 +63,7 @@ import {
   GAS_POD_ITEM_ID,
   HATCHING_ENZYMES_ITEM_ID,
   ION_CUBE_ITEM_ID,
+  ION_POWER_CELL_ITEM_ID,
   KYANITE_ITEM_ID,
   MARINE_KNIFE_ITEM_ID,
   METAL_SALVAGE_ITEM_ID,
@@ -73,6 +74,33 @@ import {
   SALT_DEPOSIT_ITEM_ID,
   TITANIUM_ITEM_ID,
 } from "../config/resources.js";
+import {
+  CYCLOPS_DEPTH_MK3_ID,
+  CYCLOPS_DOCKING_REPAIR_ID,
+  CYCLOPS_ENGINE_EFFICIENCY_ID,
+  CYCLOPS_FIRE_SUPPRESSION_ID,
+  CYCLOPS_SHIELD_GENERATOR_ID,
+  CYCLOPS_SONAR_ID,
+  GAS_TORPEDO_ITEM_ID,
+  MVB_ITEM_ID,
+  PRAWN_DEPTH_MK2_ID,
+  PRAWN_DRILL_ARM_ITEM_ID,
+  PRAWN_GRAPPLE_ARM_ITEM_ID,
+  PRAWN_JUMP_JET_UPGRADE_ID,
+  PRAWN_PROPULSION_ARM_ITEM_ID,
+  PRAWN_THERMAL_REACTOR_ID,
+  PRAWN_TORPEDO_ARM_ITEM_ID,
+  SEAMOTH_DEPTH_MK3_ID,
+  SEAMOTH_PERIMETER_DEFENSE_ID,
+  SEAMOTH_SOLAR_CHARGER_ID,
+  SEAMOTH_SONAR_ID,
+  SEAMOTH_TORPEDO_SYSTEM_ID,
+  VEHICLE_CONTROL_ITEM_ID,
+  VEHICLE_HULL_REINFORCEMENT_ID,
+  VEHICLE_STORAGE_MODULE_ID,
+  VEHICLE_UPGRADE_CONSOLE_BLOCK_ID,
+  VORTEX_TORPEDO_ITEM_ID,
+} from "../config/vehicles.js";
 import { getDepthScale, setDepthScale } from "../config/zones.js";
 import { PelagosBridge, type PelagosGameMode } from "../contracts/part1Bridge.js";
 import { getPlayerPelagosGear, getPlayerSubmersionInfo } from "../core/playerContext.js";
@@ -308,6 +336,7 @@ export function registerPelagosCommands(
     "base",
     "parte1a",
     "parte1b",
+    "parte1c",
     "parte2",
     "parte3",
     "parte4",
@@ -610,6 +639,60 @@ export function registerPelagosCommands(
 
           entity.sendMessage(
             "§3[PELAGOS Parte 1B]§r Kit entregado: huevos de Crabsquid, Warper, Lava Larva, Mesmer, Reaper, Ghost Adulto/Juvenil, Sea Dragon y Sea Treader (+ Linterna, Señuelos, Rifle de Estasis y Termocuchillo)."
+          );
+          return;
+        }
+
+        if (action === "parte1c") {
+          // Desplegable MVB, Consola de Mejoras, Control de Cabina y Moonpool
+          giveOrDropItem(entity, new ItemStack(MVB_ITEM_ID, 1));
+          giveOrDropItem(entity, new ItemStack(VEHICLE_UPGRADE_CONSOLE_BLOCK_ID, 1));
+          giveOrDropItem(entity, new ItemStack(VEHICLE_CONTROL_ITEM_ID, 1));
+          giveOrDropItem(entity, new ItemStack("pelagos:moonpool", 1));
+          giveOrDropItem(entity, new ItemStack("pelagos:large_deposit_kyanite", 1));
+          // Huevos de spawn directo de los 3 vehículos para pruebas rápidas
+          for (const eggId of [
+            "pelagos:seamoth_spawn_egg",
+            "pelagos:prawn_suit_spawn_egg",
+            "pelagos:cyclops_spawn_egg",
+          ]) {
+            try {
+              giveOrDropItem(entity, new ItemStack(eggId, 1));
+            } catch {
+              // Ignorar
+            }
+          }
+          // 4 Brazos P.R.A.W.N. + Torpedos + Mejoras clave Seamoth/PRAWN/Cyclops
+          giveOrDropItem(entity, new ItemStack(PRAWN_DRILL_ARM_ITEM_ID, 1));
+          giveOrDropItem(entity, new ItemStack(PRAWN_GRAPPLE_ARM_ITEM_ID, 1));
+          giveOrDropItem(entity, new ItemStack(PRAWN_PROPULSION_ARM_ITEM_ID, 1));
+          giveOrDropItem(entity, new ItemStack(PRAWN_TORPEDO_ARM_ITEM_ID, 1));
+          giveOrDropItem(entity, new ItemStack(VORTEX_TORPEDO_ITEM_ID, 4));
+          giveOrDropItem(entity, new ItemStack(GAS_TORPEDO_ITEM_ID, 4));
+          giveOrDropItem(entity, new ItemStack(SEAMOTH_DEPTH_MK3_ID, 1));
+          giveOrDropItem(entity, new ItemStack(SEAMOTH_PERIMETER_DEFENSE_ID, 1));
+          giveOrDropItem(entity, new ItemStack(SEAMOTH_SOLAR_CHARGER_ID, 1));
+          giveOrDropItem(entity, new ItemStack(SEAMOTH_SONAR_ID, 1));
+          giveOrDropItem(entity, new ItemStack(SEAMOTH_TORPEDO_SYSTEM_ID, 1));
+          giveOrDropItem(entity, new ItemStack(VEHICLE_STORAGE_MODULE_ID, 1));
+          giveOrDropItem(entity, new ItemStack(VEHICLE_HULL_REINFORCEMENT_ID, 1));
+          giveOrDropItem(entity, new ItemStack(PRAWN_DEPTH_MK2_ID, 1));
+          giveOrDropItem(entity, new ItemStack(PRAWN_JUMP_JET_UPGRADE_ID, 1));
+          giveOrDropItem(entity, new ItemStack(PRAWN_THERMAL_REACTOR_ID, 1));
+          giveOrDropItem(entity, new ItemStack(CYCLOPS_DEPTH_MK3_ID, 1));
+          giveOrDropItem(entity, new ItemStack(CYCLOPS_SHIELD_GENERATOR_ID, 1));
+          giveOrDropItem(entity, new ItemStack(CYCLOPS_SONAR_ID, 1));
+          giveOrDropItem(entity, new ItemStack(CYCLOPS_FIRE_SUPPRESSION_ID, 1));
+          giveOrDropItem(entity, new ItemStack(CYCLOPS_ENGINE_EFFICIENCY_ID, 1));
+          giveOrDropItem(entity, new ItemStack(CYCLOPS_DOCKING_REPAIR_ID, 1));
+          // Soporte de cabina y mantenimiento
+          giveOrDropItem(entity, new ItemStack(ION_POWER_CELL_ITEM_ID, 2));
+          giveOrDropItem(entity, new ItemStack(REPAIR_TOOL_ITEM_ID, 1));
+          giveOrDropItem(entity, new ItemStack(FIRE_EXTINGUISHER_ITEM_ID, 1));
+          giveOrDropItem(entity, new ItemStack(CREATURE_DECOY_ITEM_ID, 4));
+
+          entity.sendMessage(
+            "§3[PELAGOS Parte 1C]§r Kit de Vehículos entregado: MVB, Consola de Mejoras, Control de Cabina, Seamoth, P.R.A.W.N. (+ 4 Brazos + Depósito Cianita), Cyclops, Mejoras MK3/Escudo/Sonar/Defensa Perimetral, Torpedos, Celdas de Iones, Reparador, Extintor y Señuelos."
           );
           return;
         }

@@ -4,7 +4,8 @@
     "description": {
       "identifier": "pelagos:fish_hoopfish",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/pelagos_fish_hoopfish"
@@ -12,12 +13,24 @@
       "geometry": {
         "default": "geometry.pelagos.fish_hoopfish"
       },
+      "animations": {
+        "idle": "animation.pelagos.fish_hoopfish.idle",
+        "swim": "animation.pelagos.fish_hoopfish.swim"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "swim": "math.clamp(query.modified_move_speed * 2.5, 0.35, 1.0)"
+          }
+        ]
+      },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.pelagos_fauna"
       ],
       "spawn_egg": {
-        "base_color": "#0077b6",
-        "overlay_color": "#ff9f1c"
+        "base_color": "#18204d",
+        "overlay_color": "#45ff3b"
       }
     }
   }

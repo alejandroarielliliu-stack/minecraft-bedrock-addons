@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:seamoth_solar_charger_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:advanced_wiring_kit"
+      },
+      {
+        "item": "pelagos:enameled_glass"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:advanced_wiring_kit"
+      }
+    ],
+    "result": {
+      "item": "pelagos:seamoth_solar_charger",
+      "count": 1
+    }
+  }
+}

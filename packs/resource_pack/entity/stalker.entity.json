@@ -4,7 +4,8 @@
     "description": {
       "identifier": "pelagos:stalker",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/pelagos_stalker"
@@ -12,12 +13,24 @@
       "geometry": {
         "default": "geometry.pelagos.stalker"
       },
+      "animations": {
+        "idle": "animation.pelagos.stalker.idle",
+        "swim": "animation.pelagos.stalker.swim"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "swim": "math.clamp(query.modified_move_speed * 2.5, 0.35, 1.0)"
+          }
+        ]
+      },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.pelagos_fauna"
       ],
       "spawn_egg": {
-        "base_color": "#2a9d8f",
-        "overlay_color": "#edf2f4"
+        "base_color": "#688c82",
+        "overlay_color": "#7f35ba"
       }
     }
   }

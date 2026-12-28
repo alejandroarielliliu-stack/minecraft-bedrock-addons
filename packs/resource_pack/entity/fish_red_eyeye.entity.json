@@ -4,7 +4,9 @@
     "description": {
       "identifier": "pelagos:fish_red_eyeye",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "translucent": "entity_alphablend",
+        "emissive": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/pelagos_fish_red_eyeye"
@@ -12,12 +14,24 @@
       "geometry": {
         "default": "geometry.pelagos.fish_red_eyeye"
       },
+      "animations": {
+        "idle": "animation.pelagos.fish_red_eyeye.idle",
+        "swim": "animation.pelagos.fish_red_eyeye.swim"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "swim": "math.clamp(query.modified_move_speed * 2.5, 0.35, 1.0)"
+          }
+        ]
+      },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.pelagos_fauna_translucent"
       ],
       "spawn_egg": {
-        "base_color": "#d62828",
-        "overlay_color": "#ff9f1c"
+        "base_color": "#586e3c",
+        "overlay_color": "#ff3b14"
       }
     }
   }

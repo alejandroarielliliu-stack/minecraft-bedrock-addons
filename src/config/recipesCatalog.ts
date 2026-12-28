@@ -1115,6 +1115,93 @@ export const PELAGOS_RECIPES: readonly PelagosRecipeSpec[] = [
     ],
     output: { itemId: "pelagos:repulsion_cannon", count: 1 },
   },
+  {
+    id: "light_stick",
+    displayName: "Vara de Luz",
+    station: "fabricator",
+    category: "tools",
+    ingredients: [
+      { itemId: "pelagos:battery", count: 1, label: "Batería" },
+      { itemId: "pelagos:titanium", count: 1, label: "Titanio" },
+      { itemId: "minecraft:glass", count: 1, label: "Vidrio" },
+    ],
+    output: { itemId: "pelagos:light_stick", count: 1 },
+  },
+  {
+    id: "desk",
+    displayName: "Escritorio Alterra",
+    station: "habitat_builder",
+    category: "stations",
+    ingredients: [{ itemId: "pelagos:titanium", count: 1, label: "Titanio" }],
+    output: { itemId: "pelagos:desk", count: 1 },
+  },
+  {
+    id: "trash_can",
+    displayName: "Papelera de Base",
+    station: "habitat_builder",
+    category: "stations",
+    ingredients: [{ itemId: "pelagos:titanium", count: 2, label: "Titanio" }],
+    output: { itemId: "pelagos:trash_can", count: 1 },
+  },
+
+  // ── Parte 1C: Bahía de Vehículos Móvil, Consola de Mejoras y Equipo de Vehículos
+  {
+    id: "mobile_vehicle_bay",
+    displayName: "Bahía de Vehículos Móvil",
+    station: "fabricator",
+    category: "tools",
+    ingredients: [
+      { itemId: "pelagos:titanium_ingot", count: 1, label: "Lingote Titanio" },
+      { itemId: "pelagos:lubricant", count: 1, label: "Lubricante" },
+      { itemId: "pelagos:power_cell", count: 1, label: "Celda Energía" },
+    ],
+    output: { itemId: "pelagos:mobile_vehicle_bay", count: 1 },
+  },
+  {
+    id: "vehicle_upgrade_console",
+    displayName: "Consola de Mejoras de Vehículos",
+    station: "habitat_builder",
+    category: "stations",
+    ingredients: [
+      { itemId: "pelagos:titanium", count: 3, label: "Titanio" },
+      { itemId: "pelagos:computer_chip", count: 1, label: "Chip Ordenador" },
+      { itemId: "pelagos:copper_wire", count: 1, label: "Cable Cobre" },
+    ],
+    output: { itemId: "pelagos:vehicle_upgrade_console", count: 1 },
+  },
+  {
+    id: "vehicle_control",
+    displayName: "Control de Cabina de Vehículo",
+    station: "fabricator",
+    category: "tools",
+    ingredients: [
+      { itemId: "pelagos:titanium", count: 1, label: "Titanio" },
+      { itemId: "pelagos:copper_wire", count: 1, label: "Cable Cobre" },
+    ],
+    output: { itemId: "pelagos:vehicle_control", count: 1 },
+  },
+  {
+    id: "vortex_torpedo",
+    displayName: "Torpedo Vórtice (×2)",
+    station: "fabricator",
+    category: "tools",
+    ingredients: [
+      { itemId: "pelagos:titanium", count: 1, label: "Titanio" },
+      { itemId: "pelagos:magnetite", count: 1, label: "Magnetita" },
+    ],
+    output: { itemId: "pelagos:vortex_torpedo", count: 2 },
+  },
+  {
+    id: "gas_torpedo",
+    displayName: "Torpedo de Gas (×2)",
+    station: "fabricator",
+    category: "tools",
+    ingredients: [
+      { itemId: "pelagos:titanium", count: 1, label: "Titanio" },
+      { itemId: "pelagos:gas_pod", count: 1, label: "Cápsula Gas" },
+    ],
+    output: { itemId: "pelagos:gas_torpedo", count: 2 },
+  },
 ];
 
 export const PELAGOS_RECIPE_BY_ID: ReadonlyMap<string, PelagosRecipeSpec> = new Map(

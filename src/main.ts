@@ -22,6 +22,7 @@ import { FaunaSystem } from "./systems/fauna.js";
 import { FaunaExtendedSystem } from "./systems/faunaExtended.js";
 import { FaunaPart1BSystem } from "./systems/faunaPart1B.js";
 import { registerFlareComponents } from "./systems/flare.js";
+import { FloraNodesSystem } from "./systems/floraNodes.js";
 import { FurnitureSystem } from "./systems/furniture.js";
 import { GameModeManager } from "./systems/gameModes.js";
 import { GeneratorsSystem } from "./systems/generators.js";
@@ -46,8 +47,10 @@ import { SolarCycleSystem } from "./systems/solarCycle.js";
 import { CraftingStationsSystem } from "./systems/stations.js";
 import { SupportToolsSystem } from "./systems/supportTools.js";
 import { DirectToolsSystem } from "./systems/toolsDirect.js";
+import { VehiclesSystem } from "./systems/vehicles.js";
 import { VitalsSystem } from "./systems/vitals.js";
 import { WorldEventsSystem } from "./systems/worldEvents.js";
+import { WorldPropsSystem } from "./systems/worldProps.js";
 import { WorldSpawnerSystem } from "./systems/worldSpawner.js";
 
 const ADDON_TAG = "[PELAGOS]";
@@ -110,12 +113,15 @@ const pdaSystem = new PdaSystem({
 // ── Bloque 4 (Fauna restante, Tuberías de Aire, Progresión, 22 Biomas) ────────
 const faunaExtendedSystem = new FaunaExtendedSystem(gameModeManager, vitalsSystem);
 const airPipesSystem = new AirPipesSystem(oxygenSystem);
+const floraNodesSystem = new FloraNodesSystem(oxygenSystem);
+const worldPropsSystem = new WorldPropsSystem();
 const progressionSystem = new ProgressionSystem(scannerSystem, gameModeManager);
 const pdaAlertsSystem = new PdaAlertsSystem(gameModeManager, hazardsSystem, radioSystem);
 const worldSpawnerSystem = new WorldSpawnerSystem(
   faunaSystem,
   faunaExtendedSystem,
-  progressionSystem
+  progressionSystem,
+  floraNodesSystem
 );
 
 // ── Parte 1A (Sala de Escáner + 2 Drones + Estasis/Propulsión/Repulsión) ──────
@@ -126,13 +132,17 @@ const physicsToolsSystem = new PhysicsToolsSystem(gameModeManager);
 const faunaPart1BSystem = new FaunaPart1BSystem(gameModeManager);
 const leviathansSystem = new LeviathansSystem(gameModeManager);
 
-// HUD compacto: brújula + baliza + Chip HUD Sala de Escáner + estado sentado (preserva `O2:<10 glifos>`)
+// ── Parte 1C (Vehículos: Seamoth, P.R.A.W.N. + 4 Brazos, Cyclops + Interior + 3 Cámaras, MVB)
+const vehiclesSystem = new VehiclesSystem(gameModeManager, supportToolsSystem);
+
+// HUD compacto: brújula + baliza + Chip HUD Sala de Escáner + estado vehículo + sentado (preserva `O2:<10 glifos>`)
 oxygenSystem.setHudSuffixProvider((player) => {
   const gear = getPlayerPelagosGear(player);
   const beaconText = beaconSystem.getHudBeaconSnippet(player, gear.hasCompass);
   const scannerPing = scannerRoomSystem.getHudScannerPing(player);
+  const vehicleBadge = vehiclesSystem.getHudVehicleSnippet(player);
   const seatText = vitalsSystem.isPlayerSeated(player.id) ? " §a[Sentado: F/W pausa]" : "";
-  return `${beaconText}${scannerPing}${seatText}`;
+  return `${vehicleBadge}${beaconText}${scannerPing}${seatText}`;
 });
 
 // ── Adaptador legado de BaseBuilderSystem (respaldo detrás de BaseGraphSystem) ─
@@ -225,16 +235,19 @@ system.beforeEvents.startup.subscribe((startupEvent) => {
   furnitureSystem.registerComponents(startupEvent);
   supportToolsSystem.registerComponents(startupEvent);
 
-  // Bloque 4
+  // Bloque 4 + Flora Física 3D y Props del Mundo
   faunaExtendedSystem.registerComponents(startupEvent);
   airPipesSystem.registerComponents(startupEvent);
+  floraNodesSystem.registerComponents(startupEvent);
+  worldPropsSystem.registerComponents(startupEvent);
   progressionSystem.registerComponents(startupEvent);
 
-  // Parte 1A
+  // Parte 1A + 1C
   baseGraphSystem.registerComponents(startupEvent);
   graphPowerGrid.registerComponents(startupEvent);
   scannerRoomSystem.registerComponents(startupEvent);
   physicsToolsSystem.registerComponents(startupEvent);
+  vehiclesSystem.registerComponents(startupEvent);
 
   registerPelagosCommands(startupEvent, {
     oxygen: oxygenSystem,
@@ -295,9 +308,11 @@ function bootstrapAddon(): void {
   furnitureSystem.init();
   supportToolsSystem.init();
 
-  // Bloque 4
+  // Bloque 4 + Flora Física 3D y Props del Mundo
   faunaExtendedSystem.init();
   airPipesSystem.init();
+  floraNodesSystem.init();
+  worldPropsSystem.init();
   progressionSystem.init();
   pdaAlertsSystem.init();
   worldSpawnerSystem.init();
@@ -306,13 +321,14 @@ function bootstrapAddon(): void {
   scannerRoomSystem.init();
   physicsToolsSystem.init();
 
-  // Parte 1B
+  // Parte 1B + 1C
   faunaPart1BSystem.init();
   leviathansSystem.init();
+  vehiclesSystem.init();
 
   const levSummary = leviathansSystem.getRosterSummary();
   console.warn(
-    `${ADDON_TAG} Parte 1A+1B + Parte 2 + Bloques 3 y 4 inicializados (${DEPTH_ZONES.length} capas, 22 biomas, ${baseGraphSystem.getAllGraphs().length} grafo(s), Leviatanes fijos ${levSummary.reaper.alive}/${levSummary.ghostTotal.alive}/${levSummary.seaDragon.alive}).`
+    `${ADDON_TAG} Parte 1A+1B+1C + Parte 2 + Bloques 3 y 4 inicializados (${DEPTH_ZONES.length} capas, 22 biomas, ${baseGraphSystem.getAllGraphs().length} grafo(s), Leviatanes fijos ${levSummary.reaper.alive}/${levSummary.ghostTotal.alive}/${levSummary.seaDragon.alive}, Vehículos activos).`
   );
 }
 
@@ -333,8 +349,8 @@ world.afterEvents.playerSpawn.subscribe((event) => {
 
   player.sendMessage(
     [
-      `§3${ADDON_TAG}§r Parte 1A+1B + Supervivencia + 22 Biomas activos — Modo §b${gameModeManager.getMode()}§r.`,
-      "§7Pruebas rápidas: §e/pelagos:kit parte1b§r · §e/pelagos:leviathan status§r · §e/pelagos:kit parte1a§r · §e/pelagos:baseinfo§r.",
+      `§3${ADDON_TAG}§r Parte 1A+1B+1C (Vehículos) + Supervivencia + 22 Biomas activos — Modo §b${gameModeManager.getMode()}§r.`,
+      "§7Pruebas rápidas: §e/pelagos:kit parte1c§r · §e/pelagos:kit parte1b§r · §e/pelagos:kit parte1a§r · §e/pelagos:leviathan status§r.",
     ].join("\n")
   );
 });
@@ -354,6 +370,7 @@ world.afterEvents.playerLeave.subscribe((event) => {
   physicsToolsSystem.removePlayerById(event.playerId);
   faunaPart1BSystem.removePlayerById(event.playerId);
   leviathansSystem.removePlayerById(event.playerId);
+  vehiclesSystem.removePlayerById(event.playerId);
 });
 
 world.afterEvents.entityDie.subscribe((event) => {
@@ -367,6 +384,7 @@ world.afterEvents.entityDie.subscribe((event) => {
     scannerRoomSystem.removePlayerById(event.deadEntity.id);
     physicsToolsSystem.removePlayerById(event.deadEntity.id);
     faunaPart1BSystem.removePlayerById(event.deadEntity.id);
+    vehiclesSystem.removePlayerById(event.deadEntity.id);
   }
 });
 

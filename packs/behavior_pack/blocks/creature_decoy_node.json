@@ -9,11 +9,13 @@
     },
     "components": {
       "minecraft:display_name": "tile.pelagos:creature_decoy_node.name",
-      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:geometry": "geometry.pelagos.creature_decoy_node",
       "minecraft:material_instances": {
         "*": {
           "texture": "pelagos_creature_decoy_node",
-          "render_method": "opaque"
+          "render_method": "alpha_test",
+          "ambient_occlusion": false,
+          "face_dimming": false
         }
       },
       "minecraft:light_emission": 10,

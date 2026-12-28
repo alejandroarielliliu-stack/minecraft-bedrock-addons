@@ -1,0 +1,126 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.pelagos.seamoth.idle": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 120) * 0.6",
+            0
+          ]
+        },
+        "propeller": {
+          "rotation": [
+            0,
+            0,
+            "query.anim_time * 360"
+          ]
+        }
+      }
+    },
+    "animation.pelagos.seamoth.drive": {
+      "loop": true,
+      "bones": {
+        "propeller": {
+          "rotation": [
+            0,
+            0,
+            "query.anim_time * 1080"
+          ]
+        }
+      }
+    },
+    "animation.pelagos.prawn_suit.idle": {
+      "loop": true,
+      "bones": {
+        "torso": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 120) * 0.4",
+            0
+          ]
+        },
+        "arm_left": {
+          "rotation": [
+            "math.sin(query.anim_time * 120) * 3",
+            0,
+            0
+          ]
+        },
+        "arm_right": {
+          "rotation": [
+            "-math.sin(query.anim_time * 120) * 3",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.prawn_suit.walk": {
+      "loop": true,
+      "bones": {
+        "leg_l": {
+          "rotation": [
+            "math.sin(query.anim_time * 280) * 24",
+            0,
+            0
+          ]
+        },
+        "leg_r": {
+          "rotation": [
+            "-math.sin(query.anim_time * 280) * 24",
+            0,
+            0
+          ]
+        },
+        "arm_left": {
+          "rotation": [
+            "-math.sin(query.anim_time * 280) * 16",
+            0,
+            0
+          ]
+        },
+        "arm_right": {
+          "rotation": [
+            "math.sin(query.anim_time * 280) * 16",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.cyclops.idle": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 70) * 1.2",
+            0
+          ]
+        },
+        "propeller": {
+          "rotation": [
+            0,
+            0,
+            "query.anim_time * 180"
+          ]
+        }
+      }
+    },
+    "animation.pelagos.cyclops.drive": {
+      "loop": true,
+      "bones": {
+        "propeller": {
+          "rotation": [
+            0,
+            0,
+            "query.anim_time * 720"
+          ]
+        }
+      }
+    }
+  }
+}

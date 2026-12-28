@@ -1,0 +1,137 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.pelagos.marine_knife.idle": {
+      "loop": true,
+      "bones": {
+        "tool_root": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 120) * 1.5"
+          ]
+        }
+      }
+    },
+    "animation.pelagos.thermoblade.idle": {
+      "loop": true,
+      "bones": {
+        "blade_edge_glow": {
+          "scale": [
+            "0.95 + math.sin(query.anim_time * 420) * 0.08",
+            1,
+            "0.95 + math.sin(query.anim_time * 420) * 0.08"
+          ]
+        }
+      }
+    },
+    "animation.pelagos.flashlight.idle": {
+      "loop": true,
+      "bones": {
+        "lens_glow": {
+          "scale": [
+            1,
+            1,
+            "0.96 + math.sin(query.anim_time * 180) * 0.04"
+          ]
+        }
+      }
+    },
+    "animation.pelagos.repulsion_cannon.idle": {
+      "loop": true,
+      "bones": {
+        "prongs_glow": {
+          "scale": [
+            "0.94 + math.sin(query.anim_time * 360) * 0.09",
+            "0.94 + math.sin(query.anim_time * 360) * 0.09",
+            1
+          ]
+        }
+      }
+    },
+    "animation.pelagos.grav_trap.idle": {
+      "loop": true,
+      "bones": {
+        "orb": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 180) * 0.5",
+            0
+          ],
+          "rotation": [
+            0,
+            "query.anim_time * 60",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.mobile_vehicle_bay.idle": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 100) * 0.8",
+            0
+          ]
+        },
+        "holo_glow": {
+          "scale": [
+            1,
+            "0.96 + math.sin(query.anim_time * 240) * 0.04",
+            1
+          ]
+        }
+      }
+    },
+    "animation.pelagos.waterproof_locker.open": {
+      "loop": false,
+      "bones": {
+        "lid": {
+          "rotation": [
+            "math.min(query.anim_time * 180, 75)",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.power_transmitter.idle": {
+      "loop": true,
+      "bones": {
+        "emitter_orb_glow": {
+          "rotation": [
+            "query.anim_time * 90",
+            "query.anim_time * 120",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.camera_drone.idle": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 150) * 0.5",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.camera_drone.swim": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            "math.sin(query.anim_time * 260) * 4",
+            0,
+            "math.sin(query.anim_time * 220) * 5"
+          ]
+        }
+      }
+    }
+  }
+}

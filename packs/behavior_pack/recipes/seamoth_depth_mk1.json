@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:seamoth_depth_mk1_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:titanium_ingot"
+      },
+      {
+        "item": "minecraft:glass"
+      },
+      {
+        "item": "minecraft:glass"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:titanium_ingot"
+      }
+    ],
+    "result": {
+      "item": "pelagos:seamoth_depth_mk1",
+      "count": 1
+    }
+  }
+}

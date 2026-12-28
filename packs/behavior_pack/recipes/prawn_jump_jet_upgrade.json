@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:prawn_jump_jet_upgrade_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:nickel_ore"
+      },
+      {
+        "item": "pelagos:cave_sulfur"
+      },
+      {
+        "item": "pelagos:titanium"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:nickel_ore"
+      }
+    ],
+    "result": {
+      "item": "pelagos:prawn_jump_jet_upgrade",
+      "count": 1
+    }
+  }
+}

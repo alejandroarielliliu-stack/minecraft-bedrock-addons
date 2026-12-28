@@ -4,7 +4,8 @@
     "description": {
       "identifier": "pelagos:sea_dragon_leviathan",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/pelagos_sea_dragon_leviathan"
@@ -12,12 +13,24 @@
       "geometry": {
         "default": "geometry.pelagos.sea_dragon_leviathan"
       },
+      "animations": {
+        "idle": "animation.pelagos.sea_dragon_leviathan.idle",
+        "swim": "animation.pelagos.sea_dragon_leviathan.swim"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "swim": "math.clamp(query.modified_move_speed * 2.5, 0.35, 1.0)"
+          }
+        ]
+      },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.pelagos_fauna"
       ],
       "spawn_egg": {
-        "base_color": "#1b4332",
-        "overlay_color": "#ff5400"
+        "base_color": "#214730",
+        "overlay_color": "#ff9e1c"
       }
     }
   }

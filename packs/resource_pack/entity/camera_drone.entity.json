@@ -4,7 +4,8 @@
     "description": {
       "identifier": "pelagos:camera_drone",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/pelagos_camera_drone"
@@ -12,12 +13,24 @@
       "geometry": {
         "default": "geometry.pelagos.camera_drone"
       },
+      "animations": {
+        "idle": "animation.pelagos.camera_drone.idle",
+        "swim": "animation.pelagos.camera_drone.swim"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "swim": "math.clamp(query.modified_move_speed * 2.5, 0.25, 1.0)"
+          }
+        ]
+      },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.pelagos_attachable"
       ],
       "spawn_egg": {
-        "base_color": "#dfe6e9",
-        "overlay_color": "#00e5ff"
+        "base_color": "#cdd6df",
+        "overlay_color": "#2cf5ff"
       }
     }
   }

@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "pelagos:lantern_fruit",
+      "materials": {
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/pelagos_lantern_tree"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.lantern_tree"
+      },
+      "animations": {
+        "hold_first_person": "animation.pelagos.prop_tall.hold_first_person",
+        "hold_third_person": "animation.pelagos.prop_tall.hold_third_person",
+        "idle": "animation.pelagos.lantern_tree.glow"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "hold_first_person": "c.is_first_person"
+          },
+          {
+            "hold_third_person": "!c.is_first_person"
+          },
+          "idle"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.pelagos_attachable"
+      ]
+    }
+  }
+}

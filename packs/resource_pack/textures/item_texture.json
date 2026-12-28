@@ -493,6 +493,96 @@
     },
     "pelagos_scanner_speed_module": {
       "textures": "textures/items/pelagos_scanner_speed_module"
+    },
+    "pelagos_mobile_vehicle_bay": {
+      "textures": "textures/items/pelagos_mobile_vehicle_bay"
+    },
+    "pelagos_vehicle_control": {
+      "textures": "textures/items/pelagos_vehicle_control"
+    },
+    "pelagos_prawn_drill_arm": {
+      "textures": "textures/items/pelagos_prawn_drill_arm"
+    },
+    "pelagos_prawn_grappling_arm": {
+      "textures": "textures/items/pelagos_prawn_grappling_arm"
+    },
+    "pelagos_prawn_propulsion_arm": {
+      "textures": "textures/items/pelagos_prawn_propulsion_arm"
+    },
+    "pelagos_prawn_torpedo_arm": {
+      "textures": "textures/items/pelagos_prawn_torpedo_arm"
+    },
+    "pelagos_vortex_torpedo": {
+      "textures": "textures/items/pelagos_vortex_torpedo"
+    },
+    "pelagos_gas_torpedo": {
+      "textures": "textures/items/pelagos_gas_torpedo"
+    },
+    "pelagos_seamoth_depth_mk1": {
+      "textures": "textures/items/pelagos_seamoth_depth_mk1"
+    },
+    "pelagos_seamoth_depth_mk2": {
+      "textures": "textures/items/pelagos_seamoth_depth_mk2"
+    },
+    "pelagos_seamoth_depth_mk3": {
+      "textures": "textures/items/pelagos_seamoth_depth_mk3"
+    },
+    "pelagos_seamoth_solar_charger": {
+      "textures": "textures/items/pelagos_seamoth_solar_charger"
+    },
+    "pelagos_seamoth_perimeter_defense": {
+      "textures": "textures/items/pelagos_seamoth_perimeter_defense"
+    },
+    "pelagos_seamoth_sonar": {
+      "textures": "textures/items/pelagos_seamoth_sonar"
+    },
+    "pelagos_seamoth_torpedo_system": {
+      "textures": "textures/items/pelagos_seamoth_torpedo_system"
+    },
+    "pelagos_vehicle_storage_module": {
+      "textures": "textures/items/pelagos_vehicle_storage_module"
+    },
+    "pelagos_vehicle_hull_reinforcement": {
+      "textures": "textures/items/pelagos_vehicle_hull_reinforcement"
+    },
+    "pelagos_prawn_depth_mk1": {
+      "textures": "textures/items/pelagos_prawn_depth_mk1"
+    },
+    "pelagos_prawn_depth_mk2": {
+      "textures": "textures/items/pelagos_prawn_depth_mk2"
+    },
+    "pelagos_prawn_jump_jet_upgrade": {
+      "textures": "textures/items/pelagos_prawn_jump_jet_upgrade"
+    },
+    "pelagos_prawn_thermal_reactor": {
+      "textures": "textures/items/pelagos_prawn_thermal_reactor"
+    },
+    "pelagos_cyclops_depth_mk1": {
+      "textures": "textures/items/pelagos_cyclops_depth_mk1"
+    },
+    "pelagos_cyclops_depth_mk2": {
+      "textures": "textures/items/pelagos_cyclops_depth_mk2"
+    },
+    "pelagos_cyclops_depth_mk3": {
+      "textures": "textures/items/pelagos_cyclops_depth_mk3"
+    },
+    "pelagos_cyclops_engine_efficiency": {
+      "textures": "textures/items/pelagos_cyclops_engine_efficiency"
+    },
+    "pelagos_cyclops_thermal_reactor": {
+      "textures": "textures/items/pelagos_cyclops_thermal_reactor"
+    },
+    "pelagos_cyclops_shield_generator": {
+      "textures": "textures/items/pelagos_cyclops_shield_generator"
+    },
+    "pelagos_cyclops_sonar": {
+      "textures": "textures/items/pelagos_cyclops_sonar"
+    },
+    "pelagos_cyclops_fire_suppression": {
+      "textures": "textures/items/pelagos_cyclops_fire_suppression"
+    },
+    "pelagos_cyclops_docking_repair": {
+      "textures": "textures/items/pelagos_cyclops_docking_repair"
     }
   }
 }

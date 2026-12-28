@@ -10,12 +10,25 @@ import { tryGetBlock } from "../core/playerContext.js";
 import { loadShardedWorldString, saveShardedWorldString } from "../core/shardedStorage.js";
 import { SULFUR_PLANT_BLOCK_ID, type FaunaSystem } from "./fauna.js";
 import { TIGER_PLANT_BLOCK_ID, type FaunaExtendedSystem } from "./faunaExtended.js";
+import {
+  CRABSQUID_ENTITY_ID,
+  LAVA_LARVA_ENTITY_ID,
+  MESMER_ENTITY_ID,
+  WARPER_ENTITY_ID,
+} from "./faunaPart1B.js";
+import {
+  BRAIN_CORAL_NODE_BLOCK_ID,
+  PHYSICAL_FLORA_NODE_IDS,
+  type FloraNodesSystem,
+} from "./floraNodes.js";
 import { ACID_BRINE_BLOCK_ID, THERMAL_VENT_BLOCK_ID } from "./hazards.js";
+import { SEA_TREADER_ENTITY_ID } from "./leviathans.js";
 import {
   BLUEPRINT_FRAGMENT_BLOCK_ID,
   DATA_BOX_BLOCK_ID,
   type ProgressionSystem,
 } from "./progression.js";
+import { SUPPLY_CRATE_BLOCK_ID, TIME_CAPSULE_BLOCK_ID } from "./worldProps.js";
 
 const SEEDED_ZONES_SHARD_PREFIX = "pelagos:world_spawner_chunks_v1";
 const MAX_TRACKED_CHUNKS = 3500;
@@ -43,6 +56,29 @@ const PLACEABLE_RESOURCE_BLOCKS = new Set<string>([
   ACID_BRINE_BLOCK_ID,
   LARGE_DEPOSIT_KYANITE_BLOCK_ID,
   TIGER_PLANT_BLOCK_ID,
+  SUPPLY_CRATE_BLOCK_ID,
+  TIME_CAPSULE_BLOCK_ID,
+  ...PHYSICAL_FLORA_NODE_IDS,
+]);
+
+export interface Part1BFaunaSpawnRule {
+  readonly minDepthMeters: number;
+  readonly maxDepthMeters: number;
+  readonly maxNearby: number;
+  readonly herdMin: number;
+  readonly herdMax: number;
+}
+
+/**
+ * Reglas de profundidad y caps por jugador para la fauna Parte 1B en el spawner natural
+ * (mantiene FPS fluidos en móvil y respeta capas canónicas).
+ */
+export const PART1B_FAUNA_SPAWN_RULES: ReadonlyMap<string, Part1BFaunaSpawnRule> = new Map([
+  [CRABSQUID_ENTITY_ID, { minDepthMeters: 200, maxDepthMeters: 630, maxNearby: 2, herdMin: 1, herdMax: 1 }],
+  [WARPER_ENTITY_ID, { minDepthMeters: 120, maxDepthMeters: 1380, maxNearby: 2, herdMin: 1, herdMax: 1 }],
+  [LAVA_LARVA_ENTITY_ID, { minDepthMeters: 900, maxDepthMeters: 1620, maxNearby: 4, herdMin: 1, herdMax: 2 }],
+  [MESMER_ENTITY_ID, { minDepthMeters: 40, maxDepthMeters: 996, maxNearby: 2, herdMin: 1, herdMax: 1 }],
+  [SEA_TREADER_ENTITY_ID, { minDepthMeters: 170, maxDepthMeters: 480, maxNearby: 4, herdMin: 2, herdMax: 3 }],
 ]);
 
 /**
@@ -62,7 +98,8 @@ export class WorldSpawnerSystem {
   constructor(
     private readonly fauna: FaunaSystem,
     private readonly faunaExtended?: FaunaExtendedSystem,
-    private readonly progression?: ProgressionSystem
+    private readonly progression?: ProgressionSystem,
+    private readonly floraNodes?: FloraNodesSystem
   ) {}
 
   public init(): void {
@@ -176,7 +213,7 @@ export class WorldSpawnerSystem {
         continue;
       }
 
-      // 3. Fauna Bloque 4 y Peces Comestibles del bioma (máx. 1 entidad por chunk para FPS móviles)
+      // 3. Fauna del bioma (Bloque 4 + Parte 1B + Peces Comestibles; respeta caps por chunk/jugador)
       if (spawnedFaunaCount === 0 && roll < 0.62 && biome.faunaSpawns.length > 0) {
         const faunaId = pickWeightedEntry(biome.faunaSpawns);
         if (!faunaId) continue;
@@ -185,17 +222,67 @@ export class WorldSpawnerSystem {
           this.placeWaterlogged(dim, targetLoc, TIGER_PLANT_BLOCK_ID);
           this.faunaExtended?.registerTigerPlant(dim.id, targetLoc);
         } else {
-          try {
-            dim.spawnEntity(faunaId, { x: x + 0.5, y: floorY + 2.2, z: z + 0.5 });
-            spawnedFaunaCount++;
-          } catch {
-            // Ignorar si no cabe en el volumen
+          const spawned = this.trySpawnFaunaWithCaps(dim, faunaId, x, floorY, z, depthM);
+          if (spawned > 0) {
+            spawnedFaunaCount += spawned;
           }
         }
       }
     }
 
     return true;
+  }
+
+  private trySpawnFaunaWithCaps(
+    dim: Dimension,
+    faunaId: string,
+    x: number,
+    floorY: number,
+    z: number,
+    depthM: number
+  ): number {
+    const rule = PART1B_FAUNA_SPAWN_RULES.get(faunaId);
+    if (rule) {
+      if (depthM < rule.minDepthMeters || depthM > rule.maxDepthMeters) {
+        return 0;
+      }
+      try {
+        const existing = dim.getEntities({
+          type: faunaId,
+          location: { x: x + 0.5, y: floorY + 1.5, z: z + 0.5 },
+          maxDistance: 56,
+        });
+        if (existing.length >= rule.maxNearby) {
+          return 0;
+        }
+        const remaining = rule.maxNearby - existing.length;
+        const desired =
+          rule.herdMin + Math.floor(Math.random() * (rule.herdMax - rule.herdMin + 1));
+        const count = Math.min(desired, remaining);
+        let spawned = 0;
+        for (let h = 0; h < count; h++) {
+          const ox = h === 0 ? 0 : (h % 2 === 0 ? 3 : -3);
+          const oz = h === 0 ? 0 : (h >= 2 ? 3 : -2);
+          const spawnY = faunaId === SEA_TREADER_ENTITY_ID ? floorY + 1.2 : floorY + 2.2;
+          try {
+            dim.spawnEntity(faunaId, { x: x + 0.5 + ox, y: spawnY, z: z + 0.5 + oz });
+            spawned++;
+          } catch {
+            // Ignorar si no cabe
+          }
+        }
+        return spawned;
+      } catch {
+        return 0;
+      }
+    }
+
+    try {
+      dim.spawnEntity(faunaId, { x: x + 0.5, y: floorY + 2.2, z: z + 0.5 });
+      return 1;
+    } catch {
+      return 0;
+    }
   }
 
   private spawnBiomeResource(dim: Dimension, loc: Vector3, resourceId: string): void {
@@ -209,6 +296,8 @@ export class WorldSpawnerSystem {
         this.fauna.registerSulfurPlant(dim.id, loc);
       } else if (resourceId === TIGER_PLANT_BLOCK_ID) {
         this.faunaExtended?.registerTigerPlant(dim.id, loc);
+      } else if (resourceId === BRAIN_CORAL_NODE_BLOCK_ID) {
+        this.floraNodes?.registerBrainCoral(dim.id, loc);
       }
       return;
     }

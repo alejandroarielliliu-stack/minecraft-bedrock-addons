@@ -5,15 +5,24 @@
       "identifier": "pelagos:coffee_machine",
       "menu_category": {
         "category": "construction"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ]
+        }
       }
     },
     "components": {
       "minecraft:display_name": "tile.pelagos:coffee_machine.name",
-      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:geometry": "geometry.pelagos.coffee_machine",
       "minecraft:material_instances": {
         "*": {
           "texture": "pelagos_coffee_machine",
-          "render_method": "opaque"
+          "render_method": "alpha_test",
+          "ambient_occlusion": false,
+          "face_dimming": false
         }
       },
       "minecraft:light_emission": 4,
@@ -23,7 +32,82 @@
       "minecraft:destructible_by_explosion": {
         "explosion_resistance": 6
       },
-      "pelagos:coffee_machine_behavior": {}
-    }
+      "pelagos:coffee_machine_behavior": {},
+      "minecraft:light_dampening": 0,
+      "minecraft:selection_box": {
+        "origin": [
+          -5,
+          1,
+          1
+        ],
+        "size": [
+          11,
+          13,
+          7
+        ]
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -5,
+          1,
+          1
+        ],
+        "size": [
+          11,
+          13,
+          7
+        ]
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              -90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      }
+    ]
   }
 }

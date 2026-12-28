@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:seamoth_sonar_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:copper_wire"
+      },
+      {
+        "item": "pelagos:magnetite"
+      },
+      {
+        "item": "pelagos:magnetite"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:magnetite"
+      }
+    ],
+    "result": {
+      "item": "pelagos:seamoth_sonar",
+      "count": 1
+    }
+  }
+}

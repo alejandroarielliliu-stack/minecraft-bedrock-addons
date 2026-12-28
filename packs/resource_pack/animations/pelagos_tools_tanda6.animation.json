@@ -1,0 +1,164 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.pelagos.tool.hold_first_person": {
+      "loop": true,
+      "bones": {
+        "tool_root": {
+          "position": [
+            4.5,
+            19.5,
+            -5
+          ],
+          "rotation": [
+            -10,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.tool.hold_third_person": {
+      "loop": true,
+      "bones": {
+        "tool_root": {
+          "position": [
+            -6,
+            14.5,
+            -1.5
+          ],
+          "rotation": [
+            85,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.seaglide.hold_first_person": {
+      "loop": true,
+      "bones": {
+        "tool_root": {
+          "position": [
+            0,
+            16.5,
+            -8
+          ],
+          "rotation": [
+            -8,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.seaglide.hold_third_person": {
+      "loop": true,
+      "bones": {
+        "tool_root": {
+          "position": [
+            -6,
+            14,
+            -5
+          ],
+          "rotation": [
+            80,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.sea_propulsor.idle": {
+      "loop": true,
+      "bones": {
+        "turbine_l_glow": {
+          "rotation": [
+            0,
+            0,
+            "query.anim_time * 900"
+          ]
+        },
+        "turbine_r_glow": {
+          "rotation": [
+            0,
+            0,
+            "-query.anim_time * 900"
+          ]
+        }
+      }
+    },
+    "animation.pelagos.scanner.idle": {
+      "loop": true,
+      "bones": {
+        "led_glow": {
+          "scale": [
+            1,
+            "0.92 + math.sin(query.anim_time * 240) * 0.08",
+            1
+          ]
+        }
+      }
+    },
+    "animation.pelagos.habitat_builder.idle": {
+      "loop": true,
+      "bones": {
+        "emitters_glow": {
+          "scale": [
+            1,
+            1,
+            "0.95 + math.sin(query.anim_time * 200) * 0.05"
+          ]
+        }
+      }
+    },
+    "animation.pelagos.repair_tool.idle": {
+      "loop": true,
+      "bones": {
+        "arc_glow": {
+          "scale": [
+            "0.92 + math.sin(query.anim_time * 540) * 0.12",
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "animation.pelagos.laser_cutter.idle": {
+      "loop": true,
+      "bones": {
+        "laser_glow": {
+          "scale": [
+            1,
+            1,
+            "0.9 + math.sin(query.anim_time * 480) * 0.15"
+          ]
+        }
+      }
+    },
+    "animation.pelagos.stasis_rifle.idle": {
+      "loop": true,
+      "bones": {
+        "coil_glow": {
+          "scale": [
+            "0.94 + math.sin(query.anim_time * 260) * 0.08",
+            "0.94 + math.sin(query.anim_time * 260) * 0.08",
+            1
+          ]
+        }
+      }
+    },
+    "animation.pelagos.propulsion_cannon.idle": {
+      "loop": true,
+      "bones": {
+        "prongs_glow": {
+          "scale": [
+            "0.95 + math.sin(query.anim_time * 300) * 0.07",
+            "0.95 + math.sin(query.anim_time * 300) * 0.07",
+            1
+          ]
+        }
+      }
+    }
+  }
+}

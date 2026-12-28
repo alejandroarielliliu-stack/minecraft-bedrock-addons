@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:seamoth_perimeter_defense_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:polyaniline"
+      },
+      {
+        "item": "pelagos:wiring_kit"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:polyaniline"
+      }
+    ],
+    "result": {
+      "item": "pelagos:seamoth_perimeter_defense",
+      "count": 1
+    }
+  }
+}

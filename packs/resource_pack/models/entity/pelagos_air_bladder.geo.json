@@ -1,0 +1,338 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.pelagos.air_bladder",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 0.6,
+        "visible_bounds_height": 0.8,
+        "visible_bounds_offset": [
+          0,
+          0.35,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "valve",
+          "pivot": [
+            0,
+            4,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.4,
+                7.2,
+                -1.4
+              ],
+              "size": [
+                2.8,
+                1.4,
+                2.8
+              ],
+              "uv": {
+                "up": {
+                  "uv": [
+                    54,
+                    0
+                  ],
+                  "uv_size": [
+                    5,
+                    5
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    59,
+                    0
+                  ],
+                  "uv_size": [
+                    5,
+                    5
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    36,
+                    9
+                  ],
+                  "uv_size": [
+                    5,
+                    3
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    41,
+                    9
+                  ],
+                  "uv_size": [
+                    5,
+                    3
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    46,
+                    9
+                  ],
+                  "uv_size": [
+                    5,
+                    3
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    51,
+                    9
+                  ],
+                  "uv_size": [
+                    5,
+                    3
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -0.7,
+                8.6,
+                -1.2
+              ],
+              "size": [
+                1.4,
+                1.4,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    56,
+                    9
+                  ],
+                  "uv_size": [
+                    3,
+                    3
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    59,
+                    9
+                  ],
+                  "uv_size": [
+                    3,
+                    3
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    11
+                  ],
+                  "uv_size": [
+                    3,
+                    3
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    3,
+                    11
+                  ],
+                  "uv_size": [
+                    3,
+                    3
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    6,
+                    11
+                  ],
+                  "uv_size": [
+                    3,
+                    3
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    9,
+                    11
+                  ],
+                  "uv_size": [
+                    3,
+                    3
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.2,
+                0,
+                -1.2
+              ],
+              "size": [
+                2.4,
+                1.15,
+                2.4
+              ],
+              "uv": {
+                "up": {
+                  "uv": [
+                    54,
+                    5
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    58,
+                    5
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    12,
+                    11
+                  ],
+                  "uv_size": [
+                    4,
+                    2
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    16,
+                    11
+                  ],
+                  "uv_size": [
+                    4,
+                    2
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    20,
+                    11
+                  ],
+                  "uv_size": [
+                    4,
+                    2
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    24,
+                    11
+                  ],
+                  "uv_size": [
+                    4,
+                    2
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "pouch_translucent",
+          "parent": "valve",
+          "pivot": [
+            0,
+            4.2,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.4,
+                1.2,
+                -2.4
+              ],
+              "size": [
+                4.8,
+                6,
+                4.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    9,
+                    11
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    9,
+                    0
+                  ],
+                  "uv_size": [
+                    9,
+                    11
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    18,
+                    0
+                  ],
+                  "uv_size": [
+                    9,
+                    11
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    27,
+                    0
+                  ],
+                  "uv_size": [
+                    9,
+                    11
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    36,
+                    0
+                  ],
+                  "uv_size": [
+                    9,
+                    9
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    45,
+                    0
+                  ],
+                  "uv_size": [
+                    9,
+                    9
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

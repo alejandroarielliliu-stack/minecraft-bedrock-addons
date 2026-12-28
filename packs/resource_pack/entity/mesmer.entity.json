@@ -4,7 +4,9 @@
     "description": {
       "identifier": "pelagos:mesmer",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "translucent": "entity_alphablend",
+        "emissive": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/pelagos_mesmer"
@@ -12,12 +14,24 @@
       "geometry": {
         "default": "geometry.pelagos.mesmer"
       },
+      "animations": {
+        "idle": "animation.pelagos.mesmer.idle",
+        "swim": "animation.pelagos.mesmer.swim"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "swim": "math.clamp(query.modified_move_speed * 2.5, 0.35, 1.0)"
+          }
+        ]
+      },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.pelagos_fauna_translucent"
       ],
       "spawn_egg": {
-        "base_color": "#7209b7",
-        "overlay_color": "#00f5d4"
+        "base_color": "#8f2be0",
+        "overlay_color": "#26e6ff"
       }
     }
   }

@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "pelagos:laser_cutter",
+      "materials": {
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/attachables/pelagos_laser_cutter"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.laser_cutter"
+      },
+      "animations": {
+        "hold_first_person": "animation.pelagos.tool.hold_first_person",
+        "hold_third_person": "animation.pelagos.tool.hold_third_person",
+        "idle": "animation.pelagos.laser_cutter.idle"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "hold_first_person": "c.is_first_person"
+          },
+          {
+            "hold_third_person": "!c.is_first_person"
+          },
+          "idle"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.pelagos_attachable"
+      ]
+    }
+  }
+}

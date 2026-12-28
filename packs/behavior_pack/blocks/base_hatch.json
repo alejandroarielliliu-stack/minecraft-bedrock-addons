@@ -9,11 +9,13 @@
     },
     "components": {
       "minecraft:display_name": "tile.pelagos:base_hatch.name",
-      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:geometry": "geometry.pelagos.base_hatch",
       "minecraft:material_instances": {
         "*": {
           "texture": "pelagos_base_hatch",
-          "render_method": "opaque"
+          "render_method": "alpha_test",
+          "ambient_occlusion": false,
+          "face_dimming": false
         }
       },
       "minecraft:light_emission": 3,

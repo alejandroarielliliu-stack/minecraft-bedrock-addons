@@ -4,7 +4,8 @@
     "description": {
       "identifier": "pelagos:lava_larva",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/pelagos_lava_larva"
@@ -12,12 +13,24 @@
       "geometry": {
         "default": "geometry.pelagos.lava_larva"
       },
+      "animations": {
+        "idle": "animation.pelagos.lava_larva.idle",
+        "swim": "animation.pelagos.lava_larva.swim"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "swim": "math.clamp(query.modified_move_speed * 2.5, 0.35, 1.0)"
+          }
+        ]
+      },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.pelagos_fauna"
       ],
       "spawn_egg": {
-        "base_color": "#370617",
-        "overlay_color": "#ff6d00"
+        "base_color": "#1b1436",
+        "overlay_color": "#ff2e12"
       }
     }
   }

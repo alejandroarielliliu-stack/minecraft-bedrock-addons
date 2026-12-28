@@ -9,11 +9,13 @@
     },
     "components": {
       "minecraft:display_name": "tile.pelagos:modification_station.name",
-      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:geometry": "geometry.pelagos.modification_station",
       "minecraft:material_instances": {
         "*": {
           "texture": "pelagos_modification_station",
-          "render_method": "opaque"
+          "render_method": "alpha_test",
+          "ambient_occlusion": false,
+          "face_dimming": false
         }
       },
       "minecraft:light_emission": 6,
@@ -23,7 +25,8 @@
       "minecraft:destructible_by_explosion": {
         "explosion_resistance": 6
       },
-      "pelagos:modification_station_behavior": {}
+      "pelagos:modification_station_behavior": {},
+      "minecraft:light_dampening": 0
     }
   }
 }

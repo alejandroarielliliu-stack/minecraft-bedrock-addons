@@ -9,11 +9,13 @@
     },
     "components": {
       "minecraft:display_name": "tile.pelagos:large_deposit_kyanite.name",
-      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:geometry": "geometry.pelagos.large_resource_deposit",
       "minecraft:material_instances": {
         "*": {
           "texture": "pelagos_large_deposit_kyanite",
-          "render_method": "opaque"
+          "render_method": "alpha_test",
+          "ambient_occlusion": false,
+          "face_dimming": false
         }
       },
       "minecraft:light_emission": 7,
@@ -33,7 +35,32 @@
         ]
       },
       "minecraft:loot": "loot_tables/pelagos/empty.json",
-      "pelagos:large_deposit": {}
+      "pelagos:large_deposit": {},
+      "minecraft:light_dampening": 0,
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          16,
+          16
+        ]
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          16,
+          16
+        ]
+      }
     }
   }
 }

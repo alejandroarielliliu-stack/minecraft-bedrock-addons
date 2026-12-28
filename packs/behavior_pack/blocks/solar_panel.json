@@ -9,11 +9,13 @@
     },
     "components": {
       "minecraft:display_name": "tile.pelagos:solar_panel.name",
-      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:geometry": "geometry.pelagos.solar_panel",
       "minecraft:material_instances": {
         "*": {
           "texture": "pelagos_solar_panel",
-          "render_method": "opaque"
+          "render_method": "alpha_test",
+          "ambient_occlusion": false,
+          "face_dimming": false
         }
       },
       "minecraft:light_emission": 2,
@@ -32,7 +34,8 @@
           }
         ]
       },
-      "pelagos:generator_block": {}
+      "pelagos:generator_block": {},
+      "minecraft:light_dampening": 0
     }
   }
 }

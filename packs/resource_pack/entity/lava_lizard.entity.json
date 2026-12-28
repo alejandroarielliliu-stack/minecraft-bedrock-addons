@@ -4,7 +4,8 @@
     "description": {
       "identifier": "pelagos:lava_lizard",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/pelagos_lava_lizard"
@@ -12,12 +13,24 @@
       "geometry": {
         "default": "geometry.pelagos.lava_lizard"
       },
+      "animations": {
+        "idle": "animation.pelagos.lava_lizard.idle",
+        "swim": "animation.pelagos.lava_lizard.swim"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "swim": "math.clamp(query.modified_move_speed * 2.5, 0.35, 1.0)"
+          }
+        ]
+      },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.pelagos_fauna"
       ],
       "spawn_egg": {
-        "base_color": "#9d0208",
-        "overlay_color": "#ffba08"
+        "base_color": "#586e3d",
+        "overlay_color": "#ff4814"
       }
     }
   }

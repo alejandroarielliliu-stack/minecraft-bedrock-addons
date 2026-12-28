@@ -9,11 +9,13 @@
     },
     "components": {
       "minecraft:display_name": "tile.pelagos:water_filtration_machine.name",
-      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:geometry": "geometry.pelagos.water_filtration_machine",
       "minecraft:material_instances": {
         "*": {
           "texture": "pelagos_water_filtration_machine",
-          "render_method": "opaque"
+          "render_method": "blend",
+          "ambient_occlusion": false,
+          "face_dimming": false
         }
       },
       "minecraft:light_emission": 4,
@@ -23,7 +25,8 @@
       "minecraft:destructible_by_explosion": {
         "explosion_resistance": 6
       },
-      "pelagos:water_filter_block": {}
+      "pelagos:water_filter_block": {},
+      "minecraft:light_dampening": 0
     }
   }
 }

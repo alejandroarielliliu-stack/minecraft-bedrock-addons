@@ -1,0 +1,41 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.pelagos.flora.sway": {
+      "loop": true,
+      "bones": {
+        "stalk": {
+          "rotation": [
+            "math.sin(query.anim_time * 90) * 4",
+            0,
+            "math.cos(query.anim_time * 80) * 4"
+          ]
+        }
+      }
+    },
+    "animation.pelagos.lantern_tree.glow": {
+      "loop": true,
+      "bones": {
+        "fruits_glow": {
+          "scale": [
+            1,
+            "0.95 + math.sin(query.anim_time * 160) * 0.05",
+            1
+          ]
+        }
+      }
+    },
+    "animation.pelagos.brain_coral.pulse": {
+      "loop": true,
+      "bones": {
+        "pores_glow": {
+          "scale": [
+            "0.96 + math.sin(query.anim_time * 140) * 0.05",
+            1,
+            "0.96 + math.sin(query.anim_time * 140) * 0.05"
+          ]
+        }
+      }
+    }
+  }
+}

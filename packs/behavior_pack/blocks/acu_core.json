@@ -9,11 +9,13 @@
     },
     "components": {
       "minecraft:display_name": "tile.pelagos:acu_core.name",
-      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:geometry": "geometry.pelagos.acu_core",
       "minecraft:material_instances": {
         "*": {
           "texture": "pelagos_acu_core",
-          "render_method": "opaque"
+          "render_method": "blend",
+          "ambient_occlusion": false,
+          "face_dimming": false
         }
       },
       "minecraft:light_emission": 9,
@@ -23,7 +25,8 @@
       "minecraft:destructible_by_explosion": {
         "explosion_resistance": 6
       },
-      "pelagos:acu_core_behavior": {}
+      "pelagos:acu_core_behavior": {},
+      "minecraft:light_dampening": 0
     }
   }
 }

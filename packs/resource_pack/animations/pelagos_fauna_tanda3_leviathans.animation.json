@@ -1,0 +1,433 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.pelagos.reaper_leviathan.idle": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 100) * 1.8",
+            0
+          ]
+        },
+        "jaw": {
+          "rotation": [
+            "6 + math.abs(math.sin(query.anim_time * 150)) * 12",
+            0,
+            0
+          ]
+        },
+        "mandible_ul": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 160) * 8",
+            0
+          ]
+        },
+        "mandible_ur": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 160 + 180) * 8",
+            0
+          ]
+        },
+        "mandible_ll": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 160) * 8",
+            0
+          ]
+        },
+        "mandible_lr": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 160 + 180) * 8",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.reaper_leviathan.swim": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 240) * 8",
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 240 + 40) * -6",
+            0
+          ]
+        },
+        "tail1": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 240 - 45) * 11",
+            0
+          ]
+        },
+        "tail2": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 240 - 90) * 14",
+            0
+          ]
+        },
+        "tail3": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 240 - 135) * 17",
+            0
+          ]
+        },
+        "tail4": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 240 - 180) * 20",
+            0
+          ]
+        },
+        "tail5": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 240 - 225) * 23",
+            0
+          ]
+        },
+        "tail6": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 240 - 270) * 26",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.ghost_leviathan_adult.idle": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 90) * 2.2",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.ghost_leviathan_adult.swim": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 220) * 7",
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 220 + 40) * -6",
+            0
+          ]
+        },
+        "tail1": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 220 - 45) * 11",
+            0
+          ]
+        },
+        "tail2": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 220 - 90) * 14",
+            0
+          ]
+        },
+        "tail3": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 220 - 135) * 17",
+            0
+          ]
+        },
+        "tail4": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 220 - 180) * 20",
+            0
+          ]
+        },
+        "tail5": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 220 - 225) * 23",
+            0
+          ]
+        },
+        "tail6": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 220 - 270) * 26",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.ghost_leviathan_juvenile.idle": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 90) * 2.2",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.ghost_leviathan_juvenile.swim": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 220) * 7",
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 220 + 40) * -6",
+            0
+          ]
+        },
+        "tail1": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 220 - 45) * 11",
+            0
+          ]
+        },
+        "tail2": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 220 - 90) * 14",
+            0
+          ]
+        },
+        "tail3": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 220 - 135) * 17",
+            0
+          ]
+        },
+        "tail4": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 220 - 180) * 20",
+            0
+          ]
+        },
+        "tail5": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 220 - 225) * 23",
+            0
+          ]
+        },
+        "tail6": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 220 - 270) * 26",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.sea_dragon_leviathan.idle": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 75) * 2.5",
+            0
+          ]
+        },
+        "jaw": {
+          "rotation": [
+            "10 + math.abs(math.sin(query.anim_time * 120)) * 10",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.sea_dragon_leviathan.swim": {
+      "loop": true,
+      "bones": {
+        "arm_l": {
+          "rotation": [
+            "math.sin(query.anim_time * 140) * 18",
+            0,
+            "math.sin(query.anim_time * 140) * 10"
+          ]
+        },
+        "arm_r": {
+          "rotation": [
+            "math.sin(query.anim_time * 140 + 180) * 18",
+            0,
+            "math.sin(query.anim_time * 140 + 180) * 10"
+          ]
+        },
+        "tent1_a": {
+          "rotation": [
+            "math.sin(query.anim_time * 150) * 10",
+            "math.sin(query.anim_time * 120) * 8",
+            0
+          ]
+        },
+        "tent1_b": {
+          "rotation": [
+            "math.sin(query.anim_time * 150 - 55) * 14",
+            0,
+            0
+          ]
+        },
+        "tent1_c": {
+          "rotation": [
+            "math.sin(query.anim_time * 150 - 110) * 18",
+            0,
+            0
+          ]
+        },
+        "tent2_a": {
+          "rotation": [
+            "math.sin(query.anim_time * 150 + 60) * 10",
+            "math.sin(query.anim_time * 120 + 60) * 8",
+            0
+          ]
+        },
+        "tent2_b": {
+          "rotation": [
+            "math.sin(query.anim_time * 150 + 5) * 14",
+            0,
+            0
+          ]
+        },
+        "tent2_c": {
+          "rotation": [
+            "math.sin(query.anim_time * 150 - 50) * 18",
+            0,
+            0
+          ]
+        },
+        "tent3_a": {
+          "rotation": [
+            "math.sin(query.anim_time * 150 + 120) * 10",
+            0,
+            0
+          ]
+        },
+        "tent3_b": {
+          "rotation": [
+            "math.sin(query.anim_time * 150 + 65) * 14",
+            0,
+            0
+          ]
+        },
+        "tent4_a": {
+          "rotation": [
+            "math.sin(query.anim_time * 150 + 180) * 10",
+            0,
+            0
+          ]
+        },
+        "tent4_b": {
+          "rotation": [
+            "math.sin(query.anim_time * 150 + 125) * 14",
+            0,
+            0
+          ]
+        },
+        "tent5_a": {
+          "rotation": [
+            "math.sin(query.anim_time * 150 + 240) * 10",
+            0,
+            0
+          ]
+        },
+        "tent6_a": {
+          "rotation": [
+            "math.sin(query.anim_time * 150 + 300) * 10",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.sea_treader.idle": {
+      "loop": true,
+      "bones": {
+        "antenna_l": {
+          "rotation": [
+            "math.sin(query.anim_time * 110) * 6",
+            0,
+            0
+          ]
+        },
+        "antenna_r": {
+          "rotation": [
+            "math.sin(query.anim_time * 110 + 180) * 6",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.sea_treader.swim": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            "math.sin(query.anim_time * 130) * 3",
+            0,
+            "math.sin(query.anim_time * 130) * 3"
+          ]
+        },
+        "leg_front": {
+          "rotation": [
+            "math.sin(query.anim_time * 130) * 18",
+            0,
+            0
+          ]
+        },
+        "leg_bl": {
+          "rotation": [
+            "math.sin(query.anim_time * 130 + 120) * 16",
+            0,
+            0
+          ]
+        },
+        "leg_br": {
+          "rotation": [
+            "math.sin(query.anim_time * 130 + 240) * 16",
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

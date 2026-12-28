@@ -1,0 +1,2237 @@
+================================================================================
+AUDITORIA TOTAL VERIFICADA DE MODELOS 3D Y LOGICA REAL — PELAGOS (BEDROCK)
+Generado automáticamente cruzando packs/resource_pack/, packs/behavior_pack/ y src/
+================================================================================
+
+RESUMEN EJECUTIVO DE INVENTARIO REAL:
+  - Geometrías .geo.json en RP : 158 (100% format_version 1.12.0, 0 referencias rotas)
+  - Entidades BP / Client RP   : 47 / 47 (47/47 con modelo 3D real: 40 fauna + camera_drone + lifepod_5 + neptune_escape_rocket + seamoth + prawn_suit + cyclops + mobile_vehicle_bay)
+  - Bloques BP totales         : 121 (73 con geometría 3D custom <=30x30x30 | 48 full_block)
+  - Ítems BP / Attachables 3D  : 194 / 65 (65 ítems con attachable 3D real)
+  - Spawn Rules JSON vanilla   : 0 (todo el spawn oceánico corre por script en WorldSpawnerSystem + LeviathansSystem + FaunaSystem)
+  - Loot Tables JSON           : 1 (loot_tables/pelagos/empty.json; los drops corren por Script API en outcrop.ts, floraNodes.ts, fauna.ts, faunaExtended.ts, worldProps.ts)
+  - Errores de referencia RP/BP: 0
+
+CONTEO POR ESTADO DE AUDITORIA:
+  - CONECTADO_COMPLETO     : 183
+  - CONECTADO_PARCIAL      : 1 (solo pelagos:creature_egg genérico legado)
+  - SOLO_MODELO_SIN_LOGICA : 0 (¡0! TODOS los modelos 3D del proyecto están 100% conectados a lógica real)
+  - SOLO_LOGICA_SIN_MODELO : 59 (48 bloques full_block estructurales/fragmentos/consolas Cyclops + 11 wearables/equipo 2D)
+  - TOTAL AUDITADO         : 243
+
+PARTE 1C COMPLETADA (VEHICULOS Y MODULOS 100% CONECTADOS):
+  - Módulo 1: Bahía de Vehículos Móvil (pelagos:mobile_vehicle_bay) + Consola de Mejoras (pelagos:vehicle_upgrade_console).
+  - Módulo 2: Seamoth (pelagos:seamoth) 6DOF, 200 HP, 1 Power Cell, 200/300/500/900 m, 4 mejoras, acople Moonpool/Cyclops.
+  - Módulo 3: Traje P.R.A.W.N. (pelagos:prawn_suit) 600 HP, 2 Power Cells, 900/1300/1700 m, Jump Jet, inmune calor/salmuera, 4 brazos 3D (Garra/Taladro exclusivo Cianita/Gancho 35m/Propulsión/Torpedo).
+  - Módulo 4: Cyclops (pelagos:cyclops) 1500 HP (1200 overshield + 300 casco), 6 Power Cells, 500/900/1300/1700 m, interior instanciado seguro Y=280, 3 cámaras externas (Torre/Quilla/Hélice), ruido, Silent Running, Escudo, Sonar, Extinción, Tubo Señuelos y Bahía de Acople.
+
+================================================================================
+1. FAUNA Y LEVIATANES (40 elementos)
+================================================================================
+[CONECTADO_COMPLETO] pelagos:fish_peeper
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_fish_peeper.geo.json (geometry.pelagos.fish_peeper, 8h/18c) | textures/entity/pelagos_fish_peeper.png
+  Animaciones      : animation.pelagos.fish_peeper.idle, animation.pelagos.fish_peeper.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Safe Shallows (0-80 m), Kelp Forest (0-160 m), Mushroom Forest (75-250 m), Crash Zone (0-370 m), Sparse Reef (40-310 m)
+  IA / Interaccion : Nado pasivo, capturable -> pelagos:live_peeper (src/systems/faunaExtended.ts:244)
+  Estadisticas     : HP=10 | Vel tierra=0.1 / agua=0.16 | Daño=0
+  Loot / Drop      : pelagos:live_peeper / pelagos:cooked_peeper (Termocuchillo)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:fish_bladderfish
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_fish_bladderfish.geo.json (geometry.pelagos.fish_bladderfish, 7h/17c) | textures/entity/pelagos_fish_bladderfish.png
+  Animaciones      : animation.pelagos.fish_bladderfish.idle, animation.pelagos.fish_bladderfish.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Safe Shallows (0-80 m), Kelp Forest (0-160 m)
+  IA / Interaccion : Nado pasivo, capturable -> pelagos:live_bladderfish (+15 s O2 crudo / Agua Filtrada)
+  Estadisticas     : HP=10 | Vel tierra=0.1 / agua=0.16 | Daño=0
+  Loot / Drop      : pelagos:live_bladderfish / pelagos:cooked_bladderfish
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:fish_boomerang
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_fish_boomerang.geo.json (geometry.pelagos.fish_boomerang, 7h/9c) | textures/entity/pelagos_fish_boomerang.png
+  Animaciones      : animation.pelagos.fish_boomerang.idle, animation.pelagos.fish_boomerang.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Safe Shallows (0-80 m), Grassy Plateaus (50-170 m), Crag Field (125-460 m), Underwater Islands (35-500 m)
+  IA / Interaccion : Nado pasivo, capturable -> pelagos:live_boomerang
+  Estadisticas     : HP=10 | Vel tierra=0.1 / agua=0.16 | Daño=0
+  Loot / Drop      : pelagos:live_boomerang / pelagos:cooked_boomerang
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:fish_eyeye
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_fish_eyeye.geo.json (geometry.pelagos.fish_eyeye, 4h/7c) | textures/entity/pelagos_fish_eyeye.png
+  Animaciones      : animation.pelagos.fish_eyeye.idle, animation.pelagos.fish_eyeye.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Bulb Zone (140-480 m), Mountains (0-500 m), Grand Reef (150-480 m), Deep Grand Reef (425-630 m), Lost River (452-996 m)
+  IA / Interaccion : Nado pasivo, capturable -> pelagos:live_eyeye
+  Estadisticas     : HP=10 | Vel tierra=0.1 / agua=0.16 | Daño=0
+  Loot / Drop      : pelagos:live_eyeye / pelagos:cooked_eyeye
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:fish_red_eyeye
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_fish_red_eyeye.geo.json (geometry.pelagos.fish_red_eyeye, 4h/7c) | textures/entity/pelagos_fish_red_eyeye.png
+  Animaciones      : animation.pelagos.fish_red_eyeye.idle, animation.pelagos.fish_red_eyeye.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Inactive Lava Zone (900-1380 m), Active Lava Zone (1300-1613 m)
+  IA / Interaccion : Nado pasivo en zona de lava, capturable -> pelagos:live_red_eyeye
+  Estadisticas     : HP=10 | Vel tierra=0.1 / agua=0.16 | Daño=0
+  Loot / Drop      : pelagos:live_red_eyeye / pelagos:cooked_red_eyeye
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:fish_garryfish
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_fish_garryfish.geo.json (geometry.pelagos.fish_garryfish, 6h/13c) | textures/entity/pelagos_fish_garryfish.png
+  Animaciones      : animation.pelagos.fish_garryfish.idle, animation.pelagos.fish_garryfish.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Safe Shallows (0-80 m)
+  IA / Interaccion : Nado pasivo, capturable -> pelagos:live_garryfish
+  Estadisticas     : HP=10 | Vel tierra=0.1 / agua=0.16 | Daño=0
+  Loot / Drop      : pelagos:live_garryfish / pelagos:cooked_garryfish
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:fish_holefish
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_fish_holefish.geo.json (geometry.pelagos.fish_holefish, 3h/11c) | textures/entity/pelagos_fish_holefish.png
+  Animaciones      : animation.pelagos.fish_holefish.idle, animation.pelagos.fish_holefish.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Safe Shallows (0-80 m)
+  IA / Interaccion : Nado pasivo, capturable -> pelagos:live_holefish
+  Estadisticas     : HP=10 | Vel tierra=0.1 / agua=0.16 | Daño=0
+  Loot / Drop      : pelagos:live_holefish / pelagos:cooked_holefish
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:fish_hoopfish
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_fish_hoopfish.geo.json (geometry.pelagos.fish_hoopfish, 4h/13c) | textures/entity/pelagos_fish_hoopfish.png
+  Animaciones      : animation.pelagos.fish_hoopfish.idle, animation.pelagos.fish_hoopfish.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Kelp Forest (0-160 m), Bulb Zone (140-480 m)
+  IA / Interaccion : Nado pasivo, capturable -> pelagos:live_hoopfish
+  Estadisticas     : HP=10 | Vel tierra=0.1 / agua=0.16 | Daño=0
+  Loot / Drop      : pelagos:live_hoopfish / pelagos:cooked_hoopfish
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:fish_hoverfish
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_fish_hoverfish.geo.json (geometry.pelagos.fish_hoverfish, 11h/16c) | textures/entity/pelagos_fish_hoverfish.png
+  Animaciones      : animation.pelagos.fish_hoverfish.idle, animation.pelagos.fish_hoverfish.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Kelp Forest (0-160 m)
+  IA / Interaccion : Nado pasivo, capturable -> pelagos:live_hoverfish
+  Estadisticas     : HP=10 | Vel tierra=0.1 / agua=0.16 | Daño=0
+  Loot / Drop      : pelagos:live_hoverfish / pelagos:cooked_hoverfish
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:fish_magmarang
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_fish_magmarang.geo.json (geometry.pelagos.fish_magmarang, 7h/9c) | textures/entity/pelagos_fish_magmarang.png
+  Animaciones      : animation.pelagos.fish_magmarang.idle, animation.pelagos.fish_magmarang.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Inactive Lava Zone (900-1380 m), Active Lava Zone (1300-1613 m)
+  IA / Interaccion : Nado pasivo en zona de lava, capturable -> pelagos:live_magmarang
+  Estadisticas     : HP=10 | Vel tierra=0.1 / agua=0.16 | Daño=0
+  Loot / Drop      : pelagos:live_magmarang / pelagos:cooked_magmarang
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:fish_oculus
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_fish_oculus.geo.json (geometry.pelagos.fish_oculus, 5h/12c) | textures/entity/pelagos_fish_oculus.png
+  Animaciones      : animation.pelagos.fish_oculus.idle, animation.pelagos.fish_oculus.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Deep Grand Reef (425-630 m), Jellyshroom Cave (180-300 m)
+  IA / Interaccion : Nado pasivo, capturable -> pelagos:live_oculus
+  Estadisticas     : HP=10 | Vel tierra=0.1 / agua=0.16 | Daño=0
+  Loot / Drop      : pelagos:live_oculus / pelagos:cooked_oculus
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:fish_reginald
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_fish_reginald.geo.json (geometry.pelagos.fish_reginald, 4h/7c) | textures/entity/pelagos_fish_reginald.png
+  Animaciones      : animation.pelagos.fish_reginald.idle, animation.pelagos.fish_reginald.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Grassy Plateaus (50-170 m), Dunes (65-400 m), Grand Reef (150-480 m), Sparse Reef (40-310 m), Sea Treader's Path (170-360 m)
+  IA / Interaccion : Nado pasivo (mejor alimento), capturable -> pelagos:live_reginald
+  Estadisticas     : HP=10 | Vel tierra=0.1 / agua=0.16 | Daño=0
+  Loot / Drop      : pelagos:live_reginald / pelagos:cooked_reginald
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:fish_spadefish
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_fish_spadefish.geo.json (geometry.pelagos.fish_spadefish, 4h/13c) | textures/entity/pelagos_fish_spadefish.png
+  Animaciones      : animation.pelagos.fish_spadefish.idle, animation.pelagos.fish_spadefish.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Grassy Plateaus (50-170 m), Mushroom Forest (75-250 m), Grand Reef (150-480 m), Sea Treader's Path (170-360 m)
+  IA / Interaccion : Nado pasivo, capturable -> pelagos:live_spadefish
+  Estadisticas     : HP=10 | Vel tierra=0.1 / agua=0.16 | Daño=0
+  Loot / Drop      : pelagos:live_spadefish / pelagos:cooked_spadefish
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:fish_spinefish
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_fish_spinefish.geo.json (geometry.pelagos.fish_spinefish, 5h/18c) | textures/entity/pelagos_fish_spinefish.png
+  Animaciones      : animation.pelagos.fish_spinefish.idle, animation.pelagos.fish_spinefish.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Blood Kelp Zone (150-675 m), Lost River (452-996 m)
+  IA / Interaccion : Nado pasivo en zonas profundas, capturable -> pelagos:live_spinefish
+  Estadisticas     : HP=10 | Vel tierra=0.1 / agua=0.16 | Daño=0
+  Loot / Drop      : pelagos:live_spinefish / pelagos:cooked_spinefish
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:crashfish
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_crashfish.geo.json (geometry.pelagos.crashfish, 6h/18c) | textures/entity/pelagos_crashfish.png
+  Animaciones      : animation.pelagos.crashfish.idle, animation.pelagos.crashfish.swim
+  Spawn / Origen   : Planta de Azufre (`pelagos:sulfur_plant` en Safe Shallows 0-80 m; respawn 90 s salvo destruir planta, fauna.ts:196) + huevo ACU dócil
+  IA / Interaccion : Detecta <=15 m, embiste (~10 m/s), infla <=5 m y detona; respeta tag pelagos_tamed (fauna.ts:278)
+  Estadisticas     : HP=25 | Vel tierra=0.12 / agua=0.25 | Daño=50 explosivo radio 5 m
+  Loot / Drop      : Su planta suelta 1x pelagos:cave_sulfur (fauna.ts:89)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:stalker
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_stalker.geo.json (geometry.pelagos.stalker, 11h/42c) | textures/entity/pelagos_stalker.png
+  Animaciones      : animation.pelagos.stalker.idle, animation.pelagos.stalker.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Kelp Forest (0-160 m)
+  IA / Interaccion : Busca y muerde pelagos:metal_salvage; alimentarlo lo vuelve dócil 30 s; respeta pelagos_tamed (fauna.ts:374)
+  Estadisticas     : HP=300 | Vel tierra=0.12 / agua=0.16 | Daño=30 mordida
+  Loot / Drop      : 25% pelagos:stalker_tooth al morder Chatarra Metálica
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:gasopod
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_gasopod.geo.json (geometry.pelagos.gasopod, 10h/35c) | textures/entity/pelagos_gasopod.png
+  Animaciones      : animation.pelagos.gasopod.idle, animation.pelagos.gasopod.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Safe Shallows (0-80 m)
+  IA / Interaccion : Libera 2 pelagos:gas_pod_node recogibles (3-5 s) -> nube tóxica 4.5 m / 4 s; respeta pelagos_tamed (faunaExtended.ts:394)
+  Estadisticas     : HP=300 | Vel tierra=0.1 / agua=0.11 | Daño=5 DPS nube tóxica
+  Loot / Drop      : pelagos:gas_pod al recoger cápsula
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:reefback
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_reefback.geo.json (geometry.pelagos.reefback, 13h/33c) | textures/entity/pelagos_reefback.png
+  Animaciones      : animation.pelagos.reefback.idle, animation.pelagos.reefback.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Grassy Plateaus (50-170 m)
+  IA / Interaccion : Leviatán pasivo; interactuar cosecha percebes con CD 6 s (faunaExtended.ts:285)
+  Estadisticas     : HP=10000 | Vel tierra=0.1 / agua=0.06 | Daño=0 (pasivo)
+  Loot / Drop      : Shuffle-Bag Percebes: 90% Cobre / 10% Plata
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:ampeel
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_ampeel.geo.json (geometry.pelagos.ampeel, 17h/44c) | textures/entity/pelagos_ampeel.png
+  Animaciones      : animation.pelagos.ampeel.idle, animation.pelagos.ampeel.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Bulb Zone (140-480 m), Blood Kelp Zone (150-675 m)
+  IA / Interaccion : Depredador eléctrico; mordida + choque y retorno melee 15; respeta pelagos_tamed (faunaExtended.ts:192)
+  Estadisticas     : HP=3000 | Vel tierra=0.1 / agua=0.14 | Daño=45+15 mordida; 15 retorno melee
+  Loot / Drop      : Sin loot al morir (fiel a Subnautica)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:bleeder
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_bleeder.geo.json (geometry.pelagos.bleeder, 6h/15c) | textures/entity/pelagos_bleeder.png
+  Animaciones      : animation.pelagos.bleeder.idle, animation.pelagos.bleeder.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Crash Zone (0-370 m)
+  IA / Interaccion : Se adhiere <=2.4 m drenando vida y Comida hasta golpearlo; respeta pelagos_tamed (faunaExtended.ts:523)
+  Estadisticas     : HP=10 | Vel tierra=0.1 / agua=0.18 | Daño=5 daño + -4 Comida c/2 s
+  Loot / Drop      : Sin loot al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:crabsnake
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_crabsnake.geo.json (geometry.pelagos.crabsnake, 14h/21c) | textures/entity/pelagos_crabsnake.png
+  Animaciones      : animation.pelagos.crabsnake.idle, animation.pelagos.crabsnake.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Jellyshroom Cave (180-300 m)
+  IA / Interaccion : Emboscada <=7.5 m; oculto inmune a Estasis; respeta pelagos_tamed (faunaExtended.ts:349)
+  Estadisticas     : HP=300 | Vel tierra=0.1 / agua=0.17 | Daño=35 mordida c/2 s
+  Loot / Drop      : Sin loot al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:boneshark
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_boneshark.geo.json (geometry.pelagos.boneshark, 11h/31c) | textures/entity/pelagos_boneshark.png
+  Animaciones      : animation.pelagos.boneshark.idle, animation.pelagos.boneshark.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Bulb Zone (140-480 m), Mountains (0-500 m), Crag Field (125-460 m), Underwater Islands (35-500 m)
+  IA / Interaccion : Fotosensible a PelagosBridge.getActiveLightSources; respeta pelagos_tamed (faunaExtended.ts:572)
+  Estadisticas     : HP=200 | Vel tierra=0.1 / agua=0.17 | Daño=30 mordida c/1.8 s
+  Loot / Drop      : Sin loot al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:sand_shark
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_sand_shark.geo.json (geometry.pelagos.sand_shark, 10h/29c) | textures/entity/pelagos_sand_shark.png
+  Animaciones      : animation.pelagos.sand_shark.idle, animation.pelagos.sand_shark.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Grassy Plateaus (50-170 m), Crash Zone (0-370 m), Dunes (65-400 m)
+  IA / Interaccion : Emboscada en arena <=7 m; respeta pelagos_tamed (faunaExtended.ts:364)
+  Estadisticas     : HP=250 | Vel tierra=0.1 / agua=0.16 | Daño=30 mordida c/1.8 s
+  Loot / Drop      : Sin loot al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:river_prowler
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_river_prowler.geo.json (geometry.pelagos.river_prowler, 18h/28c) | textures/entity/pelagos_river_prowler.png
+  Animaciones      : animation.pelagos.river_prowler.idle, animation.pelagos.river_prowler.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Lost River (452-996 m)
+  IA / Interaccion : Patrulla/persecución <=14 m en Lost River; respeta pelagos_tamed (faunaExtended.ts:367)
+  Estadisticas     : HP=200 | Vel tierra=0.1 / agua=0.17 | Daño=30 mordida c/1.8 s
+  Loot / Drop      : Sin loot al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:lava_lizard
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_lava_lizard.geo.json (geometry.pelagos.lava_lizard, 13h/19c) | textures/entity/pelagos_lava_lizard.png
+  Animaciones      : animation.pelagos.lava_lizard.idle, animation.pelagos.lava_lizard.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Inactive Lava Zone (900-1380 m), Active Lava Zone (1300-1613 m)
+  IA / Interaccion : Inmune al calor; escupitajo lava 50 daño o mordida; respeta pelagos_tamed (faunaExtended.ts:587)
+  Estadisticas     : HP=200 | Vel tierra=0.1 / agua=0.15 | Daño=50 escupitajo / 30 mordida
+  Loot / Drop      : Sin loot al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:cave_crawler
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_cave_crawler.geo.json (geometry.pelagos.cave_crawler, 11h/13c) | textures/entity/pelagos_cave_crawler.png
+  Animaciones      : animation.pelagos.cave_crawler.idle, animation.pelagos.cave_crawler.walk
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Mountain Island (0-30 m), Floating Island (0-20 m)
+  IA / Interaccion : Terrestre en islas; salta <=9 m; respeta pelagos_tamed (faunaExtended.ts:615)
+  Estadisticas     : HP=50 | Vel tierra=0.24 / agua=0.24 | Daño=15 salto c/1.75 s
+  Loot / Drop      : Sin loot al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:blood_crawler
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_blood_crawler.geo.json (geometry.pelagos.blood_crawler, 11h/33c) | textures/entity/pelagos_blood_crawler.png
+  Animaciones      : animation.pelagos.blood_crawler.idle, animation.pelagos.blood_crawler.walk
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Blood Kelp Zone (150-675 m)
+  IA / Interaccion : Arácnido abisal; salta <=9 m; respeta pelagos_tamed (faunaExtended.ts:615)
+  Estadisticas     : HP=50 | Vel tierra=0.22 / agua=0.22 | Daño=15 salto c/1.75 s
+  Loot / Drop      : Sin loot al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:rabbit_ray
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_rabbit_ray.geo.json (geometry.pelagos.rabbit_ray, 9h/18c) | textures/entity/pelagos_rabbit_ray.png
+  Animaciones      : animation.pelagos.rabbit_ray.idle, animation.pelagos.rabbit_ray.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Safe Shallows (0-80 m)
+  IA / Interaccion : Fauna pasiva ambiental en Safe Shallows
+  Estadisticas     : HP=100 | Vel tierra=0.1 / agua=0.14 | Daño=0 (pasivo)
+  Loot / Drop      : Sin loot al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:jellyray
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_jellyray.geo.json (geometry.pelagos.jellyray, 12h/17c) | textures/entity/pelagos_jellyray.png
+  Animaciones      : animation.pelagos.jellyray.idle, animation.pelagos.jellyray.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Mushroom Forest (75-250 m)
+  IA / Interaccion : Fauna pasiva bioluminiscente en Mushroom Forest
+  Estadisticas     : HP=100 | Vel tierra=0.1 / agua=0.13 | Daño=0 (pasivo)
+  Loot / Drop      : Sin loot al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:shuttlebug
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_shuttlebug.geo.json (geometry.pelagos.shuttlebug, 4h/10c) | textures/entity/pelagos_shuttlebug.png
+  Animaciones      : animation.pelagos.shuttlebug.idle, animation.pelagos.shuttlebug.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Mushroom Forest (75-250 m), Sparse Reef (40-310 m)
+  IA / Interaccion : Fauna pasiva ambiental en Mushroom Forest y Sparse Reef
+  Estadisticas     : HP=40 | Vel tierra=0.1 / agua=0.15 | Daño=0 (pasivo)
+  Loot / Drop      : Sin loot al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:cuddlefish
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_cuddlefish.geo.json (geometry.pelagos.cuddlefish, 7h/10c) | textures/entity/pelagos_cuddlefish.png
+  Animaciones      : animation.pelagos.cuddlefish.idle, animation.pelagos.cuddlefish.swim
+  Spawn / Origen   : Eclosión ACU (1 día / 20 min) desde pelagos:egg_cuddlefish (spawn raro natural en Deep Grand Reef, Mushroom Forest, Dunes, Lost River + Cápsulas del Tiempo) y liberación dócil pelagos_tamed
+  IA / Interaccion : Mascota interactuable: alterna seguir / esperar con corazones (faunaExtended.ts:262,682)
+  Estadisticas     : HP=10000 | Vel tierra=0.1 / agua=0.16 | Daño=0 (10,000 HP mascota)
+  Loot / Drop      : Sin loot al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:crabsquid
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_crabsquid.geo.json (geometry.pelagos.crabsquid, 15h/31c) | textures/entity/pelagos_crabsquid.png
+  Animaciones      : animation.pelagos.crabsquid.idle, animation.pelagos.crabsquid.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Grand Reef (150-480 m), Deep Grand Reef (425-630 m), Blood Kelp Zone (150-675 m)
+  IA / Interaccion : IA completa en faunaPart1B.ts:446: fotosensible a luces, pulso EMP radio 35 m / 5 s (CD 15 s normal, 30 s Cyclops), huida 8 s tras >=30 daño; respeta pelagos_tamed
+  Estadisticas     : HP=500 | Vel tierra=0.1 / agua=0.24 | Daño=40 mordida c/4 s + pulso EMP 5 s
+  Loot / Drop      : Sin loot al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:warper
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_warper.geo.json (geometry.pelagos.warper, 12h/30c) | textures/entity/pelagos_warper.png
+  Animaciones      : animation.pelagos.warper.idle, animation.pelagos.warper.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Mountains (0-500 m), Grand Reef (150-480 m), Deep Grand Reef (425-630 m), Blood Kelp Zone (150-675 m), Lost River (452-996 m), Inactive Lava Zone (900-1380 m)
+  IA / Interaccion : IA completa en faunaPart1B.ts:570: pasivo en Kharaa E1/Curado; proyectil TP expulsa Seamoth/PRAWN (nunca Cyclops); inmune a Estasis; evade con TP ante daño <100 HP; respeta pelagos_tamed
+  Estadisticas     : HP=100 | Vel tierra=0.1 / agua=0.16 | Daño=Garra 22/42/66 + proyectil TP 10
+  Loot / Drop      : Sin loot al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:lava_larva
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_lava_larva.geo.json (geometry.pelagos.lava_larva, 4h/13c) | textures/entity/pelagos_lava_larva.png
+  Animaciones      : animation.pelagos.lava_larva.idle, animation.pelagos.lava_larva.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Inactive Lava Zone (900-1380 m), Active Lava Zone (1300-1613 m)
+  IA / Interaccion : IA completa en faunaPart1B.ts:711: se adhiere a cascos de Cyclops (44 sockets) y P.R.A.W.N. (12 sockets) vía PelagosBridge drenando 0.05 E/s, daño eléctrico x35, despegue global con Escudo Cyclops; respeta pelagos_tamed
+  Estadisticas     : HP=100 | Vel tierra=0.1 / agua=0.08 | Daño=Drenaje energético 0.05 E/s
+  Loot / Drop      : Sin loot al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:mesmer
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_mesmer.geo.json (geometry.pelagos.mesmer, 5h/12c) | textures/entity/pelagos_mesmer.png
+  Animaciones      : animation.pelagos.mesmer.idle, animation.pelagos.mesmer.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Kelp Forest (0-160 m), Bulb Zone (140-480 m), Lost River (452-996 m)
+  IA / Interaccion : IA completa en faunaPart1B.ts:817: hipnosis de cámara y atracción <=11 m mirando al Mesmer; se rompe al golpearlo o salir >13 m; respeta pelagos_tamed
+  Estadisticas     : HP=100 | Vel tierra=0.1 / agua=0.15 | Daño=35 mordida
+  Loot / Drop      : Sin loot al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:reaper_leviathan
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_reaper_leviathan.geo.json (geometry.pelagos.reaper_leviathan, 16h/36c) | textures/entity/pelagos_reaper_leviathan.png
+  Animaciones      : animation.pelagos.reaper_leviathan.idle, animation.pelagos.reaper_leviathan.swim
+  Spawn / Origen   : 25 individuos fijos persistentes SIN respawn en leviathans.ts:127 (10 Crash Zone, 8 Dunes, 7 Mountains)
+  IA / Interaccion : Prioridad a Señuelos, detección dual LoS 42 m / ruido, memoria aggro 4 s, agarre vehículos (40-60% Seamoth / 20-30% PRAWN)
+  Estadisticas     : HP=5000 | Vel tierra=0.1 / agua=0.28 | Daño=80 jugador (instant-kill si HP<80)
+  Loot / Drop      : Muerte persistente global
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:ghost_leviathan_adult
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_ghost_leviathan_adult.geo.json (geometry.pelagos.ghost_leviathan_adult, 25h/36c) | textures/entity/pelagos_ghost_leviathan_adult.png
+  Animaciones      : animation.pelagos.ghost_leviathan_adult.idle, animation.pelagos.ghost_leviathan_adult.swim
+  Spawn / Origen   : 3 fijos persistentes (2 Grand Reef, 1 Blood Kelp Norte) + spawner dinámico del Void (3 s -> 30-40 s, máx 3, despawn al salir; leviathans.ts:179,409)
+  IA / Interaccion : Embestidas territoriales, prioridad a Señuelos
+  Estadisticas     : HP=8000 | Vel tierra=0.1 / agua=0.3 | Daño=84 jugador / 42% Seamoth / 250 Cyclops
+  Loot / Drop      : Muerte persistente en fijos
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:ghost_leviathan_juvenile
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_ghost_leviathan_juvenile.geo.json (geometry.pelagos.ghost_leviathan_juvenile, 25h/36c) | textures/entity/pelagos_ghost_leviathan_juvenile.png
+  Animaciones      : animation.pelagos.ghost_leviathan_juvenile.idle, animation.pelagos.ghost_leviathan_juvenile.swim
+  Spawn / Origen   : 3 individuos fijos persistentes SIN respawn en Lost River (leviathans.ts:207)
+  IA / Interaccion : Embestidas en Lost River, prioridad a Señuelos
+  Estadisticas     : HP=8000 | Vel tierra=0.1 / agua=0.28 | Daño=55 jugador / 27% Seamoth / 220 Cyclops
+  Loot / Drop      : Muerte persistente global
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:sea_dragon_leviathan
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_sea_dragon_leviathan.geo.json (geometry.pelagos.sea_dragon_leviathan, 26h/52c) | textures/entity/pelagos_sea_dragon_leviathan.png
+  Animaciones      : animation.pelagos.sea_dragon_leviathan.idle, animation.pelagos.sea_dragon_leviathan.swim
+  Spawn / Origen   : 3 individuos fijos persistentes SIN respawn (2 Inactive Lava Zone, 1 Active Lava Zone; leviathans.ts:235)
+  IA / Interaccion : Inmune al calor/Termocuchillo, mordida instant-kill, garra y bolas de fuego
+  Estadisticas     : HP=5000 | Vel tierra=0.1 / agua=0.26 | Daño=100 mordida / 40 garra / 12-72 fuego
+  Loot / Drop      : Muerte persistente global
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:sea_treader
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_sea_treader.geo.json (geometry.pelagos.sea_treader, 7h/16c) | textures/entity/pelagos_sea_treader.png
+  Animaciones      : animation.pelagos.sea_treader.idle, animation.pelagos.sea_treader.swim
+  Spawn / Origen   : WorldSpawnerSystem (src/config/biomes.ts): Grand Reef (150-480 m), Sea Treader's Path (170-360 m)
+  IA / Interaccion : Caminata en manadas de 2-3 (worldSpawner.ts + leviathans.ts:1078), patada frontal 40 daño <=5 m (omitida si pelagos_tamed) y genera pelagos:shale_outcrop c/6 s
+  Estadisticas     : HP=3000 | Vel tierra=0.1 / agua=0.12 | Daño=40 patada frontal
+  Loot / Drop      : Genera pelagos:shale_outcrop al caminar c/6 s
+  Huecos detectados: Ninguno
+
+================================================================================
+2. VEHICULOS Y MODULOS (PARTE 1C) (9 elementos)
+================================================================================
+[CONECTADO_COMPLETO] pelagos:seamoth
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_seamoth.geo.json (geometry.pelagos.seamoth, 10h/26c) | textures/entity/pelagos_seamoth.png
+  Animaciones      : animation.pelagos.seamoth.idle, animation.pelagos.seamoth.drive
+  Spawn / Origen   : Ensamblable en Bahía de Vehículos Móvil (MVB) o spawn egg
+  IA / Interaccion : Conducción 6DOF fluida (pitch/yaw/strafe), faros (PelagosBridge luz), 4 mejoras (Prof. MK1-3 200/300/500/900 m, Solar Charger, Defensa Perimetral corta agarre Reaper, Sonar, Storage, Torpedos Vórtice/Gas, Hull Reinforcement), acople automático en Moonpool y Bahía del Cyclops (src/systems/vehicles.ts)
+  Estadisticas     : HP=200 (reparable) | 1 Power Cell (200/1000 E) | O2 100%
+  Loot / Drop      : Persistente en DynamicProperties
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:prawn_suit
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_prawn_suit.geo.json (geometry.pelagos.prawn_suit, 16h/30c) | textures/entity/pelagos_prawn_suit.png
+  Animaciones      : animation.pelagos.prawn_suit.idle, animation.pelagos.prawn_suit.walk
+  Spawn / Origen   : Ensamblable en MVB o spawn egg
+  IA / Interaccion : Caminata submarina + Jump Jet recargable, inmune a calor extremo y salmuera ácida, 4 mejoras (Prof. MK1-2 900/1300/1700 m, Jump Jet Upgrade, Thermal Reactor, Storage, Hull) + 2 sockets de brazo (arm_left/arm_right), acople automático en Moonpool y Cyclops (vehicles.ts)
+  Estadisticas     : HP=600 (reparable) | 2 Power Cells (400/2000 E) | O2 100%
+  Loot / Drop      : Persistente en DynamicProperties
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:cyclops
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_cyclops.geo.json (geometry.pelagos.cyclops, 13h/34c) | textures/entity/pelagos_cyclops.png
+  Animaciones      : animation.pelagos.cyclops.idle, animation.pelagos.cyclops.drive
+  Spawn / Origen   : Ensamblable en MVB o spawn egg
+  IA / Interaccion : Interior instanciado seguro (Y=280, hábitat Checkpoint en PelagosBridge), timón en tiempo real + 3 Cámaras Externas (Torre/Quilla/Hélice), ruido 0/18/36/64 m + Silent Running, Escudo (bloquea Leviatanes + despega Lava Larvas), Sonar, Extinción + Extintor, Tubo Señuelos, Bahía de Acople (1 Seamoth/PRAWN), 6 Power Cells y 6 mejoras (vehicles.ts)
+  Estadisticas     : HP=1500 (1200 overshield regen + 300 casco) | 6 Power Cells (1200/6000 E) | 500/900/1300/1700 m
+  Loot / Drop      : Persistente en DynamicProperties
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:mobile_vehicle_bay
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_mobile_vehicle_bay.geo.json (geometry.pelagos.mobile_vehicle_bay, 3h/26c) | textures/entity/pelagos_mobile_vehicle_bay.png
+  Animaciones      : animation.pelagos.mobile_vehicle_bay.idle
+  Spawn / Origen   : Desplegable desde ítem pelagos:mobile_vehicle_bay (asciende a superficie si se suelta bajo agua)
+  IA / Interaccion : Abre UI MVB verificando planos e inventario para fabricar Seamoth, P.R.A.W.N., Cyclops y Plataforma Neptuno con secuencia de partículas de 3 s (vehicles.ts)
+  Estadisticas     : HP=200 (invulnerable) | recogible
+  Loot / Drop      : Devuelve pelagos:mobile_vehicle_bay al recoger
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:prawn_drill_arm
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_prawn_drill_arm.geo.json (geometry.pelagos.prawn_drill_arm, 2h/12c) | textures/entity/pelagos_prawn_drill_arm.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person, animation.pelagos.prawn_drill_arm.drill
+  Spawn / Origen   : Crafteable en Consola de Mejoras de Vehículos y Mesa de Crafteo
+  IA / Interaccion : Brazo Taladro P.R.A.W.N.: taladra pelagos:large_deposit_kyanite de forma exclusiva al almacenamiento + daño continuo a fauna cercana (vehicles.ts + outcrop.ts)
+  Estadisticas     : Socket arm_left/right | 1 E/uso | attachable 3D
+  Loot / Drop      : Equipable/recuperable en sockets de P.R.A.W.N.
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:prawn_grappling_arm
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_prawn_grappling_arm.geo.json (geometry.pelagos.prawn_grappling_arm, 3h/11c) | textures/entity/pelagos_prawn_grappling_arm.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person, animation.pelagos.prawn_grappling_arm.fire
+  Spawn / Origen   : Crafteable en Consola de Mejoras de Vehículos y Mesa de Crafteo
+  IA / Interaccion : Brazo Gancho P.R.A.W.N.: raycast hasta 35 bloques a terreno o criaturas grandes aplicando tracción vectorial para escalar acantilados (vehicles.ts)
+  Estadisticas     : Socket arm_left/right | rango 35 m | attachable 3D
+  Loot / Drop      : Equipable/recuperable en sockets de P.R.A.W.N.
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:prawn_propulsion_arm
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_prawn_propulsion_arm.geo.json (geometry.pelagos.prawn_propulsion_arm, 2h/12c) | textures/entity/pelagos_prawn_propulsion_arm.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person, animation.pelagos.prawn_propulsion_arm.active
+  Spawn / Origen   : Crafteable en Consola de Mejoras de Vehículos y Mesa de Crafteo
+  IA / Interaccion : Brazo Propulsión P.R.A.W.N.: agarra y lanza objetos/peces/fauna ligera <25 kg reutilizando canPropulsionCannonGrab de physicsTools.ts (vehicles.ts)
+  Estadisticas     : Socket arm_left/right | rango 20 m | attachable 3D
+  Loot / Drop      : Equipable/recuperable en sockets de P.R.A.W.N.
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:prawn_torpedo_arm
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_prawn_torpedo_arm.geo.json (geometry.pelagos.prawn_torpedo_arm, 3h/10c) | textures/entity/pelagos_prawn_torpedo_arm.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person, animation.pelagos.prawn_torpedo_arm.fire
+  Spawn / Origen   : Crafteable en Consola de Mejoras de Vehículos y Mesa de Crafteo
+  IA / Interaccion : Brazo Torpedo P.R.A.W.N.: dispara Torpedos Vórtice y de Gas (6 torpedos por brazo; vehicles.ts)
+  Estadisticas     : Socket arm_left/right | 6 torpedos | attachable 3D
+  Loot / Drop      : Equipable/recuperable en sockets de P.R.A.W.N.
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:vehicle_upgrade_console
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_vehicle_upgrade_console.geo.json (geometry.pelagos.vehicle_upgrade_console_block, 2h/7c) | packs/resource_pack/textures/blocks/pelagos_vehicle_upgrade_console.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible en Moonpool / pared de base (recipesCatalog.ts + BP recipe)
+  IA / Interaccion : Fabrica todas las mejoras de Seamoth/P.R.A.W.N./Cyclops y los 4 brazos P.R.A.W.N., instala/quita módulos y renombra vehículos acoplados (vehicles.ts)
+  Estadisticas     : Luz=6 | mine=2s | bloque 3D <=30u
+  Loot / Drop      : Bloque interior dependiente en basePieces.ts
+  Huecos detectados: Ninguno
+
+================================================================================
+3. HERRAMIENTAS Y EQUIPO (35 elementos)
+================================================================================
+[CONECTADO_COMPLETO] pelagos:sea_propulsor
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_sea_propulsor.geo.json (geometry.pelagos.sea_propulsor, 6h/18c) | textures/attachables/pelagos_sea_propulsor.png
+  Animaciones      : animation.pelagos.seaglide.hold_first_person, animation.pelagos.seaglide.hold_third_person, animation.pelagos.sea_propulsor.idle
+  Spawn / Origen   : Crafteable (recipesCatalog.ts / BP recipes)
+  IA / Interaccion : Propulsión 3D bajo agua (~11 m/s override, burbujas, sonido; seaPropulsor.ts + hydrodynamics.ts)
+  Estadisticas     : Durabilidad 240 (recargable) (BP dur=240, dmg=-, slot=mano)
+  Loot / Drop      : Crafteable; conservado al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:scanner
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_scanner.geo.json (geometry.pelagos.scanner, 4h/7c) | textures/attachables/pelagos_scanner.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person, animation.pelagos.scanner.idle
+  Spawn / Origen   : Crafteable (recipesCatalog.ts / BP recipes)
+  IA / Interaccion : Escanea fragmentos, bloques y fauna -> planos + PDA (scanner.ts)
+  Estadisticas     : Durabilidad 100 (recargable) (BP dur=100, dmg=-, slot=mano)
+  Loot / Drop      : Crafteable; conservado al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:habitat_builder
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_habitat_builder.geo.json (geometry.pelagos.habitat_builder, 4h/8c) | textures/attachables/pelagos_habitat_builder.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person, animation.pelagos.habitat_builder.idle
+  Spawn / Origen   : Crafteable (recipesCatalog.ts / BP recipes)
+  IA / Interaccion : Construcción modular de bases/piezas y desconstrucción 100% (baseBuilder.ts + baseGraph.ts)
+  Estadisticas     : Durabilidad 100 (recargable) (BP dur=-, dmg=-, slot=mano)
+  Loot / Drop      : Crafteable; conservado al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:repair_tool
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_repair_tool.geo.json (geometry.pelagos.repair_tool, 4h/9c) | textures/attachables/pelagos_repair_tool.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person, animation.pelagos.repair_tool.idle
+  Spawn / Origen   : Crafteable (recipesCatalog.ts / BP recipes)
+  IA / Interaccion : Repara fugas de casco, Radio y fugas de Aurora (baseGraph.ts, radio.ts, worldEvents.ts)
+  Estadisticas     : Durabilidad 100 (recargable) (BP dur=200, dmg=-, slot=mano)
+  Loot / Drop      : Crafteable; conservado al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:laser_cutter
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_laser_cutter.geo.json (geometry.pelagos.laser_cutter, 4h/6c) | textures/attachables/pelagos_laser_cutter.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person, animation.pelagos.laser_cutter.idle
+  Spawn / Origen   : Crafteable (recipesCatalog.ts / BP recipes)
+  IA / Interaccion : Corta `pelagos:sealed_door` en 10 pasos (supportTools.ts:139)
+  Estadisticas     : Durabilidad 100 (recargable) (BP dur=100, dmg=-, slot=mano)
+  Loot / Drop      : Crafteable; conservado al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:stasis_rifle
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_stasis_rifle.geo.json (geometry.pelagos.stasis_rifle, 4h/10c) | textures/attachables/pelagos_stasis_rifle.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person, animation.pelagos.stasis_rifle.idle
+  Spawn / Origen   : Crafteable (recipesCatalog.ts / BP recipes)
+  IA / Interaccion : Disparo cargable 0-3 s -> esfera 4-20 m / 6-30 s respetando isStasisImmune (physicsTools.ts)
+  Estadisticas     : Durabilidad 100 | 5 E/tiro (BP dur=100, dmg=-, slot=mano)
+  Loot / Drop      : Crafteable; conservado al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:propulsion_cannon
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_propulsion_cannon.geo.json (geometry.pelagos.propulsion_cannon, 4h/14c) | textures/attachables/pelagos_propulsion_cannon.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person, animation.pelagos.propulsion_cannon.idle
+  Spawn / Origen   : Crafteable (recipesCatalog.ts / BP recipes)
+  IA / Interaccion : Agarra y lanza ítems/criaturas <25 kg hasta 20 m (physicsTools.ts:128)
+  Estadisticas     : Durabilidad 100 (recargable) (BP dur=100, dmg=-, slot=mano)
+  Loot / Drop      : Crafteable; conservado al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:repulsion_cannon
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_repulsion_cannon.geo.json (geometry.pelagos.repulsion_cannon, 4h/14c) | textures/attachables/pelagos_repulsion_cannon.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person, animation.pelagos.repulsion_cannon.idle
+  Spawn / Origen   : Crafteable (recipesCatalog.ts / BP recipes)
+  IA / Interaccion : Onda de choque frontal 18 m (physicsTools.ts:130)
+  Estadisticas     : Durabilidad 100 | 5 E/uso (BP dur=100, dmg=-, slot=mano)
+  Loot / Drop      : Crafteable [Mod]; conservado al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:marine_knife
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_marine_knife.geo.json (geometry.pelagos.marine_knife, 4h/9c) | textures/attachables/pelagos_marine_knife.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person, animation.pelagos.marine_knife.idle
+  Spawn / Origen   : Crafteable (recipesCatalog.ts / BP recipes)
+  IA / Interaccion : Defensa + bonus cosecha flora/kelp/corales (marineKnife.ts + floraNodes.ts + agriculture.ts)
+  Estadisticas     : Daño 6 | Durabilidad 200 (BP dur=190, dmg=5, slot=mano)
+  Loot / Drop      : Crafteable; conservado al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:thermoblade
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_thermoblade.geo.json (geometry.pelagos.thermoblade, 4h/9c) | textures/attachables/pelagos_thermoblade.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person, animation.pelagos.thermoblade.idle
+  Spawn / Origen   : Crafteable (recipesCatalog.ts / BP recipes)
+  IA / Interaccion : 20 base + 20 térmico (40 total; calor ignorado por Sea Dragon/Lava Lizard) + cocina peces + bonus flora
+  Estadisticas     : Daño 8 + script +20 | Durabilidad 350 (BP dur=300, dmg=4, slot=mano)
+  Loot / Drop      : Crafteable [Mod]; conservado al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:flashlight
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_flashlight.geo.json (geometry.pelagos.flashlight, 4h/5c) | textures/attachables/pelagos_flashlight.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person, animation.pelagos.flashlight.idle
+  Spawn / Origen   : Crafteable (recipesCatalog.ts / BP recipes)
+  IA / Interaccion : Fuente de luz radio 18 m en PelagosBridge (atrae Boneshark/Crabsquid; supportTools.ts)
+  Estadisticas     : Durabilidad 100 (recargable) (BP dur=120, dmg=-, slot=mano)
+  Loot / Drop      : Crafteable; conservado al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:fire_extinguisher
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_fire_extinguisher.geo.json (geometry.pelagos.fire_extinguisher, 1h/6c) | textures/attachables/pelagos_fire_extinguisher.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person
+  Spawn / Origen   : Crafteable (recipesCatalog.ts / BP recipes)
+  IA / Interaccion : Apaga fuego vanilla, aurora_fire y futuro Cyclops (supportTools.ts:133)
+  Estadisticas     : Durabilidad 100 (BP dur=100, dmg=-, slot=mano)
+  Loot / Drop      : Crafteable; conservado al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:air_bladder
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_air_bladder.geo.json (geometry.pelagos.air_bladder, 2h/4c) | textures/attachables/pelagos_air_bladder.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person
+  Spawn / Origen   : Crafteable (recipesCatalog.ts / BP recipes)
+  IA / Interaccion : Ascenso vertical de emergencia o +15 s O2 (oxygen.ts:144)
+  Estadisticas     : Reutilizable en superficie (BP dur=-, dmg=-, slot=mano)
+  Loot / Drop      : Crafteable; conservado al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:pathfinder
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_pathfinder.geo.json (geometry.pelagos.pathfinder, 2h/8c) | textures/attachables/pelagos_pathfinder.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person
+  Spawn / Origen   : Crafteable (recipesCatalog.ts / BP recipes)
+  IA / Interaccion : Despliega hasta 20 discos holográficos pelagos:pathfinder_disc (toolsDirect.ts)
+  Estadisticas     : Durabilidad 100 (recargable) (BP dur=120, dmg=-, slot=mano)
+  Loot / Drop      : Crafteable; conservado al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:pda
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_pda.geo.json (geometry.pelagos.pda, 2h/4c) | textures/attachables/pelagos_pda.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person, animation.pelagos.pda.idle
+  Spawn / Origen   : Crafteable (recipesCatalog.ts / BP recipes)
+  IA / Interaccion : Abre PDA completo (escaneos, balizas, radio, modo, Kharaa, vitales, recetas; pda.ts)
+  Estadisticas     : Sin desgaste (BP dur=-, dmg=-, slot=mano)
+  Loot / Drop      : Equipo inicial; conservado al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:flare
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_flare_tool.geo.json (geometry.pelagos.flare_tool, 2h/5c) | textures/attachables/pelagos_flare_tool.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person, animation.pelagos.flare.burn
+  Spawn / Origen   : Crafteable (recipesCatalog.ts / BP recipes)
+  IA / Interaccion : Colocable como bloque luminoso (luz 15) o lanzable agachado 180 s (flare.ts + supportTools.ts)
+  Estadisticas     : Consumible (luz 15) (BP dur=-, dmg=-, slot=mano)
+  Loot / Drop      : Crafteable x3 + 2x Lifepod 5 + Supply Crates
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:grav_trap
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_grav_trap.geo.json (geometry.pelagos.grav_trap, 4h/7c) | textures/attachables/pelagos_grav_trap.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person, animation.pelagos.grav_trap.idle
+  Spawn / Origen   : Crafteable (recipesCatalog.ts / BP recipes)
+  IA / Interaccion : Despliega pelagos:grav_trap_node (0 E/s, radio 14 m) y recuperable (toolsDirect.ts)
+  Estadisticas     : 0 E/s (BP dur=-, dmg=-, slot=mano)
+  Loot / Drop      : Crafteable; recuperable
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:creature_decoy
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_creature_decoy_node.geo.json (geometry.pelagos.creature_decoy_node, 2h/8c) | textures/attachables/pelagos_creature_decoy.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person, animation.pelagos.creature_decoy.pulse
+  Spawn / Origen   : Crafteable (recipesCatalog.ts / BP recipes)
+  IA / Interaccion : Despliega pelagos:creature_decoy_node 45 s (prioridad máxima Leviatanes; supportTools.ts)
+  Estadisticas     : Duración 45 s (BP dur=-, dmg=-, slot=mano)
+  Loot / Drop      : Crafteable; consumible
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:beacon
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_beacon_node.geo.json (geometry.pelagos.beacon_node, 2h/7c) | textures/attachables/pelagos_beacon.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person
+  Spawn / Origen   : Crafteable (recipesCatalog.ts / BP recipes)
+  IA / Interaccion : Despliega baliza 3D nombrable pelagos:beacon_node visible en HUD (beacons.ts; ahora con attachable 3D)
+  Estadisticas     : Desplegable y recuperable (BP dur=-, dmg=-, slot=mano)
+  Loot / Drop      : Crafteable (recipesCatalog.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:oxygen_tank_mk1
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_oxygen_tank_mk1.geo.json (geometry.pelagos.o2_tank_mk1, 9h/33c) | textures/models/armor/pelagos_oxygen_tank_mk1.png
+  Animaciones      : (armadura vanilla)
+  Spawn / Origen   : Crafteable (recipesCatalog.ts / BP recipes)
+  IA / Interaccion : Pecho: +30 s O2 (75 s total), HUD 10 mini-tanques, -0.30 m/s
+  Estadisticas     : Slot pecho | +30 s O2 (BP dur=-, dmg=-, slot=slot.armor.chest)
+  Loot / Drop      : Crafteable; conservado al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:o2_tank_high_capacity
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_oxygen_tank_mk1.geo.json (geometry.pelagos.o2_tank_mk1, 9h/33c) | textures/models/armor/pelagos_oxygen_tank_mk1.png
+  Animaciones      : (armadura vanilla)
+  Spawn / Origen   : Crafteable (recipesCatalog.ts / BP recipes)
+  IA / Interaccion : Pecho 3D: +90 s O2 (135 s total), -0.35 m/s
+  Estadisticas     : Slot pecho | +90 s O2 (BP dur=-, dmg=-, slot=slot.armor.chest)
+  Loot / Drop      : Crafteable; conservado al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:o2_tank_lightweight
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_oxygen_tank_mk1.geo.json (geometry.pelagos.o2_tank_mk1, 9h/33c) | textures/models/armor/pelagos_oxygen_tank_mk1.png
+  Animaciones      : (armadura vanilla)
+  Spawn / Origen   : Crafteable (recipesCatalog.ts / BP recipes)
+  IA / Interaccion : Pecho 3D: +90 s O2 (135 s total), -0.10 m/s
+  Estadisticas     : Slot pecho | +90 s O2 (BP dur=-, dmg=-, slot=slot.armor.chest)
+  Loot / Drop      : Crafteable [Mod]; conservado al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:o2_tank_ultra
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_oxygen_tank_mk1.geo.json (geometry.pelagos.o2_tank_mk1, 9h/33c) | textures/models/armor/pelagos_oxygen_tank_mk1.png
+  Animaciones      : (armadura vanilla)
+  Spawn / Origen   : Crafteable (recipesCatalog.ts / BP recipes)
+  IA / Interaccion : Pecho 3D: +180 s O2 (225 s tope), -0.50 m/s
+  Estadisticas     : Slot pecho | +180 s O2 (BP dur=-, dmg=-, slot=slot.armor.chest)
+  Loot / Drop      : Crafteable [Mod]; conservado al morir
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:light_stick
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_light_stick.geo.json (geometry.pelagos.light_stick, 2h/6c) | packs/resource_pack/textures/blocks/pelagos_light_stick.png
+  Animaciones      : ninguna (bloque 3D renderizado en mano y mundo)
+  Spawn / Origen   : Crafteable (Fabricador + recipes/light_stick.json)
+  IA / Interaccion : Vara de Luz submarina autónoma (luz 15, waterloggable, 0 energía de base) registrada como fuente de luz radio 16 m en PelagosBridge (src/systems/worldProps.ts)
+  Estadisticas     : Luz=15 | mine=0.4s | 0 E/s
+  Loot / Drop      : Bloque recuperable al picar
+  Huecos detectados: Ninguno
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:fins_basic
+  Modelo / Textura : (sin modelo 3D — solo icono 2D) | item_texture (pelagos:fins_basic)
+  Animaciones      : ninguna
+  Spawn / Origen   : Crafteable (recipesCatalog.ts)
+  IA / Interaccion : Aletas +1.40 m/s (gear.ts:155, hydrodynamics.ts); slot pies sin modelo 3D wearable
+  Estadisticas     : Slot=slot.armor.feet | dur=-
+  Loot / Drop      : Crafteable / conservado al morir según gear.ts
+  Huecos detectados: Falta modelo 3D attachable/wearable
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:fins_ultraglide
+  Modelo / Textura : (sin modelo 3D — solo icono 2D) | item_texture (pelagos:fins_ultraglide)
+  Animaciones      : ninguna
+  Spawn / Origen   : Crafteable (recipesCatalog.ts)
+  IA / Interaccion : Aletas +2.40 m/s (gear.ts:164, hydrodynamics.ts); slot pies sin modelo 3D wearable
+  Estadisticas     : Slot=slot.armor.feet | dur=-
+  Loot / Drop      : Crafteable / conservado al morir según gear.ts
+  Huecos detectados: Falta modelo 3D attachable/wearable
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:fins_swim_charge
+  Modelo / Textura : (sin modelo 3D — solo icono 2D) | item_texture (pelagos:fins_swim_charge)
+  Animaciones      : ninguna
+  Spawn / Origen   : Crafteable (recipesCatalog.ts)
+  IA / Interaccion : Aletas recargan herramienta en mano a >=2.0 m/s (gear.ts:173); sin modelo 3D wearable
+  Estadisticas     : Slot=slot.armor.feet | dur=-
+  Loot / Drop      : Crafteable / conservado al morir según gear.ts
+  Huecos detectados: Falta modelo 3D attachable/wearable
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:rebreather
+  Modelo / Textura : (sin modelo 3D — solo icono 2D) | item_texture (pelagos:rebreather)
+  Animaciones      : ninguna
+  Spawn / Origen   : Crafteable (recipesCatalog.ts)
+  IA / Interaccion : Anula penalización de O2 por profundidad >100 m (gear.ts:67, oxygen.ts); sin modelo 3D wearable
+  Estadisticas     : Slot=slot.armor.head | dur=-
+  Loot / Drop      : Crafteable / conservado al morir según gear.ts
+  Huecos detectados: Falta modelo 3D attachable/wearable
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:radiation_helmet
+  Modelo / Textura : (sin modelo 3D — solo icono 2D) | item_texture (pelagos:radiation_helmet)
+  Animaciones      : ninguna
+  Spawn / Origen   : Crafteable (recipesCatalog.ts)
+  IA / Interaccion : Protección radiación Aurora (casco, gear.ts:68, hazards.ts); sin modelo 3D wearable
+  Estadisticas     : Slot=slot.armor.head | dur=-
+  Loot / Drop      : Crafteable / conservado al morir según gear.ts
+  Huecos detectados: Falta modelo 3D attachable/wearable
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:radiation_suit
+  Modelo / Textura : (sin modelo 3D — solo icono 2D) | item_texture (pelagos:radiation_suit)
+  Animaciones      : ninguna
+  Spawn / Origen   : Crafteable (recipesCatalog.ts)
+  IA / Interaccion : Protección radiación Aurora (peto, gear.ts:69, hazards.ts); sin modelo 3D wearable
+  Estadisticas     : Slot=slot.armor.legs | dur=-
+  Loot / Drop      : Crafteable / conservado al morir según gear.ts
+  Huecos detectados: Falta modelo 3D attachable/wearable
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:radiation_gloves
+  Modelo / Textura : (sin modelo 3D — solo icono 2D) | item_texture (pelagos:radiation_gloves)
+  Animaciones      : ninguna
+  Spawn / Origen   : Crafteable (recipesCatalog.ts)
+  IA / Interaccion : Protección radiación Aurora (guantes, gear.ts:70, hazards.ts); sin modelo 3D wearable
+  Estadisticas     : Slot=mano/inventario | dur=-
+  Loot / Drop      : Crafteable / conservado al morir según gear.ts
+  Huecos detectados: Falta modelo 3D attachable/wearable
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:reinforced_dive_suit
+  Modelo / Textura : (sin modelo 3D — solo icono 2D) | item_texture (pelagos:reinforced_dive_suit)
+  Animaciones      : ninguna
+  Spawn / Origen   : Crafteable (recipesCatalog.ts)
+  IA / Interaccion : Bloquea 100% espinas Planta Tigre + protege calor hasta 70 °C (gear.ts:71); sin modelo 3D wearable
+  Estadisticas     : Slot=slot.armor.legs | dur=-
+  Loot / Drop      : Crafteable / conservado al morir según gear.ts
+  Huecos detectados: Falta modelo 3D attachable/wearable
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:stillsuit
+  Modelo / Textura : (sin modelo 3D — solo icono 2D) | item_texture (pelagos:stillsuit)
+  Animaciones      : ninguna
+  Spawn / Origen   : Crafteable (recipesCatalog.ts)
+  IA / Interaccion : Genera 1 Agua Recuperada c/600 s (~2/día, gear.ts:72, supportTools.ts:50); sin modelo 3D wearable
+  Estadisticas     : Slot=slot.armor.legs | dur=-
+  Loot / Drop      : Crafteable / conservado al morir según gear.ts
+  Huecos detectados: Falta modelo 3D attachable/wearable
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:compass
+  Modelo / Textura : (sin modelo 3D — solo icono 2D) | item_texture (pelagos:compass)
+  Animaciones      : ninguna
+  Spawn / Origen   : Crafteable (recipesCatalog.ts)
+  IA / Interaccion : Habilita brújula cardinal en HUD (gear.ts:73, main.ts:132); sin attachable 3D
+  Estadisticas     : Slot=mano/inventario | dur=-
+  Loot / Drop      : Crafteable / conservado al morir según gear.ts
+  Huecos detectados: Falta modelo 3D attachable/wearable
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:first_aid_kit
+  Modelo / Textura : (sin modelo 3D — solo icono 2D) | item_texture (pelagos:first_aid_kit)
+  Animaciones      : ninguna
+  Spawn / Origen   : Crafteable (recipesCatalog.ts)
+  IA / Interaccion : Cura +50 HP instantáneo (supportTools.ts:48,151); sin attachable 3D
+  Estadisticas     : Slot=mano/inventario | dur=-
+  Loot / Drop      : Crafteable / conservado al morir según gear.ts
+  Huecos detectados: Falta modelo 3D attachable/wearable
+
+================================================================================
+4. DESPLEGABLES, DRONES Y TUBERIAS (11 elementos)
+================================================================================
+[CONECTADO_COMPLETO] pelagos:camera_drone
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_camera_drone.geo.json (geometry.pelagos.camera_drone, 3h/10c) | textures/entity/pelagos_camera_drone.png
+  Animaciones      : animation.pelagos.camera_drone.idle, animation.pelagos.camera_drone.swim
+  Spawn / Origen   : Spawneado automáticamente (2 drones/Sala) por ScannerRoomSystem
+  IA / Interaccion : Pilotable con camera.setCamera hasta 300-500 m; salida segura al daño/muerte
+  Estadisticas     : HP=40 | 2 drones por Sala de Escáner
+  Loot / Drop      : Sin loot al destruirse
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:beacon_node
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_beacon_node.geo.json (geometry.pelagos.beacon_node, 2h/7c) | packs/resource_pack/textures/blocks/pelagos_beacon_node.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Colocable / desplegable por jugador
+  IA / Interaccion : Baliza 3D desplegable (Tanda 7) nombrable y visible en HUD con distancia (src/systems/beacons.ts:25)
+  Estadisticas     : Luz 7 | recuperable | mine=2s | luz=10
+  Loot / Drop      : Devuelve pelagos:beacon
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:grav_trap_node
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_grav_trap_node.geo.json (geometry.pelagos.grav_trap_node, 1h/7c) | packs/resource_pack/textures/blocks/pelagos_grav_trap_node.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Colocable / desplegable por jugador
+  IA / Interaccion : Atrae ítems y peces en radio 14 m; 0 E/s; interactuar devuelve pelagos:grav_trap (toolsDirect.ts)
+  Estadisticas     : 0 E/s | radio 14 m | mine=0.4s | luz=8
+  Loot / Drop      : Devuelve pelagos:grav_trap
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:pathfinder_disc
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_pathfinder_disc.geo.json (geometry.pelagos.pathfinder_disc, 2h/6c) | packs/resource_pack/textures/blocks/pelagos_pathfinder_disc.png
+  Animaciones      : animation.pelagos.pathfinder_disc.float
+  Spawn / Origen   : Colocable / desplegable por jugador
+  IA / Interaccion : Cadena de hasta 20 discos holográficos direccionales (toolsDirect.ts)
+  Estadisticas     : Luz 11 | hasta 20 discos | mine=0.2s | luz=11
+  Loot / Drop      : Reemplazable con pelagos:pathfinder
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:creature_decoy_node
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_creature_decoy_node.geo.json (geometry.pelagos.creature_decoy_node, 2h/8c) | packs/resource_pack/textures/blocks/pelagos_creature_decoy_node.png
+  Animaciones      : animation.pelagos.creature_decoy.pulse
+  Spawn / Origen   : Colocable / desplegable por jugador
+  IA / Interaccion : Señuelo acústico activo 45 s; prioridad máxima de aggro para Leviatanes
+  Estadisticas     : Luz 10 | duración 45 s | mine=2s | luz=10
+  Loot / Drop      : Consumible tras 45 s
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:floating_air_pump
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_floating_air_pump.geo.json (geometry.pelagos.floating_air_pump, 1h/6c) | packs/resource_pack/textures/blocks/pelagos_floating_air_pump.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Colocable / desplegable por jugador
+  IA / Interaccion : Bomba de aire en superficie que presuriza cadenas de pelagos:pipe (airPipes.ts)
+  Estadisticas     : 30 O2/s en terminal radio 4 m | mine=2s | luz=4
+  Loot / Drop      : Crafteable
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:base_air_pump
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_floating_air_pump.geo.json (geometry.pelagos.floating_air_pump, 1h/6c) | packs/resource_pack/textures/blocks/pelagos_base_air_pump.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Colocable / desplegable por jugador
+  IA / Interaccion : Bomba de aire de base (requiere hábitat con energía vía PelagosBridge)
+  Estadisticas     : 30 O2/s en terminal radio 4 m | mine=2s | luz=4
+  Loot / Drop      : Crafteable
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:pipe
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_pipe.geo.json (geometry.pelagos.pipe, 1h/4c) | packs/resource_pack/textures/blocks/pelagos_pipe.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Colocable / desplegable por jugador
+  IA / Interaccion : Segmento BFS de tubería de aire (enlace <=2.6 bloques); extremo recarga O2
+  Estadisticas     : Enlace <=2.6 m | radio O2 4 m | mine=2s | luz=2
+  Loot / Drop      : Crafteable x5
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:floodlight
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_floodlight.geo.json (geometry.pelagos.floodlight, 1h/14c) | packs/resource_pack/textures/blocks/pelagos_floodlight.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Colocable / desplegable por jugador
+  IA / Interaccion : Reflector submarino ON/OFF; registra fuente de luz en PelagosBridge (furniture.ts)
+  Estadisticas     : Luz 15 | mine=2s | luz=15
+  Loot / Drop      : Interactuable y rompible
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:waterproof_locker
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_waterproof_locker.geo.json (geometry.pelagos.waterproof_locker, 2h/6c) | packs/resource_pack/textures/blocks/pelagos_waterproof_locker.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Colocable / desplegable por jugador
+  IA / Interaccion : Taquilla impermeable flotante desplegable en agua (furniture.ts)
+  Estadisticas     : 16 slots persistentes | mine=2s | luz=3
+  Loot / Drop      : Crafteable
+  Huecos detectados: Ninguno
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:death_cache
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_death_cache.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Caja de muerte (Checkpoint): guarda objetos no conservados (checkpoint.ts:139)
+  Estadisticas     : mine=1s | luz=12 | comps=pelagos:death_cache_behavior
+  Loot / Drop      : loot_tables/pelagos/empty.json
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+================================================================================
+5. ESTACIONES, GENERADORES Y BASES (48 elementos)
+================================================================================
+[CONECTADO_COMPLETO] pelagos:fabricator
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_fabricator.geo.json (geometry.pelagos.fabricator, 2h/9c) | packs/resource_pack/textures/blocks/pelagos_fabricator.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible vía Constructor de Hábitat / recetas / Lifepod 5
+  IA / Interaccion : Estación principal de crafteo 3D (Tanda 7; src/systems/stations.ts:52, lifepod.ts:176)
+  Estadisticas     : Luz 6 | mine 2.0s
+  Loot / Drop      : Construible en base / Lifepod 5
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:modification_station
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_modification_station.geo.json (geometry.pelagos.modification_station, 2h/9c) | packs/resource_pack/textures/blocks/pelagos_modification_station.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible vía Constructor de Hábitat / recetas / Lifepod 5
+  IA / Interaccion : Estación de Modificaciones 3D (Tanda 7; mejoras avanzadas [Mod]; stations.ts:54)
+  Estadisticas     : Luz 6 | mine 2.0s
+  Loot / Drop      : Construible en base
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:radio_console
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_radio_console.geo.json (geometry.pelagos.radio_console, 2h/6c) | packs/resource_pack/textures/blocks/pelagos_radio_console.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible vía Constructor de Hábitat / recetas / Lifepod 5
+  IA / Interaccion : Consola de Radio 3D (Tanda 7; mensajes historia y balizas; radio.ts:21)
+  Estadisticas     : Luz 5 | mine 2.0s
+  Loot / Drop      : Lifepod 5 / construible
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:medkit_fabricator
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_medkit_fabricator.geo.json (geometry.pelagos.medkit_fabricator, 2h/5c) | packs/resource_pack/textures/blocks/pelagos_medkit_fabricator.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible vía Constructor de Hábitat / recetas / Lifepod 5
+  IA / Interaccion : Fabricador de Botiquines 3D (Tanda 7; 1 botiquín c/10-30 min; lifepod.ts:27)
+  Estadisticas     : Luz 5 | mine 2.0s
+  Loot / Drop      : Lifepod 5 / construible
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:solar_panel
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_solar_panel.geo.json (geometry.pelagos.solar_panel, 2h/6c) | packs/resource_pack/textures/blocks/pelagos_solar_panel.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible vía Constructor de Hábitat / recetas / Lifepod 5
+  IA / Interaccion : Panel Solar 3D (Tanda 7; 75 E, 0-200 m, curva 15.3->3 EPM x ciclo solar; generators.ts:32)
+  Estadisticas     : 75 E | 0-200 m
+  Loot / Drop      : Construible exterior
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:thermal_plant
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_thermal_plant.geo.json (geometry.pelagos.thermal_plant, 2h/12c) | packs/resource_pack/textures/blocks/pelagos_thermal_plant.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible vía Constructor de Hábitat / recetas / Lifepod 5
+  IA / Interaccion : Planta Térmica 3D (Tanda 7; 250 E, min 25 °C, EPM=(°C*1.32)-33 tope 99; generators.ts:33)
+  Estadisticas     : 250 E | Luz 7
+  Loot / Drop      : Construible cerca de fumarolas
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:bioreactor
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_bioreactor.geo.json (geometry.pelagos.bioreactor, 3h/14c) | packs/resource_pack/textures/blocks/pelagos_bioreactor.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible vía Constructor de Hábitat / recetas / Lifepod 5
+  IA / Interaccion : Biorreactor 3D translúcido (Tanda 7; 500 E / 50 EPM / 16 slots 4x4; generators.ts:34)
+  Estadisticas     : 500 E | 50 EPM | blend
+  Loot / Drop      : Construible en base
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:nuclear_reactor
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_nuclear_reactor.geo.json (geometry.pelagos.nuclear_reactor, 3h/16c) | packs/resource_pack/textures/blocks/pelagos_nuclear_reactor.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible vía Constructor de Hábitat / recetas / Lifepod 5
+  IA / Interaccion : Reactor Nuclear 3D translúcido (Tanda 7; 2500 E / 250 EPM / 4 barras x 20,000 E; generators.ts:35)
+  Estadisticas     : 2500 E | 250 EPM | blend
+  Loot / Drop      : Construible en base
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:water_filtration_machine
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_water_filtration_machine.geo.json (geometry.pelagos.water_filtration_machine, 3h/8c) | packs/resource_pack/textures/blocks/pelagos_water_filtration_machine.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible vía Constructor de Hábitat / recetas / Lifepod 5
+  IA / Interaccion : Filtradora de Agua 3D translúcida (Tanda 7; -1.0 int, 51 EPM, Agua Grande y Sal; generators.ts:37)
+  Estadisticas     : -1.0 int | 51 EPM | blend
+  Loot / Drop      : Desconstrucción 100%
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:bulkhead
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_bulkhead.geo.json (geometry.pelagos.bulkhead, 3h/12c) | packs/resource_pack/textures/blocks/pelagos_bulkhead.png
+  Animaciones      : animation.pelagos.bulkhead.open
+  Spawn / Origen   : Construible vía Constructor de Hábitat / recetas / Lifepod 5
+  IA / Interaccion : Mamparo Estanco (+3.0 integridad, particiona compartimentos contra inundación; baseGraph.ts:47)
+  Estadisticas     : +3.0 integridad | mine 2.5s
+  Loot / Drop      : Desconstrucción 100%
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:base_hatch
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_base_hatch.geo.json (geometry.pelagos.base_hatch, 4h/11c) | packs/resource_pack/textures/blocks/pelagos_base_hatch.png
+  Animaciones      : animation.pelagos.base_hatch.open
+  Spawn / Origen   : Construible vía Constructor de Hábitat / recetas / Lifepod 5
+  IA / Interaccion : Escotilla de Base (-1.0 integridad; acceso estanco del grafo; basePieces.ts:211)
+  Estadisticas     : -1.0 integridad | mine 2.5s
+  Loot / Drop      : Desconstrucción 100%
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:reinforcement
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_reinforcement.geo.json (geometry.pelagos.reinforcement, 1h/8c) | packs/resource_pack/textures/blocks/pelagos_reinforcement.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible vía Constructor de Hábitat / recetas / Lifepod 5
+  IA / Interaccion : Refuerzo de Casco (+7.0 integridad; bloquea desconstruir padre; basePieces.ts:34)
+  Estadisticas     : +7.0 integridad | mine 2.5s
+  Loot / Drop      : Desconstrucción 100%
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:power_transmitter
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_power_transmitter.geo.json (geometry.pelagos.power_transmitter, 2h/8c) | packs/resource_pack/textures/blocks/pelagos_power_transmitter.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible vía Constructor de Hábitat / recetas / Lifepod 5
+  IA / Interaccion : Transmisor de Energía en red FIFO hacia base (powerGridGraph.ts:18)
+  Estadisticas     : Conecta generadores remotos -> base
+  Loot / Drop      : Crafteable
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:nuclear_waste_disposal
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_nuclear_waste_disposal.geo.json (geometry.pelagos.nuclear_waste_disposal, 2h/7c) | packs/resource_pack/textures/blocks/pelagos_nuclear_waste_disposal.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible vía Constructor de Hábitat / recetas / Lifepod 5
+  IA / Interaccion : Triturador de barras nucleares gastadas (generators.ts:36)
+  Estadisticas     : Elimina residuos nucleares
+  Loot / Drop      : Crafteable / rompible
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:acu_core
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_acu_core.geo.json (geometry.pelagos.acu_core, 3h/13c) | packs/resource_pack/textures/blocks/pelagos_acu_core.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible vía Constructor de Hábitat / recetas / Lifepod 5
+  IA / Interaccion : Unidad de Contención Alienígena 3D: incuba 16 huevos (1/2/3 d), cría y libera fauna dócil pelagos_tamed (acu.ts)
+  Estadisticas     : Cap 10/20 | luz 9
+  Loot / Drop      : Liberación oceánica dócil o traslado seguro
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:scanner_room
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_scanner_room.geo.json (geometry.pelagos.scanner_room, 3h/13c) | packs/resource_pack/textures/blocks/pelagos_scanner_room.png
+  Animaciones      : animation.pelagos.scanner_room_console.idle
+  Spawn / Origen   : Construible vía Constructor de Hábitat / recetas / Lifepod 5
+  IA / Interaccion : Sala de Escáner 3D: barrido 300-500 m, 4 módulos, Chip HUD y 2 Drones pilotables (scannerRoom.ts)
+  Estadisticas     : -1.0 int | 2 E/barrido | 2 drones
+  Loot / Drop      : Desconstrucción 100%
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:observatory
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_observatory.geo.json (geometry.pelagos.observatory_block, 3h/23c) | packs/resource_pack/textures/blocks/pelagos_observatory.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible vía Constructor de Hábitat / recetas / Lifepod 5
+  IA / Interaccion : Observatorio panorámico 3D translúcido (-3.0 integridad; basePieces.ts:200)
+  Estadisticas     : -3.0 integridad | blend | luz 3
+  Loot / Drop      : Desconstrucción 100%
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:neptune_platform
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_neptune_platform.geo.json (geometry.pelagos.neptune_platform, 2h/17c) | packs/resource_pack/textures/blocks/pelagos_neptune_platform.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible vía Constructor de Hábitat / recetas / Lifepod 5
+  IA / Interaccion : Plataforma Cohete Neptuno 3D: construye las 5 etapas instanciando pelagos:neptune_escape_rocket en 3D y ejecuta lanzamiento (endgame.ts)
+  Estadisticas     : 5 etapas secuenciales | luz 6
+  Loot / Drop      : Controla entidad 3D Cohete Neptuno
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:lifepod_5
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_lifepod_5.geo.json (geometry.pelagos.lifepod_5, 3h/19c) | textures/entity/pelagos_lifepod_5.png
+  Animaciones      : animation.pelagos.lifepod_5.float
+  Spawn / Origen   : Instanciada y sincronizada automáticamente por LifepodSystem.spawnLifepod5 / ensureVisualEntity (src/systems/lifepod.ts:265)
+  IA / Interaccion : Entidad visual 3D anclada (sin gravedad, invulnerable, sin colisión bloqueante) flotando sobre el interior jugable de Lifepod 5 (Fabricador, Botiquines, Radio, Taquilla)
+  Estadisticas     : HP=1000 (invulnerable) | animación float activa
+  Loot / Drop      : Entidad visual de estructura (no dropea ítems)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:neptune_escape_rocket
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_neptune_escape_rocket.geo.json (geometry.pelagos.neptune_escape_rocket, 6h/29c) | textures/entity/pelagos_neptune_escape_rocket.png
+  Animaciones      : animation.pelagos.neptune_escape_rocket.stage_gantry, animation.pelagos.neptune_escape_rocket.stage_boosters, animation.pelagos.neptune_escape_rocket.stage_fuel, animation.pelagos.neptune_escape_rocket.stage_complete
+  Spawn / Origen   : Instanciada sobre pelagos:neptune_platform por EndgameSystem.syncNeptuneRocketEntity al construir etapas 1..5 (src/systems/endgame.ts:310)
+  IA / Interaccion : Entidad visual 3D por etapas mediante eventos pelagos:stage_1..4 (Gantry -> Boosters -> Combustible -> Completo) + secuencia animada de despegue a órbita
+  Estadisticas     : HP=1000 (invulnerable) | 4 variantes 3D sincronizadas con 5 etapas
+  Loot / Drop      : Entidad visual de estructura (no dropea ítems)
+  Huecos detectados: Ninguno
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:airlock_hatch
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_airlock_hatch.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Escotilla legado de BaseBuilderSystem (textura custom 32x32)
+  Estadisticas     : mine=4s | luz=5 | comps=pelagos:airlock_hatch_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:aurora_fire
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_aurora_fire.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Fuego de la Aurora apagable con extintor (supportTools.ts:42)
+  Estadisticas     : mine=2s | luz=14 | comps=ninguno
+  Loot / Drop      : loot_tables/pelagos/empty.json
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:aurora_leak
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_aurora_leak.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Fuga de radiación del reactor Aurora reparable con repair_tool (worldEvents.ts:30)
+  Estadisticas     : mine=3s | luz=7 | comps=pelagos:aurora_leak_behavior
+  Loot / Drop      : loot_tables/pelagos/empty.json
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:base_window
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_base_window.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Módulo estructural del grafo de bases (basePieces.ts + baseGraph.ts; comp=pelagos:base_piece_behavior)
+  Estadisticas     : mine=2.5s | luz=0 | comps=pelagos:base_piece_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:compartment_i
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_compartment_i.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Módulo estructural del grafo de bases (basePieces.ts + baseGraph.ts; comp=pelagos:base_piece_behavior)
+  Estadisticas     : mine=2.5s | luz=0 | comps=pelagos:base_piece_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:compartment_l
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_compartment_l.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Módulo estructural del grafo de bases (basePieces.ts + baseGraph.ts; comp=pelagos:base_piece_behavior)
+  Estadisticas     : mine=2.5s | luz=0 | comps=pelagos:base_piece_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:compartment_t
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_compartment_t.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Módulo estructural del grafo de bases (basePieces.ts + baseGraph.ts; comp=pelagos:base_piece_behavior)
+  Estadisticas     : mine=2.5s | luz=0 | comps=pelagos:base_piece_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:compartment_x
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_compartment_x.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Módulo estructural del grafo de bases (basePieces.ts + baseGraph.ts; comp=pelagos:base_piece_behavior)
+  Estadisticas     : mine=2.5s | luz=0 | comps=pelagos:base_piece_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:cyclops_dock_console
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_cyclops_dock_console.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Módulo estructural del grafo de bases (basePieces.ts + baseGraph.ts; comp=pelagos:cyclops_dock_behavior)
+  Estadisticas     : mine=nulls | luz=6 | comps=pelagos:cyclops_dock_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:cyclops_engine_console
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_cyclops_engine_console.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Módulo estructural del grafo de bases (basePieces.ts + baseGraph.ts; comp=pelagos:cyclops_engine_behavior)
+  Estadisticas     : mine=nulls | luz=6 | comps=pelagos:cyclops_engine_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:cyclops_hatch
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_cyclops_hatch.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Módulo estructural del grafo de bases (basePieces.ts + baseGraph.ts; comp=pelagos:cyclops_hatch_behavior)
+  Estadisticas     : mine=nulls | luz=4 | comps=pelagos:cyclops_hatch_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:cyclops_helm
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_cyclops_helm.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Módulo estructural del grafo de bases (basePieces.ts + baseGraph.ts; comp=pelagos:cyclops_helm_behavior)
+  Estadisticas     : mine=nulls | luz=7 | comps=pelagos:cyclops_helm_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:cyclops_panel
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_cyclops_panel.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Módulo estructural del grafo de bases (basePieces.ts + baseGraph.ts; comp=pelagos:cyclops_panel_behavior)
+  Estadisticas     : mine=nulls | luz=6 | comps=pelagos:cyclops_panel_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:foundation
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_foundation.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Módulo estructural del grafo de bases (basePieces.ts + baseGraph.ts; comp=pelagos:base_piece_behavior)
+  Estadisticas     : mine=2.5s | luz=0 | comps=pelagos:base_piece_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:glass_compartment_i
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_glass_compartment_i.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Módulo estructural del grafo de bases (basePieces.ts + baseGraph.ts; comp=pelagos:base_piece_behavior)
+  Estadisticas     : mine=2.5s | luz=0 | comps=pelagos:base_piece_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:glass_compartment_l
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_glass_compartment_l.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Módulo estructural del grafo de bases (basePieces.ts + baseGraph.ts; comp=pelagos:base_piece_behavior)
+  Estadisticas     : mine=2.5s | luz=0 | comps=pelagos:base_piece_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:hull_breach
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_hull_breach.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Brecha de casco reparable con pelagos:repair_tool (baseGraph.ts:32)
+  Estadisticas     : mine=2.5s | luz=5 | comps=pelagos:hull_breach_behavior
+  Loot / Drop      : loot_tables/pelagos/empty.json
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:keypad_door
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_keypad_door.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Puerta con código numérico Aurora (worldEvents.ts:28)
+  Estadisticas     : mine=6s | luz=4 | comps=pelagos:keypad_door_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:large_room
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_large_room.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Módulo estructural del grafo de bases (basePieces.ts + baseGraph.ts; comp=pelagos:base_piece_behavior)
+  Estadisticas     : mine=2.5s | luz=5 | comps=pelagos:base_piece_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:large_room_glass_dome
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_large_room_glass_dome.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Módulo estructural del grafo de bases (basePieces.ts + baseGraph.ts; comp=pelagos:base_piece_behavior)
+  Estadisticas     : mine=2.5s | luz=0 | comps=pelagos:base_piece_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:lifepod_locker
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_lifepod_locker.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Taquilla inicial interior de Lifepod 5 (lifepod.ts:29)
+  Estadisticas     : mine=2s | luz=2 | comps=pelagos:lifepod_locker_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:moonpool
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_moonpool.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Módulo estructural del grafo de bases (basePieces.ts + baseGraph.ts; comp=pelagos:base_piece_behavior)
+  Estadisticas     : mine=2.5s | luz=6 | comps=pelagos:base_piece_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:multipurpose_glass_dome
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_multipurpose_glass_dome.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Módulo estructural del grafo de bases (basePieces.ts + baseGraph.ts; comp=pelagos:base_piece_behavior)
+  Estadisticas     : mine=2.5s | luz=0 | comps=pelagos:base_piece_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:multipurpose_room
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_multipurpose_room.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Módulo estructural del grafo de bases (basePieces.ts + baseGraph.ts; comp=pelagos:base_piece_behavior)
+  Estadisticas     : mine=2.5s | luz=4 | comps=pelagos:base_piece_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:partition
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_partition.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Módulo estructural del grafo de bases (basePieces.ts + baseGraph.ts; comp=pelagos:base_piece_behavior)
+  Estadisticas     : mine=2.5s | luz=0 | comps=pelagos:base_piece_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:partition_door
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_partition_door.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Módulo estructural del grafo de bases (basePieces.ts + baseGraph.ts; comp=pelagos:base_piece_behavior)
+  Estadisticas     : mine=2.5s | luz=0 | comps=pelagos:base_piece_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:sealed_door
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_sealed_door.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Puerta sellada cortable con laser_cutter en 10 pasos (supportTools.ts:41)
+  Estadisticas     : mine=10s | luz=2 | comps=ninguno
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:vertical_connector
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_vertical_connector.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Módulo estructural del grafo de bases (basePieces.ts + baseGraph.ts; comp=pelagos:base_piece_behavior)
+  Estadisticas     : mine=2.5s | luz=0 | comps=pelagos:base_piece_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+================================================================================
+6. MINERALES, CAJAS Y TECNOLOGIA PRECURSOR (33 elementos)
+================================================================================
+[CONECTADO_COMPLETO] pelagos:limestone_outcrop
+  Modelo / Textura : packs/resource_pack/models/blocks/limestone_outcrop.geo.json (geometry.pelagos.limestone_outcrop, 1h/6c) | packs/resource_pack/textures/blocks/limestone_outcrop.png
+  Animaciones      : ninguna
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Safe Shallows (0-80 m), Kelp Forest (0-160 m)
+  IA / Interaccion : Afloramiento de Caliza: Shuffle-Bag 50% Titanio / 50% Cobre (outcrop.ts)
+  Estadisticas     : Bolsa 2 | interactuar o picar
+  Loot / Drop      : pelagos:titanium / minecraft:raw_copper
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:sandstone_outcrop
+  Modelo / Textura : packs/resource_pack/models/blocks/sandstone_outcrop.geo.json (geometry.pelagos.sandstone_outcrop, 1h/6c) | packs/resource_pack/textures/blocks/sandstone_outcrop.png
+  Animaciones      : ninguna
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Safe Shallows (0-80 m), Kelp Forest (0-160 m), Grassy Plateaus (50-170 m), Crash Zone (0-370 m), Crag Field (125-460 m)
+  IA / Interaccion : Afloramiento de Arenisca: Shuffle-Bag 37.5% Plomo / 37.5% Plata / 25% Oro
+  Estadisticas     : Bolsa 8 anidada | interactuar o picar
+  Loot / Drop      : pelagos:lead / pelagos:silver / minecraft:raw_gold
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:shale_outcrop
+  Modelo / Textura : packs/resource_pack/models/blocks/shale_outcrop.geo.json (geometry.pelagos.shale_outcrop, 1h/6c) | packs/resource_pack/textures/blocks/shale_outcrop.png
+  Animaciones      : ninguna
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Mushroom Forest (75-250 m), Mountains (0-500 m), Mountain Island (0-30 m), Grand Reef (150-480 m), Sea Treader's Path (170-360 m), Jellyshroom Cave (180-300 m)
+  IA / Interaccion : Afloramiento de Esquisto: Shuffle-Bag 30% Oro / 38.5% Diamante / 31.5% Litio + generado por Sea Treader
+  Estadisticas     : Bolsa 200 | interactuar o picar
+  Loot / Drop      : minecraft:raw_gold / minecraft:diamond / pelagos:lithium
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:large_deposit_kyanite
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_large_resource_deposit.geo.json (geometry.pelagos.large_resource_deposit, 1h/9c) | packs/resource_pack/textures/blocks/pelagos_large_deposit_kyanite.png
+  Animaciones      : ninguna
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Inactive Lava Zone (900-1380 m), Active Lava Zone (1300-1613 m)
+  IA / Interaccion : Gran Depósito de Cianita: taladrable de forma exclusiva por Traje P.R.A.W.N. con Brazo Taladro (11 chunks, 25% doble gota; outcrop.ts:145 + vehicles.ts)
+  Estadisticas     : 11-22 Cianita | Lava Zones
+  Loot / Drop      : pelagos:kyanite (al almacenamiento P.R.A.W.N.)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:data_box
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_data_box.geo.json (geometry.pelagos.data_box, 2h/9c) | packs/resource_pack/textures/blocks/pelagos_data_box.png
+  Animaciones      : animation.pelagos.data_box.open
+  Spawn / Origen   : WorldSpawnerSystem (10% chunk, 25% Caja de Datos)
+  IA / Interaccion : Caja de Datos 3D: desbloquea plano completo al instante (duplicado -> +2 Titanio; progression.ts)
+  Estadisticas     : WorldSpawnerSystem (10% chunk, 25% Caja de Datos)
+  Loot / Drop      : Plano completo o 2x pelagos:titanium
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:supply_crate
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_supply_crate.geo.json (geometry.pelagos.supply_crate, 1h/11c) | packs/resource_pack/textures/blocks/pelagos_supply_crate.png
+  Animaciones      : ninguna
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Safe Shallows (0-80 m), Kelp Forest (0-160 m), Grassy Plateaus (50-170 m), Crash Zone (0-370 m)
+  IA / Interaccion : Caja de Suministros Alterra 3D: se abre 1 vez -> 2-3 suministros (agua, batería, bengalas, nutrientes, botiquín; worldProps.ts)
+  Estadisticas     : WorldSpawnerSystem (biomes.ts: Safe Shallows, Kelp, Grassy, Crash Zone)
+  Loot / Drop      : 2-3 suministros Alterra
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:time_capsule
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_time_capsule.geo.json (geometry.pelagos.time_capsule, 2h/7c) | packs/resource_pack/textures/blocks/pelagos_time_capsule.png
+  Animaciones      : ninguna
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Mushroom Forest (75-250 m), Bulb Zone (140-480 m), Dunes (65-400 m), Grand Reef (150-480 m), Deep Grand Reef (425-630 m), Sparse Reef (40-310 m), Sea Treader's Path (170-360 m), Blood Kelp Zone (150-675 m)
+  IA / Interaccion : Cápsula del Tiempo 3D rara: mensaje PDA de superviviente + Batería Iones, Agua Grande y raro (Huevo Cuddlefish/Termocuchillo/Cubo Iones; worldProps.ts)
+  Estadisticas     : WorldSpawnerSystem raro en biomas medios/profundos (biomes.ts)
+  Loot / Drop      : Loot raro + mensaje PDA
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:tablet_pedestal_purple
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_alien_tablet_pedestal.geo.json (geometry.pelagos.alien_tablet_pedestal, 2h/7c) | packs/resource_pack/textures/blocks/pelagos_tablet_pedestal_purple.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Desbloqueo persistente
+  IA / Interaccion : Pedestal Púrpura: consume pelagos:purple_tablet y despeja force_field en radio 10 m
+  Estadisticas     : Desbloqueo persistente
+  Loot / Drop      : Abre barreras de fuerza
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:tablet_pedestal_orange
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_alien_tablet_pedestal.geo.json (geometry.pelagos.alien_tablet_pedestal, 2h/7c) | packs/resource_pack/textures/blocks/pelagos_tablet_pedestal_orange.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Desbloqueo persistente
+  IA / Interaccion : Pedestal Naranja: consume pelagos:orange_tablet y despeja force_field en radio 10 m
+  Estadisticas     : Desbloqueo persistente
+  Loot / Drop      : Abre barreras de fuerza
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:tablet_pedestal_blue
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_alien_tablet_pedestal.geo.json (geometry.pelagos.alien_tablet_pedestal, 2h/7c) | packs/resource_pack/textures/blocks/pelagos_tablet_pedestal_blue.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Desbloqueo persistente
+  IA / Interaccion : Pedestal Azul: consume pelagos:blue_tablet y despeja force_field en radio 10 m
+  Estadisticas     : Desbloqueo persistente
+  Loot / Drop      : Abre barreras de fuerza
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:qep_terminal
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_alien_data_terminal.geo.json (geometry.pelagos.alien_data_terminal, 2h/7c) | packs/resource_pack/textures/blocks/pelagos_qep_terminal.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Luz 9 | mine 8s
+  IA / Interaccion : Terminal de Datos Alienígena / QEP (unificado con geometry.pelagos.alien_data_terminal): desactiva la QEP si Kharaa curado (worldEvents.ts)
+  Estadisticas     : Luz 9 | mine 8s
+  Loot / Drop      : Habilita lanzamiento del Cohete Neptuno
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:alien_arch
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_alien_arch.geo.json (geometry.pelagos.alien_arch_block, 3h/16c) | packs/resource_pack/textures/blocks/pelagos_alien_arch.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Luz 12 | coste 1 pelagos:ion_cube
+  IA / Interaccion : Arco Teletransportador Precursor 3D: activación con 1 Cubo de Iones, portales bidireccionales por pareja (endgame.ts)
+  Estadisticas     : Luz 12 | coste 1 pelagos:ion_cube
+  Loot / Drop      : Teletransporte bidireccional
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:pcf_incubator
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_pcf_incubator.geo.json (geometry.pelagos.pcf_incubator, 2h/29c) | packs/resource_pack/textures/blocks/pelagos_pcf_incubator.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Luz 14 | cura Kharaa
+  IA / Interaccion : Incubadora PCF de Emperador Marino 3D: recibe pelagos:hatching_enzymes y libera pelagos:enzyme_42 infinita (progression.ts)
+  Estadisticas     : Luz 14 | cura Kharaa
+  Loot / Drop      : Entrega pelagos:enzyme_42
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:purple_tablet
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_purple_tablet.geo.json (geometry.pelagos.purple_tablet, 4h/7c) | textures/attachables/pelagos_purple_tablet.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person, animation.pelagos.alien_tablet.idle
+  Spawn / Origen   : Mountain Island + crafteable
+  IA / Interaccion : Abre pelagos:tablet_pedestal_purple; conservada al morir
+  Estadisticas     : Ítem historia conservado al morir
+  Loot / Drop      : Conservado al morir / usado en pedestal o arco
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:orange_tablet
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_orange_tablet.geo.json (geometry.pelagos.orange_tablet, 4h/7c) | textures/attachables/pelagos_orange_tablet.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person, animation.pelagos.alien_tablet.idle
+  Spawn / Origen   : Deep Grand Reef + crafteable
+  IA / Interaccion : Abre pelagos:tablet_pedestal_orange; conservada al morir
+  Estadisticas     : Ítem historia conservado al morir
+  Loot / Drop      : Conservado al morir / usado en pedestal o arco
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:blue_tablet
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_blue_tablet.geo.json (geometry.pelagos.blue_tablet, 4h/7c) | textures/attachables/pelagos_blue_tablet.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person, animation.pelagos.alien_tablet.idle
+  Spawn / Origen   : Crafteable
+  IA / Interaccion : Abre pelagos:tablet_pedestal_blue; conservada al morir
+  Estadisticas     : Ítem historia conservado al morir
+  Loot / Drop      : Conservado al morir / usado en pedestal o arco
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:ion_cube
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_ion_cube.geo.json (geometry.pelagos.ion_cube, 4h/7c) | textures/attachables/pelagos_ion_cube.png
+  Animaciones      : animation.pelagos.tool.hold_first_person, animation.pelagos.tool.hold_third_person, animation.pelagos.ion_cube.pulse
+  Spawn / Origen   : Impresora infinita c/60 s + Cápsulas del Tiempo
+  IA / Interaccion : Activa Arcos Alienígenas y craftea baterías/celdas de iones; conservado al morir
+  Estadisticas     : Ítem historia conservado al morir
+  Loot / Drop      : Conservado al morir / usado en pedestal o arco
+  Huecos detectados: Ninguno
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:acid_brine
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_acid_brine.png
+  Animaciones      : ninguna
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Lost River (452-996 m)
+  IA / Interaccion : Salmuera ácida de Lost River (hazards.ts:26)
+  Estadisticas     : mine=0.5s | luz=4 | comps=ninguno
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:blueprint_fragment
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_blueprint_fragment.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Fragmento genérico escaneable por pelagos:scanner (progression.ts:28)
+  Estadisticas     : mine=1.5s | luz=4 | comps=ninguno
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:force_field
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_force_field.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Barrera de fuerza Precursor despejada por pedestales (progression.ts:34)
+  Estadisticas     : mine=60s | luz=12 | comps=ninguno
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:fragment_acu
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_fragment_acu.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Escaneable / colocable
+  IA / Interaccion : Fragmento escaneable con pelagos:scanner -> desbloquea plano acu
+  Estadisticas     : mine=1.5s | luz=3 | comps=ninguno
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:fragment_bioreactor
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_fragment_bioreactor.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Escaneable / colocable
+  IA / Interaccion : Fragmento escaneable con pelagos:scanner -> desbloquea plano bioreactor
+  Estadisticas     : mine=1.5s | luz=3 | comps=ninguno
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:fragment_cyclops
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_fragment_cyclops.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Escaneable / colocable
+  IA / Interaccion : Fragmento escaneable con pelagos:scanner -> desbloquea plano cyclops
+  Estadisticas     : mine=1.5s | luz=3 | comps=ninguno
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:fragment_grav_trap
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_fragment_grav_trap.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Escaneable / colocable
+  IA / Interaccion : Fragmento escaneable con pelagos:scanner -> desbloquea plano grav_trap
+  Estadisticas     : mine=1.5s | luz=3 | comps=ninguno
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:fragment_nuclear_reactor
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_fragment_nuclear_reactor.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Escaneable / colocable
+  IA / Interaccion : Fragmento escaneable con pelagos:scanner -> desbloquea plano nuclear_reactor
+  Estadisticas     : mine=1.5s | luz=3 | comps=ninguno
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:fragment_prawn
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_fragment_prawn.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Escaneable / colocable
+  IA / Interaccion : Fragmento escaneable con pelagos:scanner -> desbloquea plano prawn
+  Estadisticas     : mine=1.5s | luz=3 | comps=ninguno
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:fragment_sea_propulsor
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_fragment_sea_propulsor.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Escaneable / colocable
+  IA / Interaccion : Fragmento escaneable con pelagos:scanner -> desbloquea plano sea_propulsor
+  Estadisticas     : mine=1.5s | luz=3 | comps=ninguno
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:fragment_seamoth
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_fragment_seamoth.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Escaneable / colocable
+  IA / Interaccion : Fragmento escaneable con pelagos:scanner -> desbloquea plano seamoth
+  Estadisticas     : mine=1.5s | luz=3 | comps=ninguno
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:fragment_thermal_plant
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_fragment_thermal_plant.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Escaneable / colocable
+  IA / Interaccion : Fragmento escaneable con pelagos:scanner -> desbloquea plano thermal_plant
+  Estadisticas     : mine=1.5s | luz=3 | comps=ninguno
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:fragment_water_filtration
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_fragment_water_filtration.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Escaneable / colocable
+  IA / Interaccion : Fragmento escaneable con pelagos:scanner -> desbloquea plano water_filtration
+  Estadisticas     : mine=1.5s | luz=3 | comps=ninguno
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:ion_cube_fabricator
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_ion_cube_fabricator.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Impresora infinita: 1x pelagos:ion_cube c/60 s (outcrop.ts:161)
+  Estadisticas     : mine=5s | luz=10 | comps=pelagos:ion_cube_fabricator_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:reefback_barnacle
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_reefback_barnacle.png
+  Animaciones      : ninguna
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Grassy Plateaus (50-170 m)
+  IA / Interaccion : Percebe cosechable: 90% Cobre / 10% Plata (outcrop_config.ts:73)
+  Estadisticas     : mine=0.35s | luz=2 | comps=pelagos:outcrop
+  Loot / Drop      : loot_tables/pelagos/empty.json
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:thermal_vent
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_thermal_vent.png
+  Animaciones      : ninguna
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Bulb Zone (140-480 m), Dunes (65-400 m), Grand Reef (150-480 m), Underwater Islands (35-500 m), Inactive Lava Zone (900-1380 m), Active Lava Zone (1300-1613 m)
+  IA / Interaccion : Fumarola térmica (~110 °C, potencia Planta Térmica; hazards.ts:25)
+  Estadisticas     : mine=3.5s | luz=6 | comps=ninguno
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+================================================================================
+7. MOBILIARIO, CULTIVOS Y ACUARIOS (16 elementos)
+================================================================================
+[CONECTADO_COMPLETO] pelagos:standing_locker
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_standing_locker.geo.json (geometry.pelagos.standing_locker, 2h/14c) | packs/resource_pack/textures/blocks/pelagos_standing_locker.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / colocable en base
+  IA / Interaccion : Taquilla de pie 3D con almacenamiento persistente sharded (furniture.ts)
+  Estadisticas     : 48 slots (6x8) | mine=2s
+  Loot / Drop      : Bloque interior dependiente en basePieces.ts
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:wall_locker
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_wall_locker.geo.json (geometry.pelagos.wall_locker, 1h/5c) | packs/resource_pack/textures/blocks/pelagos_wall_locker.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / colocable en base
+  IA / Interaccion : Taquilla de pared 3D persistente (furniture.ts)
+  Estadisticas     : 30 slots (5x6) | mine=2s
+  Loot / Drop      : Bloque interior dependiente en basePieces.ts
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:interior_growbed
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_interior_growbed.geo.json (geometry.pelagos.interior_growbed, 1h/6c) | packs/resource_pack/textures/blocks/pelagos_interior_growbed.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / colocable en base
+  IA / Interaccion : Jardinera interior 3D para cultivos terrestres (4 slots; agriculture.ts)
+  Estadisticas     : 4 slots | indoor | mine=2s
+  Loot / Drop      : Bloque interior dependiente en basePieces.ts
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:exterior_growbed
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_exterior_growbed.geo.json (geometry.pelagos.exterior_growbed, 1h/6c) | packs/resource_pack/textures/blocks/pelagos_exterior_growbed.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / colocable en base
+  IA / Interaccion : Jardinera exterior 3D acuática (4 slots, O2 con Coral Cerebro; agriculture.ts)
+  Estadisticas     : 4 slots | outdoor | mine=2s
+  Loot / Drop      : Bloque interior dependiente en basePieces.ts
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:plant_pot
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_plant_pot.geo.json (geometry.pelagos.plant_pot, 1h/8c) | packs/resource_pack/textures/blocks/pelagos_plant_pot.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / colocable en base
+  IA / Interaccion : Maceta interior 3D (1 slot; agriculture.ts)
+  Estadisticas     : 1 slot | indoor | mine=2s
+  Loot / Drop      : Bloque interior dependiente en basePieces.ts
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:small_aquarium
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_small_aquarium.geo.json (geometry.pelagos.small_aquarium, 2h/12c) | packs/resource_pack/textures/blocks/pelagos_small_aquarium.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / colocable en base
+  IA / Interaccion : Acuario pequeño 3D para peces vivos y Enzyme Peeper (furniture.ts)
+  Estadisticas     : Render blend | mine=2s
+  Loot / Drop      : Bloque interior dependiente en basePieces.ts
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:chair
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_chair.geo.json (geometry.pelagos.chair, 1h/10c) | packs/resource_pack/textures/blocks/pelagos_chair.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / colocable en base
+  IA / Interaccion : Asiento 3D interactuable: pausa Comida y Agua al sentarse (furniture.ts)
+  Estadisticas     : Pausa hambre/sed | mine=2s
+  Loot / Drop      : Bloque interior dependiente en basePieces.ts
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:bed
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_bed.geo.json (geometry.pelagos.bed, 1h/9c) | packs/resource_pack/textures/blocks/pelagos_bed.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / colocable en base
+  IA / Interaccion : Cama 3D interactuable: avanza ciclo día/noche (furniture.ts)
+  Estadisticas     : Salto ciclo solar | mine=2s
+  Loot / Drop      : Bloque interior dependiente en basePieces.ts
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:desk
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_desk.geo.json (geometry.pelagos.desk, 1h/7c) | packs/resource_pack/textures/blocks/pelagos_desk.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / colocable en base
+  IA / Interaccion : Escritorio Alterra 3D interior (worldProps.ts; registrado en DEPENDENT_INTERIOR_BLOCK_IDS y crafteable)
+  Estadisticas     : Mobiliario interior base | mine=1.5s
+  Loot / Drop      : Bloque interior dependiente en basePieces.ts
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:trash_can
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_trash_can.geo.json (geometry.pelagos.trash_can, 2h/8c) | packs/resource_pack/textures/blocks/pelagos_trash_can.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / colocable en base
+  IA / Interaccion : Papelera de Base 3D: destruye ítems depositados tras 5 s con opción de recuperar antes (worldProps.ts; crafteable)
+  Estadisticas     : Cola borrado 5 s | mine=1.5s
+  Loot / Drop      : Bloque interior dependiente en basePieces.ts
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:coffee_machine
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_coffee_machine.geo.json (geometry.pelagos.coffee_machine, 1h/6c) | packs/resource_pack/textures/blocks/pelagos_coffee_machine.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / colocable en base
+  IA / Interaccion : Máquina de café 3D: entrega pelagos:coffee (+4 Agua; furniture.ts)
+  Estadisticas     : +4 Agua | mine=2s
+  Loot / Drop      : Bloque interior dependiente en basePieces.ts
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:vending_machine
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_vending_machine.geo.json (geometry.pelagos.vending_machine, 2h/6c) | packs/resource_pack/textures/blocks/pelagos_vending_machine.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / colocable en base
+  IA / Interaccion : Máquina expendedora 3D: entrega pelagos:snacks (+3 Comida, -2 Agua; furniture.ts)
+  Estadisticas     : Render blend | mine=2s
+  Loot / Drop      : Bloque interior dependiente en basePieces.ts
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:battery_charger
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_battery_charger.geo.json (geometry.pelagos.battery_charger, 1h/3c) | packs/resource_pack/textures/blocks/pelagos_battery_charger.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / colocable en base
+  IA / Interaccion : Cargador de Baterías 3D (transferencia 1:1 desde red FIFO; furniture.ts)
+  Estadisticas     : 100/500 E | mine=2s
+  Loot / Drop      : Bloque interior dependiente en basePieces.ts
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:power_cell_charger
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_power_cell_charger.geo.json (geometry.pelagos.power_cell_charger, 1h/3c) | packs/resource_pack/textures/blocks/pelagos_power_cell_charger.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / colocable en base
+  IA / Interaccion : Cargador de Celdas 3D (transferencia 1:1 desde red FIFO; furniture.ts)
+  Estadisticas     : 200/1000 E | mine=2s
+  Loot / Drop      : Bloque interior dependiente en basePieces.ts
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:wall_sign
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_picture_frame.geo.json (geometry.pelagos.picture_frame, 2h/4c) | packs/resource_pack/textures/blocks/pelagos_wall_sign.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / colocable en base
+  IA / Interaccion : Marco de Fotos / Letrero 3D personalizable con texto y color persistentes (furniture.ts)
+  Estadisticas     : Texto + color | luz 3 | mine=2s
+  Loot / Drop      : Bloque interior dependiente en basePieces.ts
+  Huecos detectados: Ninguno
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:bench
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_bench.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Banco de base: pausa Comida y Agua al sentarse (furniture.ts:30)
+  Estadisticas     : mine=2s | luz=0 | comps=pelagos:seat_behavior
+  Loot / Drop      : Rompible / desconstrucción 100% si es pieza de base
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+================================================================================
+8. FLORA, CULTIVOS Y HUEVOS ACU (51 elementos)
+================================================================================
+[CONECTADO_COMPLETO] pelagos:tiger_plant
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_tiger_plant.geo.json (geometry.pelagos.tiger_plant, 11h/31c) | packs/resource_pack/textures/blocks/pelagos_tiger_plant.png
+  Animaciones      : ninguna
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Grassy Plateaus (50-170 m), Mushroom Forest (75-250 m)
+  IA / Interaccion : Dispara espinas c/2.5 s <=14 m (10 daño; bloqueado 100% por Traje Reforzado) y abre brechas en bases
+  Estadisticas     : 10 daño | CD 2.5 s | rango 14 m
+  Loot / Drop      : Se desregistra al romper
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:acid_mushroom_node
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_acid_mushroom.geo.json (geometry.pelagos.acid_mushroom, 2h/9c) | packs/resource_pack/textures/blocks/pelagos_acid_mushroom.png
+  Animaciones      : ninguna
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Safe Shallows (0-80 m), Kelp Forest (0-160 m)
+  IA / Interaccion : Hongo Ácido 3D físico (mano: 1x pelagos:acid_mushroom | cuchillo: 2x; floraNodes.ts)
+  Estadisticas     : Luz=2 | render=alpha_test | waterloggable
+  Loot / Drop      : Cosecha real por mano o bonus Cuchillo/Termocuchillo (src/systems/floraNodes.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:deep_shroom_node
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_deep_shroom.geo.json (geometry.pelagos.deep_shroom, 2h/9c) | packs/resource_pack/textures/blocks/pelagos_deep_shroom.png
+  Animaciones      : ninguna
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Deep Grand Reef (425-630 m), Blood Kelp Zone (150-675 m), Lost River (452-996 m)
+  IA / Interaccion : Hongo Profundo 3D físico translúcido (mano: 1x pelagos:deep_shroom | cuchillo: 2x; floraNodes.ts)
+  Estadisticas     : Luz=5 | render=blend | waterloggable
+  Loot / Drop      : Cosecha real por mano o bonus Cuchillo/Termocuchillo (src/systems/floraNodes.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:gel_sack_node
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_gel_sack.geo.json (geometry.pelagos.gel_sack, 2h/10c) | packs/resource_pack/textures/blocks/pelagos_gel_sack.png
+  Animaciones      : ninguna
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Bulb Zone (140-480 m), Grand Reef (150-480 m), Deep Grand Reef (425-630 m), Sparse Reef (40-310 m), Blood Kelp Zone (150-675 m)
+  IA / Interaccion : Saco de Gel 3D físico (mano: 1x pelagos:gel_sack | cuchillo: 2x; floraNodes.ts)
+  Estadisticas     : Luz=4 | render=alpha_test | waterloggable
+  Loot / Drop      : Cosecha real por mano o bonus Cuchillo/Termocuchillo (src/systems/floraNodes.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:creepvine_node
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_creepvine_seed_cluster.geo.json (geometry.pelagos.creepvine_seed_cluster, 2h/14c) | packs/resource_pack/textures/blocks/pelagos_creepvine_seed_cluster.png
+  Animaciones      : ninguna
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Kelp Forest (0-160 m)
+  IA / Interaccion : Alga Creepvine 3D luminosa (luz 11; mano: 1x creepvine_seed_cluster | cuchillo: 2x creepvine_sample + 1x semilla)
+  Estadisticas     : Luz=11 | render=alpha_test | waterloggable
+  Loot / Drop      : Cosecha real por mano o bonus Cuchillo/Termocuchillo (src/systems/floraNodes.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:table_coral_node
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_table_coral.geo.json (geometry.pelagos.table_coral, 2h/10c) | packs/resource_pack/textures/blocks/pelagos_table_coral.png
+  Animaciones      : ninguna
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Safe Shallows (0-80 m), Grassy Plateaus (50-170 m), Bulb Zone (140-480 m), Lost River (452-996 m)
+  IA / Interaccion : Coral de Mesa 3D físico (mano: 1x table_coral_sample | cuchillo: 2x; floraNodes.ts)
+  Estadisticas     : Luz=2 | render=alpha_test | waterloggable
+  Loot / Drop      : Cosecha real por mano o bonus Cuchillo/Termocuchillo (src/systems/floraNodes.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:brain_coral_node
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_brain_coral.geo.json (geometry.pelagos.brain_coral, 2h/10c) | packs/resource_pack/textures/blocks/pelagos_brain_coral.png
+  Animaciones      : ninguna
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Safe Shallows (0-80 m), Kelp Forest (0-160 m), Grassy Plateaus (50-170 m), Grand Reef (150-480 m)
+  IA / Interaccion : Coral Cerebro 3D físico: emite burbujas +15 s O2 c/10 s (interactuar sin cuchillo da O2; cuchillo/picar -> brain_coral_sample)
+  Estadisticas     : Luz=5 | render=alpha_test | waterloggable
+  Loot / Drop      : Cosecha real por mano o bonus Cuchillo/Termocuchillo (src/systems/floraNodes.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:bulb_bush_node
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_bulb_bush_node.geo.json (geometry.pelagos.bulb_bush_node, 2h/20c) | packs/resource_pack/textures/blocks/pelagos_bulb_bush.png
+  Animaciones      : ninguna
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Bulb Zone (140-480 m)
+  IA / Interaccion : Arbusto de Bulbo 3D luminoso (luz 10; mano: 1x bulbo_sample | cuchillo: 2x — Enzimas de Eclosión)
+  Estadisticas     : Luz=10 | render=alpha_test | waterloggable
+  Loot / Drop      : Cosecha real por mano o bonus Cuchillo/Termocuchillo (src/systems/floraNodes.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:sea_crown_node
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_sea_crown.geo.json (geometry.pelagos.sea_crown, 3h/22c) | packs/resource_pack/textures/blocks/pelagos_sea_crown.png
+  Animaciones      : ninguna
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Grassy Plateaus (50-170 m), Bulb Zone (140-480 m), Dunes (65-400 m), Lost River (452-996 m)
+  IA / Interaccion : Corona Marina 3D translúcida (luz 9; mano: 1x sea_crown_seed | cuchillo: 2x — Enzimas de Eclosión)
+  Estadisticas     : Luz=9 | render=blend | waterloggable
+  Loot / Drop      : Cosecha real por mano o bonus Cuchillo/Termocuchillo (src/systems/floraNodes.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:ghost_weed_node
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_ghost_weed.geo.json (geometry.pelagos.ghost_weed, 2h/14c) | packs/resource_pack/textures/blocks/pelagos_ghost_weed.png
+  Animaciones      : ninguna
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Lost River (452-996 m)
+  IA / Interaccion : Hierba Fantasma 3D luminosa (luz 9; mano: 1x ghost_weed_seed | cuchillo: 2x — Enzimas de Eclosión)
+  Estadisticas     : Luz=9 | render=alpha_test | waterloggable
+  Loot / Drop      : Cosecha real por mano o bonus Cuchillo/Termocuchillo (src/systems/floraNodes.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:eye_stalk_node
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_eye_stalk.geo.json (geometry.pelagos.eye_stalk, 2h/11c) | packs/resource_pack/textures/blocks/pelagos_eye_stalk.png
+  Animaciones      : ninguna
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Mushroom Forest (75-250 m), Bulb Zone (140-480 m), Grand Reef (150-480 m), Deep Grand Reef (425-630 m)
+  IA / Interaccion : Tallo Ocular 3D luminoso (luz 6; mano: 1x eye_stalk_seed | cuchillo: 2x — Enzimas de Eclosión)
+  Estadisticas     : Luz=6 | render=alpha_test | waterloggable
+  Loot / Drop      : Cosecha real por mano o bonus Cuchillo/Termocuchillo (src/systems/floraNodes.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:fungal_sample_node
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_fungal_sample.geo.json (geometry.pelagos.fungal_sample, 2h/6c) | packs/resource_pack/textures/blocks/pelagos_fungal_sample.png
+  Animaciones      : ninguna
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Mushroom Forest (75-250 m)
+  IA / Interaccion : Racimo Fúngico 3D físico (luz 5; mano: 1x fungal_sample | cuchillo: 2x — Enzimas de Eclosión)
+  Estadisticas     : Luz=5 | render=alpha_test | waterloggable
+  Loot / Drop      : Cosecha real por mano o bonus Cuchillo/Termocuchillo (src/systems/floraNodes.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:blood_oil_node
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_blood_oil_plant.geo.json (geometry.pelagos.blood_oil_plant, 2h/14c) | packs/resource_pack/textures/blocks/pelagos_blood_oil_plant.png
+  Animaciones      : ninguna
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Blood Kelp Zone (150-675 m)
+  IA / Interaccion : Raíz Aceite de Sangre 3D física (luz 5; mano: 1x blood_oil | cuchillo: 2x; floraNodes.ts)
+  Estadisticas     : Luz=5 | render=alpha_test | waterloggable
+  Loot / Drop      : Cosecha real por mano o bonus Cuchillo/Termocuchillo (src/systems/floraNodes.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:marblemelon_node
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_marblemelon.geo.json (geometry.pelagos.marblemelon, 1h/8c) | packs/resource_pack/textures/blocks/pelagos_marblemelon.png
+  Animaciones      : ninguna
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Floating Island (0-20 m)
+  IA / Interaccion : Melón Marmoleado 3D silvestre (mano: 1x marblemelon | cuchillo: 4x semillas)
+  Estadisticas     : Luz=0 | render=alpha_test | waterloggable
+  Loot / Drop      : Cosecha real por mano o bonus Cuchillo/Termocuchillo (src/systems/floraNodes.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:chinese_potato_node
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_chinese_potato_plant.geo.json (geometry.pelagos.chinese_potato_plant, 1h/15c) | packs/resource_pack/textures/blocks/pelagos_chinese_potato_plant.png
+  Animaciones      : ninguna
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Floating Island (0-20 m)
+  IA / Interaccion : Patata China 3D silvestre (mano/cuchillo: 2x chinese_potato)
+  Estadisticas     : Luz=0 | render=alpha_test | waterloggable
+  Loot / Drop      : Cosecha real por mano o bonus Cuchillo/Termocuchillo (src/systems/floraNodes.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:marblemelon
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_marblemelon.geo.json (geometry.pelagos.marblemelon, 1h/8c) | textures/blocks/pelagos_marblemelon.png
+  Animaciones      : animation.pelagos.prop_small.hold_first_person, animation.pelagos.prop_small.hold_third_person
+  Spawn / Origen   : Bloque 3D pelagos:marblemelon_node en Floating Island + cultivo interior
+  IA / Interaccion : Obtenible en Survival + cultivable en AgricultureSystem + combustible Biorreactor + attachable 3D en mano
+  Estadisticas     : Ver src/config/agriculture.ts
+  Loot / Drop      : Cosecha en fondo marino (floraNodes.ts) o jardineras (agriculture.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:bulbo_tree
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_bulbo_tree.geo.json (geometry.pelagos.bulbo_tree, 1h/16c) | textures/entity/pelagos_bulbo_tree.png
+  Animaciones      : animation.pelagos.prop_tall.hold_first_person, animation.pelagos.prop_tall.hold_third_person
+  Spawn / Origen   : Spawn natural en Mountain Island & Floating Island + cultivo interior
+  IA / Interaccion : Obtenible en Survival + cultivable en AgricultureSystem + combustible Biorreactor + attachable 3D en mano
+  Estadisticas     : Ver src/config/agriculture.ts
+  Loot / Drop      : Cosecha en fondo marino (floraNodes.ts) o jardineras (agriculture.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:chinese_potato
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_chinese_potato_plant.geo.json (geometry.pelagos.chinese_potato_plant, 1h/15c) | textures/blocks/pelagos_chinese_potato_plant.png
+  Animaciones      : animation.pelagos.prop_tall.hold_first_person, animation.pelagos.prop_tall.hold_third_person
+  Spawn / Origen   : Bloque 3D pelagos:chinese_potato_node en Floating Island + cultivo interior
+  IA / Interaccion : Obtenible en Survival + cultivable en AgricultureSystem + combustible Biorreactor + attachable 3D en mano
+  Estadisticas     : Ver src/config/agriculture.ts
+  Loot / Drop      : Cosecha en fondo marino (floraNodes.ts) o jardineras (agriculture.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:lantern_fruit
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_lantern_tree.geo.json (geometry.pelagos.lantern_tree, 2h/18c) | textures/entity/pelagos_lantern_tree.png
+  Animaciones      : animation.pelagos.prop_tall.hold_first_person, animation.pelagos.prop_tall.hold_third_person, animation.pelagos.lantern_tree.glow
+  Spawn / Origen   : Spawn natural en Floating Island + cultivo interior
+  IA / Interaccion : Obtenible en Survival + cultivable en AgricultureSystem + combustible Biorreactor + attachable 3D en mano
+  Estadisticas     : Ver src/config/agriculture.ts
+  Loot / Drop      : Cosecha en fondo marino (floraNodes.ts) o jardineras (agriculture.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:gel_sack
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_gel_sack.geo.json (geometry.pelagos.gel_sack, 2h/10c) | textures/blocks/pelagos_gel_sack.png
+  Animaciones      : animation.pelagos.prop_small.hold_first_person, animation.pelagos.prop_small.hold_third_person
+  Spawn / Origen   : Bloque 3D pelagos:gel_sack_node (Grand Reef, Deep Grand Reef, Sparse Reef, Bulb Zone, Blood Kelp)
+  IA / Interaccion : Obtenible en Survival + cultivable en AgricultureSystem + combustible Biorreactor + attachable 3D en mano
+  Estadisticas     : Ver src/config/agriculture.ts
+  Loot / Drop      : Cosecha en fondo marino (floraNodes.ts) o jardineras (agriculture.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:acid_mushroom
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_acid_mushroom.geo.json (geometry.pelagos.acid_mushroom, 2h/9c) | textures/blocks/pelagos_acid_mushroom.png
+  Animaciones      : animation.pelagos.prop_small.hold_first_person, animation.pelagos.prop_small.hold_third_person
+  Spawn / Origen   : Bloque 3D pelagos:acid_mushroom_node (Safe Shallows, Kelp Forest)
+  IA / Interaccion : Obtenible en Survival + cultivable en AgricultureSystem + combustible Biorreactor + attachable 3D en mano
+  Estadisticas     : Ver src/config/agriculture.ts
+  Loot / Drop      : Cosecha en fondo marino (floraNodes.ts) o jardineras (agriculture.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:deep_shroom
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_deep_shroom.geo.json (geometry.pelagos.deep_shroom, 2h/9c) | textures/blocks/pelagos_deep_shroom.png
+  Animaciones      : animation.pelagos.prop_small.hold_first_person, animation.pelagos.prop_small.hold_third_person
+  Spawn / Origen   : Bloque 3D pelagos:deep_shroom_node (Blood Kelp, Deep Grand Reef, Lost River)
+  IA / Interaccion : Obtenible en Survival + cultivable en AgricultureSystem + combustible Biorreactor + attachable 3D en mano
+  Estadisticas     : Ver src/config/agriculture.ts
+  Loot / Drop      : Cosecha en fondo marino (floraNodes.ts) o jardineras (agriculture.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:blood_oil
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_blood_oil_plant.geo.json (geometry.pelagos.blood_oil_plant, 2h/14c) | textures/blocks/pelagos_blood_oil_plant.png
+  Animaciones      : animation.pelagos.prop_tall.hold_first_person, animation.pelagos.prop_tall.hold_third_person
+  Spawn / Origen   : Bloque 3D pelagos:blood_oil_node (Blood Kelp)
+  IA / Interaccion : Obtenible en Survival + cultivable en AgricultureSystem + combustible Biorreactor + attachable 3D en mano
+  Estadisticas     : Ver src/config/agriculture.ts
+  Loot / Drop      : Cosecha en fondo marino (floraNodes.ts) o jardineras (agriculture.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:creepvine_sample
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_creepvine.geo.json (geometry.pelagos.creepvine, 1h/8c) | textures/blocks/pelagos_creepvine.png
+  Animaciones      : animation.pelagos.prop_tall.hold_first_person, animation.pelagos.prop_tall.hold_third_person, animation.pelagos.flora.sway
+  Spawn / Origen   : Bloque 3D pelagos:creepvine_node con Cuchillo (Kelp Forest)
+  IA / Interaccion : Obtenible en Survival + cultivable en AgricultureSystem + combustible Biorreactor + attachable 3D en mano
+  Estadisticas     : Ver src/config/agriculture.ts
+  Loot / Drop      : Cosecha en fondo marino (floraNodes.ts) o jardineras (agriculture.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:creepvine_seed_cluster
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_creepvine_seed_cluster.geo.json (geometry.pelagos.creepvine_seed_cluster, 2h/14c) | textures/blocks/pelagos_creepvine_seed_cluster.png
+  Animaciones      : animation.pelagos.prop_tall.hold_first_person, animation.pelagos.prop_tall.hold_third_person, animation.pelagos.flora.sway
+  Spawn / Origen   : Bloque 3D pelagos:creepvine_node mano/cuchillo (Kelp Forest)
+  IA / Interaccion : Obtenible en Survival + cultivable en AgricultureSystem + combustible Biorreactor + attachable 3D en mano
+  Estadisticas     : Ver src/config/agriculture.ts
+  Loot / Drop      : Cosecha en fondo marino (floraNodes.ts) o jardineras (agriculture.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:bulbo_sample
+  Modelo / Textura : packs/resource_pack/models/entity/pelagos_bulb_bush.geo.json (geometry.pelagos.bulb_bush, 2h/20c) | textures/entity/pelagos_bulb_bush.png
+  Animaciones      : animation.pelagos.prop_tall.hold_first_person, animation.pelagos.prop_tall.hold_third_person
+  Spawn / Origen   : Bloque 3D pelagos:bulb_bush_node (Bulb Zone) + cultivo Árbol Bulbo (Enzima Eclosión)
+  IA / Interaccion : Obtenible en Survival + cultivable en AgricultureSystem + combustible Biorreactor + attachable 3D en mano
+  Estadisticas     : Ver src/config/agriculture.ts
+  Loot / Drop      : Cosecha en fondo marino (floraNodes.ts) o jardineras (agriculture.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:table_coral_sample
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_table_coral.geo.json (geometry.pelagos.table_coral, 2h/10c) | textures/blocks/pelagos_table_coral.png
+  Animaciones      : animation.pelagos.prop_small.hold_first_person, animation.pelagos.prop_small.hold_third_person
+  Spawn / Origen   : Bloque 3D pelagos:table_coral_node (Safe Shallows, Grassy Plateaus, Bulb Zone, Lost River)
+  IA / Interaccion : Obtenible en Survival + cultivable en AgricultureSystem + combustible Biorreactor + attachable 3D en mano
+  Estadisticas     : Ver src/config/agriculture.ts
+  Loot / Drop      : Cosecha en fondo marino (floraNodes.ts) o jardineras (agriculture.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:brain_coral_sample
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_brain_coral.geo.json (geometry.pelagos.brain_coral, 2h/10c) | textures/blocks/pelagos_brain_coral.png
+  Animaciones      : animation.pelagos.prop_small.hold_first_person, animation.pelagos.prop_small.hold_third_person, animation.pelagos.brain_coral.pulse
+  Spawn / Origen   : Bloque 3D pelagos:brain_coral_node con cuchillo/picar (Safe Shallows, Kelp, Grassy, Grand Reef)
+  IA / Interaccion : Obtenible en Survival + cultivable en AgricultureSystem + combustible Biorreactor + attachable 3D en mano
+  Estadisticas     : Ver src/config/agriculture.ts
+  Loot / Drop      : Cosecha en fondo marino (floraNodes.ts) o jardineras (agriculture.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:sea_crown_seed
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_sea_crown.geo.json (geometry.pelagos.sea_crown, 3h/22c) | textures/blocks/pelagos_sea_crown.png
+  Animaciones      : animation.pelagos.prop_small.hold_first_person, animation.pelagos.prop_small.hold_third_person
+  Spawn / Origen   : Bloque 3D pelagos:sea_crown_node (Grassy Plateaus, Bulb Zone, Dunes, Lost River — Enzima Eclosión)
+  IA / Interaccion : Obtenible en Survival + cultivable en AgricultureSystem + combustible Biorreactor + attachable 3D en mano
+  Estadisticas     : Ver src/config/agriculture.ts
+  Loot / Drop      : Cosecha en fondo marino (floraNodes.ts) o jardineras (agriculture.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:ghost_weed_seed
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_ghost_weed.geo.json (geometry.pelagos.ghost_weed, 2h/14c) | textures/blocks/pelagos_ghost_weed.png
+  Animaciones      : animation.pelagos.prop_tall.hold_first_person, animation.pelagos.prop_tall.hold_third_person
+  Spawn / Origen   : Bloque 3D pelagos:ghost_weed_node (Lost River — Enzima Eclosión)
+  IA / Interaccion : Obtenible en Survival + cultivable en AgricultureSystem + combustible Biorreactor + attachable 3D en mano
+  Estadisticas     : Ver src/config/agriculture.ts
+  Loot / Drop      : Cosecha en fondo marino (floraNodes.ts) o jardineras (agriculture.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:eye_stalk_seed
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_eye_stalk.geo.json (geometry.pelagos.eye_stalk, 2h/11c) | textures/blocks/pelagos_eye_stalk.png
+  Animaciones      : animation.pelagos.prop_tall.hold_first_person, animation.pelagos.prop_tall.hold_third_person
+  Spawn / Origen   : Bloque 3D pelagos:eye_stalk_node (Mushroom Forest, Grand Reef, Deep Grand Reef, Bulb Zone — Enzima Eclosión)
+  IA / Interaccion : Obtenible en Survival + cultivable en AgricultureSystem + combustible Biorreactor + attachable 3D en mano
+  Estadisticas     : Ver src/config/agriculture.ts
+  Loot / Drop      : Cosecha en fondo marino (floraNodes.ts) o jardineras (agriculture.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:fungal_sample
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_fungal_sample.geo.json (geometry.pelagos.fungal_sample, 2h/6c) | textures/blocks/pelagos_fungal_sample.png
+  Animaciones      : animation.pelagos.prop_small.hold_first_person, animation.pelagos.prop_small.hold_third_person
+  Spawn / Origen   : Bloque 3D pelagos:fungal_sample_node (Mushroom Forest — Enzima Eclosión)
+  IA / Interaccion : Obtenible en Survival + cultivable en AgricultureSystem + combustible Biorreactor + attachable 3D en mano
+  Estadisticas     : Ver src/config/agriculture.ts
+  Loot / Drop      : Cosecha en fondo marino (floraNodes.ts) o jardineras (agriculture.ts)
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:egg_crashfish
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_egg_spiky.geo.json (geometry.pelagos.egg_spiky, 2h/10c) | textures/blocks/pelagos_egg_crashfish.png
+  Animaciones      : animation.pelagos.prop_small.hold_first_person, animation.pelagos.prop_small.hold_third_person, animation.pelagos.egg.float
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Safe Shallows (0-80 m)
+  IA / Interaccion : Incubación y crianza en AcuSystem; al liberar al océano spawnea la entidad real con tag pelagos_tamed (100% dócil); traslado seguro en inventario dentro de base
+  Estadisticas     : 1 día (20m) | 189 E biorreactor
+  Loot / Drop      : Liberación dócil pelagos_tamed al océano o traslado seguro en ACU
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:egg_cuddlefish
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_egg_ovoid.geo.json (geometry.pelagos.egg_ovoid, 2h/8c) | textures/blocks/pelagos_egg_cuddlefish.png
+  Animaciones      : animation.pelagos.prop_small.hold_first_person, animation.pelagos.prop_small.hold_third_person, animation.pelagos.egg.float
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Mushroom Forest (75-250 m), Dunes (65-400 m), Deep Grand Reef (425-630 m), Lost River (452-996 m)
+  IA / Interaccion : Incubación y crianza en AcuSystem; al liberar al océano spawnea la entidad real con tag pelagos_tamed (100% dócil); traslado seguro en inventario dentro de base
+  Estadisticas     : 1 día (20m) | 210 E biorreactor (+ Cápsulas del Tiempo)
+  Loot / Drop      : Liberación dócil pelagos_tamed al océano o traslado seguro en ACU
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:egg_mesmer
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_egg_spiky.geo.json (geometry.pelagos.egg_spiky, 2h/10c) | textures/blocks/pelagos_egg_mesmer.png
+  Animaciones      : animation.pelagos.prop_small.hold_first_person, animation.pelagos.prop_small.hold_third_person, animation.pelagos.egg.float
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Kelp Forest (0-160 m), Bulb Zone (140-480 m), Lost River (452-996 m)
+  IA / Interaccion : Incubación y crianza en AcuSystem; al liberar al océano spawnea la entidad real con tag pelagos_tamed (100% dócil); traslado seguro en inventario dentro de base
+  Estadisticas     : 1 día (20m) | 175 E biorreactor
+  Loot / Drop      : Liberación dócil pelagos_tamed al océano o traslado seguro en ACU
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:egg_rabbit_ray
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_egg_ovoid.geo.json (geometry.pelagos.egg_ovoid, 2h/8c) | textures/blocks/pelagos_egg_rabbit_ray.png
+  Animaciones      : animation.pelagos.prop_small.hold_first_person, animation.pelagos.prop_small.hold_third_person, animation.pelagos.egg.float
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Safe Shallows (0-80 m)
+  IA / Interaccion : Incubación y crianza en AcuSystem; al liberar al océano spawnea la entidad real con tag pelagos_tamed (100% dócil); traslado seguro en inventario dentro de base
+  Estadisticas     : 1 día (20m) | 140 E biorreactor
+  Loot / Drop      : Liberación dócil pelagos_tamed al océano o traslado seguro en ACU
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:egg_shuttlebug
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_egg_ovoid.geo.json (geometry.pelagos.egg_ovoid, 2h/8c) | textures/blocks/pelagos_egg_shuttlebug.png
+  Animaciones      : animation.pelagos.prop_small.hold_first_person, animation.pelagos.prop_small.hold_third_person, animation.pelagos.egg.float
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Mushroom Forest (75-250 m), Sparse Reef (40-310 m)
+  IA / Interaccion : Incubación y crianza en AcuSystem; al liberar al océano spawnea la entidad real con tag pelagos_tamed (100% dócil); traslado seguro en inventario dentro de base
+  Estadisticas     : 1 día (20m) | 140 E biorreactor
+  Loot / Drop      : Liberación dócil pelagos_tamed al océano o traslado seguro en ACU
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:egg_spadefish
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_egg_ovoid.geo.json (geometry.pelagos.egg_ovoid, 2h/8c) | textures/blocks/pelagos_egg_spadefish.png
+  Animaciones      : animation.pelagos.prop_small.hold_first_person, animation.pelagos.prop_small.hold_third_person, animation.pelagos.egg.float
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Grassy Plateaus (50-170 m), Mushroom Forest (75-250 m)
+  IA / Interaccion : Incubación y crianza en AcuSystem; al liberar al océano spawnea la entidad real con tag pelagos_tamed (100% dócil); traslado seguro en inventario dentro de base
+  Estadisticas     : 1 día (20m) | 140 E biorreactor
+  Loot / Drop      : Liberación dócil pelagos_tamed al océano o traslado seguro en ACU
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:egg_ampeel
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_egg_translucent.geo.json (geometry.pelagos.egg_translucent, 2h/5c) | textures/blocks/pelagos_egg_ampeel.png
+  Animaciones      : animation.pelagos.prop_small.hold_first_person, animation.pelagos.prop_small.hold_third_person, animation.pelagos.egg.float
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Bulb Zone (140-480 m), Blood Kelp Zone (150-675 m)
+  IA / Interaccion : Incubación y crianza en AcuSystem; al liberar al océano spawnea la entidad real con tag pelagos_tamed (100% dócil); traslado seguro en inventario dentro de base
+  Estadisticas     : 2 días (40m) | 259 E biorreactor
+  Loot / Drop      : Liberación dócil pelagos_tamed al océano o traslado seguro en ACU
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:egg_boneshark
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_egg_spiky.geo.json (geometry.pelagos.egg_spiky, 2h/10c) | textures/blocks/pelagos_egg_boneshark.png
+  Animaciones      : animation.pelagos.prop_small.hold_first_person, animation.pelagos.prop_small.hold_third_person, animation.pelagos.egg.float
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Bulb Zone (140-480 m), Crag Field (125-460 m), Underwater Islands (35-500 m)
+  IA / Interaccion : Incubación y crianza en AcuSystem; al liberar al océano spawnea la entidad real con tag pelagos_tamed (100% dócil); traslado seguro en inventario dentro de base
+  Estadisticas     : 2 días (40m) | 210 E biorreactor
+  Loot / Drop      : Liberación dócil pelagos_tamed al océano o traslado seguro en ACU
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:egg_crabsnake
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_egg_spiky.geo.json (geometry.pelagos.egg_spiky, 2h/10c) | textures/blocks/pelagos_egg_crabsnake.png
+  Animaciones      : animation.pelagos.prop_small.hold_first_person, animation.pelagos.prop_small.hold_third_person, animation.pelagos.egg.float
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Jellyshroom Cave (180-300 m)
+  IA / Interaccion : Incubación y crianza en AcuSystem; al liberar al océano spawnea la entidad real con tag pelagos_tamed (100% dócil); traslado seguro en inventario dentro de base
+  Estadisticas     : 2 días (40m) + 1.5 d crec. | 231 E biorreactor
+  Loot / Drop      : Liberación dócil pelagos_tamed al océano o traslado seguro en ACU
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:egg_crabsquid
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_egg_translucent.geo.json (geometry.pelagos.egg_translucent, 2h/5c) | textures/blocks/pelagos_egg_crabsquid.png
+  Animaciones      : animation.pelagos.prop_small.hold_first_person, animation.pelagos.prop_small.hold_third_person, animation.pelagos.egg.float
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Grand Reef (150-480 m), Deep Grand Reef (425-630 m), Blood Kelp Zone (150-675 m)
+  IA / Interaccion : Incubación y crianza en AcuSystem; al liberar al océano spawnea la entidad real con tag pelagos_tamed (100% dócil); traslado seguro en inventario dentro de base
+  Estadisticas     : 2 días (40m) | 259 E biorreactor
+  Loot / Drop      : Liberación dócil pelagos_tamed al océano o traslado seguro en ACU
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:egg_gasopod
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_egg_ovoid.geo.json (geometry.pelagos.egg_ovoid, 2h/8c) | textures/blocks/pelagos_egg_gasopod.png
+  Animaciones      : animation.pelagos.prop_small.hold_first_person, animation.pelagos.prop_small.hold_third_person, animation.pelagos.egg.float
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Safe Shallows (0-80 m)
+  IA / Interaccion : Incubación y crianza en AcuSystem; al liberar al océano spawnea la entidad real con tag pelagos_tamed (100% dócil); traslado seguro en inventario dentro de base
+  Estadisticas     : 2 días (40m) | 231 E biorreactor
+  Loot / Drop      : Liberación dócil pelagos_tamed al océano o traslado seguro en ACU
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:egg_jellyray
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_egg_translucent.geo.json (geometry.pelagos.egg_translucent, 2h/5c) | textures/blocks/pelagos_egg_jellyray.png
+  Animaciones      : animation.pelagos.prop_small.hold_first_person, animation.pelagos.prop_small.hold_third_person, animation.pelagos.egg.float
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Mushroom Forest (75-250 m)
+  IA / Interaccion : Incubación y crianza en AcuSystem; al liberar al océano spawnea la entidad real con tag pelagos_tamed (100% dócil); traslado seguro en inventario dentro de base
+  Estadisticas     : 2 días (40m) | 119 E biorreactor
+  Loot / Drop      : Liberación dócil pelagos_tamed al océano o traslado seguro en ACU
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:egg_stalker
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_egg_ovoid.geo.json (geometry.pelagos.egg_ovoid, 2h/8c) | textures/blocks/pelagos_egg_stalker.png
+  Animaciones      : animation.pelagos.prop_small.hold_first_person, animation.pelagos.prop_small.hold_third_person, animation.pelagos.egg.float
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Kelp Forest (0-160 m)
+  IA / Interaccion : Incubación y crianza en AcuSystem; al liberar al océano spawnea la entidad real con tag pelagos_tamed (100% dócil); traslado seguro en inventario dentro de base
+  Estadisticas     : 2 días (40m) | 105 E biorreactor
+  Loot / Drop      : Liberación dócil pelagos_tamed al océano o traslado seguro en ACU
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:egg_lava_lizard
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_egg_spiky.geo.json (geometry.pelagos.egg_spiky, 2h/10c) | textures/blocks/pelagos_egg_lava_lizard.png
+  Animaciones      : animation.pelagos.prop_small.hold_first_person, animation.pelagos.prop_small.hold_third_person, animation.pelagos.egg.float
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Inactive Lava Zone (900-1380 m), Active Lava Zone (1300-1613 m)
+  IA / Interaccion : Incubación y crianza en AcuSystem; al liberar al océano spawnea la entidad real con tag pelagos_tamed (100% dócil); traslado seguro en inventario dentro de base
+  Estadisticas     : 2 días (40m) | 189 E biorreactor
+  Loot / Drop      : Liberación dócil pelagos_tamed al océano o traslado seguro en ACU
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:egg_sand_shark
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_egg_ovoid.geo.json (geometry.pelagos.egg_ovoid, 2h/8c) | textures/blocks/pelagos_egg_sand_shark.png
+  Animaciones      : animation.pelagos.prop_small.hold_first_person, animation.pelagos.prop_small.hold_third_person, animation.pelagos.egg.float
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Grassy Plateaus (50-170 m), Dunes (65-400 m)
+  IA / Interaccion : Incubación y crianza en AcuSystem; al liberar al océano spawnea la entidad real con tag pelagos_tamed (100% dócil); traslado seguro en inventario dentro de base
+  Estadisticas     : 2 días (40m) | 210 E biorreactor
+  Loot / Drop      : Liberación dócil pelagos_tamed al océano o traslado seguro en ACU
+  Huecos detectados: Ninguno
+
+[CONECTADO_COMPLETO] pelagos:egg_reefback
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_egg_translucent.geo.json (geometry.pelagos.egg_translucent, 2h/5c) | textures/blocks/pelagos_egg_reefback.png
+  Animaciones      : animation.pelagos.prop_small.hold_first_person, animation.pelagos.prop_small.hold_third_person, animation.pelagos.egg.float
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Grassy Plateaus (50-170 m)
+  IA / Interaccion : Incubación y crianza en AcuSystem; al liberar al océano spawnea la entidad real con tag pelagos_tamed (100% dócil); traslado seguro en inventario dentro de base
+  Estadisticas     : 3 días (60m) | 280 E biorreactor
+  Loot / Drop      : Liberación dócil pelagos_tamed al océano o traslado seguro en ACU
+  Huecos detectados: Ninguno
+
+[CONECTADO_PARCIAL] pelagos:creature_egg
+  Modelo / Textura : packs/resource_pack/models/blocks/pelagos_egg_ovoid.geo.json (geometry.pelagos.egg_ovoid, 2h/8c) | textures/blocks/pelagos_egg_cuddlefish.png
+  Animaciones      : animation.pelagos.prop_small.hold_first_person, animation.pelagos.prop_small.hold_third_person, animation.pelagos.egg.float
+  Spawn / Origen   : Huevo genérico legado (comandos/compatibilidad)
+  IA / Interaccion : Incubación y crianza en AcuSystem; al liberar al océano spawnea la entidad real con tag pelagos_tamed (100% dócil); traslado seguro en inventario dentro de base
+  Estadisticas     : Huevo genérico legado ACU (1-2 días)
+  Loot / Drop      : Liberación dócil pelagos_tamed al océano o traslado seguro en ACU
+  Huecos detectados: Huevo genérico de compatibilidad (los 16 huevos específicos ya tienen spawn natural completo)
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:gas_pod_node
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_gas_pod_node.png
+  Animaciones      : ninguna
+  Spawn / Origen   : Construible / generado por sistema
+  IA / Interaccion : Cápsula de Gasopod recogible (3-5 s) -> pelagos:gas_pod (faunaExtended.ts:159)
+  Estadisticas     : mine=0.2s | luz=7 | comps=pelagos:gas_pod_node_behavior
+  Loot / Drop      : loot_tables/pelagos/empty.json
+  Huecos detectados: Bloque BP funcional usando cubo full_block
+
+[SOLO_LOGICA_SIN_MODELO] pelagos:sulfur_plant
+  Modelo / Textura : minecraft:geometry.full_block (cubo estructural/funcional 1x1x1) | packs/resource_pack/textures/blocks/pelagos_sulfur_plant.png
+  Animaciones      : ninguna
+  Spawn / Origen   : WorldSpawnerSystem (biomes.ts): Safe Shallows (0-80 m)
+  IA / Interaccion : Nido de Crashfish en Safe Shallows; suelta 1x pelagos:cave_sulfur (fauna.ts:79)
+  Estadisticas     : mine=0.6s | luz=3 | comps=pelagos:sulfur_plant_behavior
+  Loot / Drop      : loot_tables/pelagos/empty.json
+  Huecos detectados: Bloque BP funcional usando cubo full_block

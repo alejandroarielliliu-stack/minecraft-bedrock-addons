@@ -687,6 +687,7 @@ export class LeviathansSystem {
       for (const ent of nearby) {
         if (!ent.isValid || seen.has(ent.id)) continue;
         seen.add(ent.id);
+        if (ent.hasTag("pelagos_tamed") && ent.typeId !== SEA_TREADER_ENTITY_ID) continue;
 
         switch (ent.typeId) {
           case REAPER_LEVIATHAN_ENTITY_ID:
@@ -1090,8 +1091,8 @@ export class LeviathansSystem {
       // Ignorar
     }
 
-    // Defensa: patada de 40 daño si el jugador se cruza frente a sus patas
-    if ((this.attackCooldowns.get(ent.id) ?? 0) <= now) {
+    // Defensa: patada de 40 daño si el jugador se cruza frente a sus patas (omitida si es dócil de ACU)
+    if (!ent.hasTag("pelagos_tamed") && (this.attackCooldowns.get(ent.id) ?? 0) <= now) {
       for (const p of players) {
         if (p.dimension.id !== ent.dimension.id || this.gameModes.isCreative(p)) continue;
         if (isPlayerInFrontOfSeaTreader(ent.location, heading, p.location, 5.0)) {

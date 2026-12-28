@@ -1,0 +1,37 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.pelagos_vehicle": {
+      "geometry": "Geometry.default",
+      "materials": [
+        { "*": "Material.default" },
+        { "*translucent*": "Material.translucent" },
+        { "*glow*": "Material.emissive" }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.pelagos_attachable": {
+      "geometry": "Geometry.default",
+      "materials": [
+        { "*": "Material.default" },
+        { "*glow*": "Material.emissive" }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.pelagos_attachable_translucent": {
+      "geometry": "Geometry.default",
+      "materials": [
+        { "*": "Material.default" },
+        { "*translucent*": "Material.translucent" },
+        { "*glow*": "Material.emissive" }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    }
+  }
+}

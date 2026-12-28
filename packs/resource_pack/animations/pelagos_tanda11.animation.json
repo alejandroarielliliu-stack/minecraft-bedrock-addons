@@ -1,0 +1,24 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.pelagos.scanner_room_console.idle": {
+      "loop": true,
+      "bones": {
+        "holo_map_translucent": {
+          "rotation": [
+            0,
+            "query.anim_time * 18",
+            0
+          ]
+        },
+        "screens_glow": {
+          "scale": [
+            1,
+            "0.97 + math.sin(query.anim_time * 180) * 0.03",
+            1
+          ]
+        }
+      }
+    }
+  }
+}

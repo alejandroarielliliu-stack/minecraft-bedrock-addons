@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:prawn_depth_mk1_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:plasteel_ingot"
+      },
+      {
+        "item": "pelagos:nickel_ore"
+      },
+      {
+        "item": "pelagos:ruby"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:nickel_ore"
+      }
+    ],
+    "result": {
+      "item": "pelagos:prawn_depth_mk1",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:vehicle_control_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "pelagos:copper_wire"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:copper_wire"
+      }
+    ],
+    "result": {
+      "item": "pelagos:vehicle_control",
+      "count": 1
+    }
+  }
+}

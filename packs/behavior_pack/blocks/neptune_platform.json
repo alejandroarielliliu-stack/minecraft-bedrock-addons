@@ -9,11 +9,13 @@
     },
     "components": {
       "minecraft:display_name": "tile.pelagos:neptune_platform.name",
-      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:geometry": "geometry.pelagos.neptune_platform",
       "minecraft:material_instances": {
         "*": {
           "texture": "pelagos_neptune_platform",
-          "render_method": "opaque"
+          "render_method": "alpha_test",
+          "ambient_occlusion": false,
+          "face_dimming": false
         }
       },
       "minecraft:light_emission": 6,
@@ -23,7 +25,8 @@
       "minecraft:destructible_by_explosion": {
         "explosion_resistance": 6
       },
-      "pelagos:neptune_platform_behavior": {}
+      "pelagos:neptune_platform_behavior": {},
+      "minecraft:light_dampening": 0
     }
   }
 }

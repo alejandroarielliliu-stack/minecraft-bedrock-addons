@@ -1,0 +1,100 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.pelagos.data_box.open": {
+      "loop": false,
+      "bones": {
+        "lid": {
+          "rotation": [
+            "math.min(query.anim_time * 200, 85)",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.alien_tablet.idle": {
+      "loop": true,
+      "bones": {
+        "glyph_glow": {
+          "scale": [
+            "0.96 + math.sin(query.anim_time * 220) * 0.04",
+            "0.96 + math.sin(query.anim_time * 220) * 0.04",
+            1
+          ]
+        }
+      }
+    },
+    "animation.pelagos.ion_cube.pulse": {
+      "loop": true,
+      "bones": {
+        "circuits_glow": {
+          "scale": [
+            "0.96 + math.sin(query.anim_time * 260) * 0.06",
+            "0.96 + math.sin(query.anim_time * 260) * 0.06",
+            "0.96 + math.sin(query.anim_time * 260) * 0.06"
+          ]
+        }
+      }
+    },
+    "animation.pelagos.alien_arch.dormant": {
+      "loop": true,
+      "bones": {
+        "portal_vortex_translucent": {
+          "scale": 0
+        },
+        "portal_core_glow": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.pelagos.alien_arch.active": {
+      "loop": true,
+      "bones": {
+        "portal_vortex_translucent": {
+          "scale": [
+            "0.97 + math.sin(query.anim_time * 180) * 0.03",
+            "0.97 + math.cos(query.anim_time * 180) * 0.03",
+            1
+          ]
+        },
+        "portal_core_glow": {
+          "scale": [
+            "0.94 + math.sin(query.anim_time * 320) * 0.08",
+            "0.94 + math.sin(query.anim_time * 320) * 0.08",
+            1
+          ]
+        }
+      }
+    },
+    "animation.pelagos.alien_data_terminal.idle": {
+      "loop": true,
+      "bones": {
+        "hologram_glow": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 160) * 0.8",
+            0
+          ],
+          "rotation": [
+            0,
+            "query.anim_time * 75",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.sea_emperor_egg_incubator.idle": {
+      "loop": true,
+      "bones": {
+        "eggs_glow": {
+          "scale": [
+            1,
+            "0.97 + math.sin(query.anim_time * 140) * 0.03",
+            1
+          ]
+        }
+      }
+    }
+  }
+}

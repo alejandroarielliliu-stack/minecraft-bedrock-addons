@@ -1,4 +1,5 @@
 import {
+  type Dimension,
   EntityComponentTypes,
   EntityDamageCause,
   EquipmentSlot,
@@ -634,6 +635,37 @@ export class SupportToolsSystem {
         // Ignorar
       }
     }
+  }
+
+  /**
+   * Hook público para que el Tubo de Señuelos del Cyclops (Parte 1C) lance
+   * un Señuelo de Criaturas activo registrado en `PelagosBridge.getActiveDecoys()`.
+   */
+  public spawnDecoyAt(dimension: Dimension, location: Vector3, radius = 36): boolean {
+    const pos: Vector3 = {
+      x: Math.floor(location.x),
+      y: Math.floor(location.y),
+      z: Math.floor(location.z),
+    };
+    const blk = tryGetBlock(dimension, pos);
+    const isWater = isWaterLikeBlock(blk);
+    if (blk && (isWater || blk.typeId === "minecraft:air")) {
+      try {
+        blk.setType(CREATURE_DECOY_BLOCK_ID);
+        if (isWater) blk.setWaterlogged(true);
+      } catch {
+        // Seguir registrando el señuelo incluso si el bloque está ocupado
+      }
+    }
+    const id = `${dimension.id}:${pos.x},${pos.y},${pos.z}`;
+    this.decoys.set(id, {
+      id,
+      dimensionId: dimension.id,
+      location: { x: pos.x + 0.5, y: pos.y + 0.5, z: pos.z + 0.5 },
+      radius,
+      remainingSeconds: DECOY_DURATION_SECONDS,
+    });
+    return true;
   }
 
   // ── 7. Señuelo de Criaturas ────────────────────────────────────────────────

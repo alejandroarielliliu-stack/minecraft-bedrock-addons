@@ -4,7 +4,9 @@
     "description": {
       "identifier": "pelagos:warper",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "translucent": "entity_alphablend",
+        "emissive": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/pelagos_warper"
@@ -12,12 +14,24 @@
       "geometry": {
         "default": "geometry.pelagos.warper"
       },
+      "animations": {
+        "idle": "animation.pelagos.warper.idle",
+        "swim": "animation.pelagos.warper.swim"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "swim": "math.clamp(query.modified_move_speed * 2.5, 0.35, 1.0)"
+          }
+        ]
+      },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.pelagos_fauna_translucent"
       ],
       "spawn_egg": {
-        "base_color": "#3c096c",
-        "overlay_color": "#c77dff"
+        "base_color": "#592b6b",
+        "overlay_color": "#2bf2ff"
       }
     }
   }

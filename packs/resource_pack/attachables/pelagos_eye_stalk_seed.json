@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "pelagos:eye_stalk_seed",
+      "materials": {
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/blocks/pelagos_eye_stalk"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.eye_stalk"
+      },
+      "animations": {
+        "hold_first_person": "animation.pelagos.prop_tall.hold_first_person",
+        "hold_third_person": "animation.pelagos.prop_tall.hold_third_person"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "hold_first_person": "c.is_first_person"
+          },
+          {
+            "hold_third_person": "!c.is_first_person"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.pelagos_attachable"
+      ]
+    }
+  }
+}

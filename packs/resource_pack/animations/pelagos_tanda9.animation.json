@@ -1,0 +1,127 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.pelagos.prawn_drill_arm.drill": {
+      "loop": true,
+      "bones": {
+        "drill_head": {
+          "rotation": [
+            0,
+            0,
+            "query.anim_time * 1080"
+          ]
+        }
+      }
+    },
+    "animation.pelagos.prawn_grappling_arm.fire": {
+      "loop": false,
+      "bones": {
+        "grapple_claw": {
+          "position": [
+            0,
+            0,
+            "-math.sin(math.min(query.anim_time * 360, 180)) * 12"
+          ]
+        }
+      }
+    },
+    "animation.pelagos.prawn_propulsion_arm.active": {
+      "loop": true,
+      "bones": {
+        "prongs_glow": {
+          "scale": [
+            "0.94 + math.sin(query.anim_time * 360) * 0.08",
+            "0.94 + math.sin(query.anim_time * 360) * 0.08",
+            1
+          ]
+        }
+      }
+    },
+    "animation.pelagos.prawn_torpedo_arm.fire": {
+      "loop": false,
+      "bones": {
+        "launch_tubes": {
+          "position": [
+            0,
+            0,
+            "math.sin(math.min(query.anim_time * 540, 180)) * 2.8"
+          ]
+        }
+      }
+    },
+    "animation.pelagos.neptune_escape_rocket.stage_gantry": {
+      "loop": true,
+      "bones": {
+        "boosters": {
+          "scale": 0
+        },
+        "fuel_reserve": {
+          "scale": 0
+        },
+        "cockpit": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.pelagos.neptune_escape_rocket.stage_boosters": {
+      "loop": true,
+      "bones": {
+        "fuel_reserve": {
+          "scale": 0
+        },
+        "cockpit": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.pelagos.neptune_escape_rocket.stage_fuel": {
+      "loop": true,
+      "bones": {
+        "cockpit": {
+          "scale": 0
+        }
+      }
+    },
+    "animation.pelagos.neptune_escape_rocket.stage_complete": {
+      "loop": true,
+      "bones": {
+        "cockpit_glow": {
+          "scale": [
+            1,
+            "0.95 + math.sin(query.anim_time * 180) * 0.05",
+            1
+          ]
+        }
+      }
+    },
+    "animation.pelagos.lifepod_5.float": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 75) * 1.6",
+            0
+          ],
+          "rotation": [
+            "math.sin(query.anim_time * 55) * 2.2",
+            0,
+            "math.cos(query.anim_time * 65) * 2.5"
+          ]
+        }
+      }
+    },
+    "animation.pelagos.floating_air_pump.float": {
+      "loop": true,
+      "bones": {
+        "buoy": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 130) * 0.6",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

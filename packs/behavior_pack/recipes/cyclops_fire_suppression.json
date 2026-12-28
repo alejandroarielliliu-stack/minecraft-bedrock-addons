@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:cyclops_fire_suppression_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:aerogel"
+      },
+      {
+        "item": "pelagos:cave_sulfur"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:aerogel"
+      }
+    ],
+    "result": {
+      "item": "pelagos:cyclops_fire_suppression",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "pelagos:egg_rabbit_ray",
+      "materials": {
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/blocks/pelagos_egg_rabbit_ray"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.egg_ovoid"
+      },
+      "animations": {
+        "hold_first_person": "animation.pelagos.prop_small.hold_first_person",
+        "hold_third_person": "animation.pelagos.prop_small.hold_third_person",
+        "idle": "animation.pelagos.egg.float"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "hold_first_person": "c.is_first_person"
+          },
+          {
+            "hold_third_person": "!c.is_first_person"
+          },
+          "idle"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.pelagos_attachable"
+      ]
+    }
+  }
+}

@@ -9,11 +9,13 @@
     },
     "components": {
       "minecraft:display_name": "tile.pelagos:grav_trap_node.name",
-      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:geometry": "geometry.pelagos.grav_trap_node",
       "minecraft:material_instances": {
         "*": {
           "texture": "pelagos_grav_trap_node",
-          "render_method": "opaque"
+          "render_method": "alpha_test",
+          "ambient_occlusion": false,
+          "face_dimming": false
         }
       },
       "minecraft:light_emission": 8,
@@ -26,14 +28,14 @@
       "minecraft:collision_box": false,
       "minecraft:selection_box": {
         "origin": [
-          -6,
-          0,
-          -6
+          -5,
+          1,
+          -5
         ],
         "size": [
-          12,
           10,
-          12
+          11,
+          10
         ]
       },
       "minecraft:light_dampening": 0,

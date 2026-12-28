@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:cyclops_depth_mk1_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:plasteel_ingot"
+      },
+      {
+        "item": "pelagos:ruby"
+      },
+      {
+        "item": "pelagos:ruby"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:plasteel_ingot"
+      }
+    ],
+    "result": {
+      "item": "pelagos:cyclops_depth_mk1",
+      "count": 1
+    }
+  }
+}

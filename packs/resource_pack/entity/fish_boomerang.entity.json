@@ -4,7 +4,8 @@
     "description": {
       "identifier": "pelagos:fish_boomerang",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/pelagos_fish_boomerang"
@@ -12,12 +13,24 @@
       "geometry": {
         "default": "geometry.pelagos.fish_boomerang"
       },
+      "animations": {
+        "idle": "animation.pelagos.fish_boomerang.idle",
+        "swim": "animation.pelagos.fish_boomerang.swim"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "swim": "math.clamp(query.modified_move_speed * 2.5, 0.35, 1.0)"
+          }
+        ]
+      },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.pelagos_fauna"
       ],
       "spawn_egg": {
-        "base_color": "#219ebc",
-        "overlay_color": "#fb8500"
+        "base_color": "#10324f",
+        "overlay_color": "#f7f236"
       }
     }
   }

@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:light_stick_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:battery"
+      },
+      {
+        "item": "pelagos:titanium"
+      },
+      {
+        "item": "minecraft:glass"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:battery"
+      }
+    ],
+    "result": {
+      "item": "pelagos:light_stick",
+      "count": 1
+    }
+  }
+}

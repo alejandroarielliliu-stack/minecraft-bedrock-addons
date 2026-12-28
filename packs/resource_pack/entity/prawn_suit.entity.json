@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "pelagos:prawn_suit",
+      "materials": {
+        "default": "entity_alphatest",
+        "translucent": "entity_alphablend",
+        "emissive": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/pelagos_prawn_suit"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.prawn_suit"
+      },
+      "animations": {
+        "idle": "animation.pelagos.prawn_suit.idle",
+        "walk": "animation.pelagos.prawn_suit.walk"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "walk": "math.clamp(query.ground_speed * 3.0, 0.0, 1.0)"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.pelagos_vehicle"
+      ],
+      "spawn_egg": {
+        "base_color": "#dce4ec",
+        "overlay_color": "#1e4d7b"
+      }
+    }
+  }
+}

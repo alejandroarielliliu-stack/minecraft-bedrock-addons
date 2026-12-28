@@ -4,7 +4,8 @@
     "description": {
       "identifier": "pelagos:cave_crawler",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/pelagos_cave_crawler"
@@ -12,12 +13,24 @@
       "geometry": {
         "default": "geometry.pelagos.cave_crawler"
       },
+      "animations": {
+        "idle": "animation.pelagos.cave_crawler.idle",
+        "walk": "animation.pelagos.cave_crawler.walk"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "walk": "math.clamp(query.modified_move_speed * 2.5, 0.0, 1.0)"
+          }
+        ]
+      },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.pelagos_fauna"
       ],
       "spawn_egg": {
-        "base_color": "#e9c46a",
-        "overlay_color": "#e76f51"
+        "base_color": "#ba434d",
+        "overlay_color": "#4ce4ff"
       }
     }
   }

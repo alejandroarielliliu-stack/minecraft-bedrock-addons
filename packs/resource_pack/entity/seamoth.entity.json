@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "pelagos:seamoth",
+      "materials": {
+        "default": "entity_alphatest",
+        "translucent": "entity_alphablend",
+        "emissive": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/pelagos_seamoth"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.seamoth"
+      },
+      "animations": {
+        "idle": "animation.pelagos.seamoth.idle",
+        "drive": "animation.pelagos.seamoth.drive"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "drive": "math.clamp(query.ground_speed * 2.5, 0.0, 1.0)"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.pelagos_vehicle"
+      ],
+      "spawn_egg": {
+        "base_color": "#e6edf4",
+        "overlay_color": "#f4b942"
+      }
+    }
+  }
+}

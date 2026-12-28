@@ -9,11 +9,13 @@
     },
     "components": {
       "minecraft:display_name": "tile.pelagos:observatory.name",
-      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:geometry": "geometry.pelagos.observatory_block",
       "minecraft:material_instances": {
         "*": {
           "texture": "pelagos_observatory",
-          "render_method": "blend"
+          "render_method": "blend",
+          "ambient_occlusion": false,
+          "face_dimming": false
         }
       },
       "minecraft:light_emission": 3,
@@ -32,7 +34,8 @@
           }
         ]
       },
-      "pelagos:base_piece_behavior": {}
+      "pelagos:base_piece_behavior": {},
+      "minecraft:light_dampening": 0
     }
   }
 }

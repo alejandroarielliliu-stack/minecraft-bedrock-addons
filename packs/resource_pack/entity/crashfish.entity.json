@@ -4,7 +4,8 @@
     "description": {
       "identifier": "pelagos:crashfish",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/pelagos_crashfish"
@@ -12,12 +13,24 @@
       "geometry": {
         "default": "geometry.pelagos.crashfish"
       },
+      "animations": {
+        "idle": "animation.pelagos.crashfish.idle",
+        "swim": "animation.pelagos.crashfish.swim"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "swim": "math.clamp(query.modified_move_speed * 2.5, 0.35, 1.0)"
+          }
+        ]
+      },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.pelagos_fauna"
       ],
       "spawn_egg": {
-        "base_color": "#d62828",
-        "overlay_color": "#ffbe0b"
+        "base_color": "#a81824",
+        "overlay_color": "#fff0a6"
       }
     }
   }

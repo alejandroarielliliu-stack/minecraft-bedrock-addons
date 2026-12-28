@@ -9,11 +9,13 @@
     },
     "components": {
       "minecraft:display_name": "tile.pelagos:scanner_room.name",
-      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:geometry": "geometry.pelagos.scanner_room",
       "minecraft:material_instances": {
         "*": {
           "texture": "pelagos_scanner_room",
-          "render_method": "opaque"
+          "render_method": "blend",
+          "ambient_occlusion": false,
+          "face_dimming": false
         }
       },
       "minecraft:light_emission": 8,
@@ -32,7 +34,8 @@
           }
         ]
       },
-      "pelagos:scanner_room_behavior": {}
+      "pelagos:scanner_room_behavior": {},
+      "minecraft:light_dampening": 0
     }
   }
 }

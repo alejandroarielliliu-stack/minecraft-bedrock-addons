@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:cyclops_docking_repair_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:repair_tool"
+      },
+      {
+        "item": "pelagos:copper_wire"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:repair_tool"
+      }
+    ],
+    "result": {
+      "item": "pelagos:cyclops_docking_repair",
+      "count": 1
+    }
+  }
+}

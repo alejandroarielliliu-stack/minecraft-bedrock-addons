@@ -4,7 +4,8 @@
     "description": {
       "identifier": "pelagos:cuddlefish",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/pelagos_cuddlefish"
@@ -12,12 +13,24 @@
       "geometry": {
         "default": "geometry.pelagos.cuddlefish"
       },
+      "animations": {
+        "idle": "animation.pelagos.cuddlefish.idle",
+        "swim": "animation.pelagos.cuddlefish.swim"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "swim": "math.clamp(query.modified_move_speed * 2.5, 0.35, 1.0)"
+          }
+        ]
+      },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.pelagos_fauna"
       ],
       "spawn_egg": {
-        "base_color": "#4cc9f0",
-        "overlay_color": "#f72585"
+        "base_color": "#3d4f66",
+        "overlay_color": "#eef2f5"
       }
     }
   }

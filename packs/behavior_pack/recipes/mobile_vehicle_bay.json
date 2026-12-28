@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:mobile_vehicle_bay_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:titanium_ingot"
+      },
+      {
+        "item": "pelagos:lubricant"
+      },
+      {
+        "item": "pelagos:power_cell"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:titanium_ingot"
+      }
+    ],
+    "result": {
+      "item": "pelagos:mobile_vehicle_bay",
+      "count": 1
+    }
+  }
+}

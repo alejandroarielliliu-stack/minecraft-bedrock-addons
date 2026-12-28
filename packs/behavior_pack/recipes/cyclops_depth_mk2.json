@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "pelagos:cyclops_depth_mk2_recipe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "pelagos:cyclops_depth_mk1"
+      },
+      {
+        "item": "pelagos:plasteel_ingot"
+      },
+      {
+        "item": "pelagos:nickel_ore"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "pelagos:nickel_ore"
+      }
+    ],
+    "result": {
+      "item": "pelagos:cyclops_depth_mk2",
+      "count": 1
+    }
+  }
+}

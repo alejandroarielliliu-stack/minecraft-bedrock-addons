@@ -1,0 +1,385 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.pelagos.fish_boomerang.idle": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 190) * 0.35",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.fish_boomerang.swim": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 520) * 8",
+            0
+          ]
+        },
+        "wing_top": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 520 - 40) * 14"
+          ]
+        },
+        "wing_bot": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 520 + 140) * 14"
+          ]
+        }
+      }
+    },
+    "animation.pelagos.fish_magmarang.idle": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 190) * 0.35",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.fish_magmarang.swim": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 520) * 8",
+            0
+          ]
+        },
+        "wing_top": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 520 - 40) * 14"
+          ]
+        },
+        "wing_bot": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 520 + 140) * 14"
+          ]
+        }
+      }
+    },
+    "animation.pelagos.fish_eyeye.idle": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 180) * 0.35",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.fish_eyeye.swim": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 460) * 7",
+            0
+          ]
+        },
+        "fins_translucent": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 460 - 65) * 24",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.fish_red_eyeye.idle": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 180) * 0.35",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.fish_red_eyeye.swim": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 480) * 7",
+            0
+          ]
+        },
+        "fins_translucent": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 480 - 65) * 24",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.fish_garryfish.idle": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 180) * 0.35",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.fish_garryfish.swim": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 440) * 7",
+            0
+          ]
+        },
+        "tail": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 440 - 65) * 24",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.fish_holefish.idle": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 180) * 0.35",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.fish_holefish.swim": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 480) * 7",
+            0
+          ]
+        },
+        "tail": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 480 - 65) * 24",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.fish_hoopfish.idle": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 180) * 0.35",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.fish_hoopfish.swim": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 500) * 7",
+            0
+          ]
+        },
+        "tail": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 500 - 65) * 24",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.fish_oculus.idle": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 180) * 0.35",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.fish_oculus.swim": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 460) * 7",
+            0
+          ]
+        },
+        "tail": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 460 - 65) * 24",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.fish_reginald.idle": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 180) * 0.35",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.fish_reginald.swim": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 440) * 7",
+            0
+          ]
+        },
+        "tail": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 440 - 65) * 24",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.fish_hoverfish.idle": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 180) * 0.4",
+            0
+          ]
+        },
+        "pad_fl": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 220) * 8"
+          ]
+        },
+        "pad_fr": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 220 + 180) * 8"
+          ]
+        },
+        "pad_bl": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 220 + 90) * 8"
+          ]
+        },
+        "pad_br": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 220 + 270) * 8"
+          ]
+        }
+      }
+    },
+    "animation.pelagos.fish_hoverfish.swim": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 420) * 6",
+            0
+          ]
+        },
+        "pad_fl": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 420) * 16"
+          ]
+        },
+        "pad_fr": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 420 + 180) * 16"
+          ]
+        },
+        "pad_bl": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 420 + 180) * 16"
+          ]
+        },
+        "pad_br": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 420) * 16"
+          ]
+        },
+        "tail": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 420 - 60) * 24",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

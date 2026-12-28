@@ -9,11 +9,13 @@
     },
     "components": {
       "minecraft:display_name": "tile.pelagos:nuclear_reactor.name",
-      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:geometry": "geometry.pelagos.nuclear_reactor",
       "minecraft:material_instances": {
         "*": {
           "texture": "pelagos_nuclear_reactor",
-          "render_method": "opaque"
+          "render_method": "blend",
+          "ambient_occlusion": false,
+          "face_dimming": false
         }
       },
       "minecraft:light_emission": 8,
@@ -23,7 +25,8 @@
       "minecraft:destructible_by_explosion": {
         "explosion_resistance": 6
       },
-      "pelagos:generator_block": {}
+      "pelagos:generator_block": {},
+      "minecraft:light_dampening": 0
     }
   }
 }

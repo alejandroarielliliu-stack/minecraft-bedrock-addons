@@ -4,7 +4,9 @@
     "description": {
       "identifier": "pelagos:bleeder",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "translucent": "entity_alphablend",
+        "emissive": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/pelagos_bleeder"
@@ -12,12 +14,24 @@
       "geometry": {
         "default": "geometry.pelagos.bleeder"
       },
+      "animations": {
+        "idle": "animation.pelagos.bleeder.idle",
+        "swim": "animation.pelagos.bleeder.swim"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "swim": "math.clamp(query.modified_move_speed * 2.5, 0.35, 1.0)"
+          }
+        ]
+      },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.pelagos_fauna_translucent"
       ],
       "spawn_egg": {
-        "base_color": "#9d0208",
-        "overlay_color": "#ff758f"
+        "base_color": "#a65529",
+        "overlay_color": "#3ec4b3"
       }
     }
   }

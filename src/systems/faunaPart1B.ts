@@ -393,6 +393,7 @@ export class FaunaPart1BSystem {
       for (const ent of nearby) {
         if (!ent.isValid || seenIds.has(ent.id)) continue;
         seenIds.add(ent.id);
+        if (ent.hasTag("pelagos_tamed")) continue;
 
         switch (ent.typeId) {
           case CRABSQUID_ENTITY_ID:

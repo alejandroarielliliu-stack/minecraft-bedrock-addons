@@ -17,7 +17,7 @@ import {
   type HabitatSafeContext,
   type IPart1HabitatProvider,
 } from "../contracts/part1Bridge.js";
-import { clamp } from "../core/mathUtils.js";
+import { clamp, distance3D } from "../core/mathUtils.js";
 import { tryGetBlock } from "../core/playerContext.js";
 import { loadShardedWorldString, saveShardedWorldString } from "../core/shardedStorage.js";
 import type { BeaconSystem } from "./beacons.js";
@@ -28,6 +28,7 @@ export const MEDKIT_FABRICATOR_BLOCK_ID = "pelagos:medkit_fabricator";
 export const MEDKIT_FABRICATOR_COMPONENT_ID = "pelagos:medkit_fabricator_behavior";
 export const LIFEPOD_LOCKER_BLOCK_ID = "pelagos:lifepod_locker";
 export const LIFEPOD_LOCKER_COMPONENT_ID = "pelagos:lifepod_locker_behavior";
+export const LIFEPOD_VISUAL_ENTITY_ID = "pelagos:lifepod_5";
 
 const LIFEPOD_SHARD_PREFIX = "pelagos:lifepod5_v1";
 const MEDKITS_SHARD_PREFIX = "pelagos:medkit_fabs_v1";
@@ -58,6 +59,7 @@ interface LifepodRecord {
   readonly origin: Vector3;
   readonly size: { x: number; y: number; z: number };
   starterItems: { itemId: string; count: number; label: string }[];
+  visualEntityId?: string;
 }
 
 export function rollMedkitIntervalSeconds(random: () => number = Math.random): number {
@@ -259,8 +261,57 @@ export class LifepodSystem {
       "lifepod"
     );
 
+    this.ensureVisualEntity(dimension);
     this.saveAll();
     return { x: ox + 2.5, y: oy + 1.0, z: oz + 2.5 };
+  }
+
+  /**
+   * Asegura que la entidad visual 3D anclada `pelagos:lifepod_5` (sin gravedad, invulnerable,
+   * sin colisión bloqueante) esté sincronizada sobre la Cápsula Salvavidas 5.
+   */
+  public ensureVisualEntity(dimension?: Dimension): boolean {
+    if (!this.lifepod) return false;
+    const lp = this.lifepod;
+    const anchor: Vector3 = {
+      x: lp.origin.x + lp.size.x * 0.5,
+      y: lp.origin.y + 0.1,
+      z: lp.origin.z + lp.size.z * 0.5,
+    };
+
+    if (lp.visualEntityId) {
+      try {
+        const existing = world.getEntity(lp.visualEntityId);
+        if (existing?.isValid) return true;
+      } catch {
+        // Re-buscar o re-spawnear
+      }
+    }
+
+    let dim: Dimension;
+    try {
+      dim = dimension ?? world.getDimension(lp.dimensionId);
+    } catch {
+      return false;
+    }
+
+    try {
+      const nearby = dim.getEntities({
+        type: LIFEPOD_VISUAL_ENTITY_ID,
+        location: anchor,
+        maxDistance: 6,
+      });
+      if (nearby.length > 0 && nearby[0]?.isValid) {
+        lp.visualEntityId = nearby[0].id;
+        return true;
+      }
+      const spawned = dim.spawnEntity(LIFEPOD_VISUAL_ENTITY_ID, anchor);
+      spawned.addTag("pelagos_lifepod_visual");
+      lp.visualEntityId = spawned.id;
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   private getHabitatIfInside(dimensionId: string, loc: Vector3): HabitatSafeContext | undefined {
@@ -406,6 +457,24 @@ export class LifepodSystem {
       if (next !== fab) {
         this.medkitFabs.set(id, next);
         changed = true;
+      }
+    }
+
+    if (this.lifepod) {
+      const center: Vector3 = {
+        x: this.lifepod.origin.x + this.lifepod.size.x * 0.5,
+        y: this.lifepod.origin.y + 1,
+        z: this.lifepod.origin.z + this.lifepod.size.z * 0.5,
+      };
+      const near = world
+        .getAllPlayers()
+        .some((p) => p.isValid && p.dimension.id === this.lifepod!.dimensionId && distance3D(p.location, center) <= 48);
+      if (near) {
+        const prevId = this.lifepod.visualEntityId;
+        this.ensureVisualEntity();
+        if (this.lifepod.visualEntityId !== prevId) {
+          changed = true;
+        }
       }
     }
 

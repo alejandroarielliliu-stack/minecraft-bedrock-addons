@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "pelagos:pda",
+      "materials": {
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/attachables/pelagos_pda"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.pda"
+      },
+      "animations": {
+        "hold_first_person": "animation.pelagos.tool.hold_first_person",
+        "hold_third_person": "animation.pelagos.tool.hold_third_person",
+        "idle": "animation.pelagos.pda.idle"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "hold_first_person": "c.is_first_person"
+          },
+          {
+            "hold_third_person": "!c.is_first_person"
+          },
+          "idle"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.pelagos_attachable"
+      ]
+    }
+  }
+}

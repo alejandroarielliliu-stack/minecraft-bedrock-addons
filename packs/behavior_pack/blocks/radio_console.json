@@ -9,11 +9,13 @@
     },
     "components": {
       "minecraft:display_name": "tile.pelagos:radio_console.name",
-      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:geometry": "geometry.pelagos.radio_console",
       "minecraft:material_instances": {
         "*": {
           "texture": "pelagos_radio_console",
-          "render_method": "opaque"
+          "render_method": "alpha_test",
+          "ambient_occlusion": false,
+          "face_dimming": false
         }
       },
       "minecraft:light_emission": 5,
@@ -23,7 +25,8 @@
       "minecraft:destructible_by_explosion": {
         "explosion_resistance": 6
       },
-      "pelagos:radio_console_behavior": {}
+      "pelagos:radio_console_behavior": {},
+      "minecraft:light_dampening": 0
     }
   }
 }

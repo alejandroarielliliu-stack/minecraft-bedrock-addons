@@ -1,0 +1,34 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "pelagos:mobile_vehicle_bay",
+      "materials": {
+        "default": "entity_alphatest",
+        "translucent": "entity_alphablend",
+        "emissive": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/pelagos_mobile_vehicle_bay"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.mobile_vehicle_bay"
+      },
+      "animations": {
+        "idle": "animation.pelagos.mobile_vehicle_bay.idle"
+      },
+      "scripts": {
+        "animate": [
+          "idle"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.pelagos_vehicle"
+      ],
+      "spawn_egg": {
+        "base_color": "#e2e8f0",
+        "overlay_color": "#22e6ff"
+      }
+    }
+  }
+}

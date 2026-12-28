@@ -4,7 +4,9 @@
     "description": {
       "identifier": "pelagos:ghost_leviathan_juvenile",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "translucent": "entity_alphablend",
+        "emissive": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/pelagos_ghost_leviathan_juvenile"
@@ -12,12 +14,24 @@
       "geometry": {
         "default": "geometry.pelagos.ghost_leviathan_juvenile"
       },
+      "animations": {
+        "idle": "animation.pelagos.ghost_leviathan_juvenile.idle",
+        "swim": "animation.pelagos.ghost_leviathan_juvenile.swim"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "swim": "math.clamp(query.modified_move_speed * 2.5, 0.35, 1.0)"
+          }
+        ]
+      },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.pelagos_fauna_translucent"
       ],
       "spawn_egg": {
-        "base_color": "#0096c7",
-        "overlay_color": "#caf0f8"
+        "base_color": "#55d2ff",
+        "overlay_color": "#ccf5ff"
       }
     }
   }

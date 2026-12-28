@@ -1,0 +1,44 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "pelagos:neptune_escape_rocket",
+      "materials": {
+        "default": "entity_alphatest",
+        "translucent": "entity_alphablend",
+        "emissive": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/pelagos_neptune_escape_rocket"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.neptune_escape_rocket"
+      },
+      "animations": {
+        "stage_gantry": "animation.pelagos.neptune_escape_rocket.stage_gantry",
+        "stage_boosters": "animation.pelagos.neptune_escape_rocket.stage_boosters",
+        "stage_fuel": "animation.pelagos.neptune_escape_rocket.stage_fuel",
+        "stage_complete": "animation.pelagos.neptune_escape_rocket.stage_complete"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "stage_gantry": "q.variant == 0"
+          },
+          {
+            "stage_boosters": "q.variant == 1"
+          },
+          {
+            "stage_fuel": "q.variant == 2"
+          },
+          {
+            "stage_complete": "q.variant >= 3"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.pelagos_vehicle"
+      ]
+    }
+  }
+}

@@ -4,7 +4,9 @@
     "description": {
       "identifier": "pelagos:crabsnake",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "translucent": "entity_alphablend",
+        "emissive": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/pelagos_crabsnake"
@@ -12,12 +14,24 @@
       "geometry": {
         "default": "geometry.pelagos.crabsnake"
       },
+      "animations": {
+        "idle": "animation.pelagos.crabsnake.idle",
+        "swim": "animation.pelagos.crabsnake.swim"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "swim": "math.clamp(query.modified_move_speed * 2.5, 0.35, 1.0)"
+          }
+        ]
+      },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.pelagos_fauna_translucent"
       ],
       "spawn_egg": {
-        "base_color": "#b5179e",
-        "overlay_color": "#ff4d6d"
+        "base_color": "#e3398c",
+        "overlay_color": "#a4d8f5"
       }
     }
   }

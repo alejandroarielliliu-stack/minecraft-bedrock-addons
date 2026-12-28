@@ -4,7 +4,8 @@
     "description": {
       "identifier": "pelagos:shuttlebug",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/pelagos_shuttlebug"
@@ -12,12 +13,24 @@
       "geometry": {
         "default": "geometry.pelagos.shuttlebug"
       },
+      "animations": {
+        "idle": "animation.pelagos.shuttlebug.idle",
+        "swim": "animation.pelagos.shuttlebug.swim"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "swim": "math.clamp(query.modified_move_speed * 2.5, 0.35, 1.0)"
+          }
+        ]
+      },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.pelagos_fauna"
       ],
       "spawn_egg": {
-        "base_color": "#52b788",
-        "overlay_color": "#90e0ef"
+        "base_color": "#362f2c",
+        "overlay_color": "#ff7714"
       }
     }
   }

@@ -1,0 +1,558 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.pelagos.bulkhead.open": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.75,
+      "bones": {
+        "door": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.75": [
+              0,
+              -95,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.pelagos.base_hatch.open": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.65,
+      "bones": {
+        "handle": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.3": [
+              0,
+              0,
+              120
+            ]
+          }
+        },
+        "door": {
+          "rotation": {
+            "0.25": [
+              0,
+              0,
+              0
+            ],
+            "0.65": [
+              0,
+              -90,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.pelagos.creature_decoy.pulse": {
+      "loop": true,
+      "bones": {
+        "decoy": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 180) * 0.6",
+            0
+          ],
+          "rotation": [
+            0,
+            "query.anim_time * 45",
+            0
+          ]
+        },
+        "beacon_glow": {
+          "scale": [
+            "0.9 + math.sin(query.anim_time * 420) * 0.16",
+            "0.9 + math.sin(query.anim_time * 420) * 0.16",
+            "0.9 + math.sin(query.anim_time * 420) * 0.16"
+          ]
+        }
+      }
+    },
+    "animation.pelagos.flare.burn": {
+      "loop": true,
+      "bones": {
+        "flame_glow": {
+          "scale": [
+            "0.92 + math.sin(query.anim_time * 720) * 0.12",
+            "0.88 + math.cos(query.anim_time * 640) * 0.18",
+            "0.92 + math.sin(query.anim_time * 720) * 0.12"
+          ]
+        }
+      }
+    },
+    "animation.pelagos.egg.float": {
+      "loop": true,
+      "bones": {
+        "egg": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 110) * 0.45",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 50) * 8",
+            0
+          ]
+        },
+        "egg_translucent": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 110) * 0.45",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 50) * 8",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.pathfinder_disc.float": {
+      "loop": true,
+      "bones": {
+        "holo_glow": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 160) * 0.4",
+            0
+          ]
+        }
+      }
+    },
+    "animation.pelagos.pda.idle": {
+      "loop": true,
+      "bones": {
+        "screen_glow": {
+          "scale": [
+            1,
+            1,
+            "0.96 + math.sin(query.anim_time * 140) * 0.04"
+          ]
+        }
+      }
+    },
+    "animation.pelagos.prop_small.hold_first_person": {
+      "loop": true,
+      "bones": {
+        "egg": {
+          "position": [
+            4.5,
+            19,
+            -5.5
+          ],
+          "rotation": [
+            10,
+            -25,
+            0
+          ],
+          "scale": 0.65
+        },
+        "egg_translucent": {
+          "position": [
+            4.5,
+            19,
+            -5.5
+          ],
+          "rotation": [
+            10,
+            -25,
+            0
+          ],
+          "scale": 0.65
+        },
+        "cap": {
+          "position": [
+            4.5,
+            19,
+            -5.5
+          ],
+          "rotation": [
+            12,
+            -25,
+            0
+          ],
+          "scale": 0.65
+        },
+        "cap_translucent": {
+          "position": [
+            4.5,
+            19,
+            -5.5
+          ],
+          "rotation": [
+            12,
+            -25,
+            0
+          ],
+          "scale": 0.65
+        },
+        "sack": {
+          "position": [
+            4.5,
+            19,
+            -5.5
+          ],
+          "rotation": [
+            12,
+            -25,
+            0
+          ],
+          "scale": 0.65
+        },
+        "melon": {
+          "position": [
+            4.5,
+            19,
+            -5.5
+          ],
+          "rotation": [
+            12,
+            -25,
+            0
+          ],
+          "scale": 0.65
+        },
+        "coral": {
+          "position": [
+            4.5,
+            19,
+            -5.5
+          ],
+          "rotation": [
+            12,
+            -25,
+            0
+          ],
+          "scale": 0.55
+        },
+        "fan": {
+          "position": [
+            4.5,
+            19.5,
+            -5.5
+          ],
+          "rotation": [
+            18,
+            -25,
+            0
+          ],
+          "scale": 0.6
+        },
+        "stems": {
+          "position": [
+            4.5,
+            18.5,
+            -5.5
+          ],
+          "rotation": [
+            12,
+            -25,
+            0
+          ],
+          "scale": 0.52
+        }
+      }
+    },
+    "animation.pelagos.prop_small.hold_third_person": {
+      "loop": true,
+      "bones": {
+        "egg": {
+          "position": [
+            0,
+            18.5,
+            -2.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.55
+        },
+        "egg_translucent": {
+          "position": [
+            0,
+            18.5,
+            -2.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.55
+        },
+        "cap": {
+          "position": [
+            0,
+            18.5,
+            -2.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.55
+        },
+        "cap_translucent": {
+          "position": [
+            0,
+            18.5,
+            -2.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.55
+        },
+        "sack": {
+          "position": [
+            0,
+            18.5,
+            -2.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.55
+        },
+        "melon": {
+          "position": [
+            0,
+            18.5,
+            -2.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.55
+        },
+        "coral": {
+          "position": [
+            0,
+            18.5,
+            -2.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.48
+        },
+        "fan": {
+          "position": [
+            0,
+            18.5,
+            -2.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.52
+        },
+        "stems": {
+          "position": [
+            0,
+            18.2,
+            -2.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.45
+        }
+      }
+    },
+    "animation.pelagos.prop_tall.hold_first_person": {
+      "loop": true,
+      "bones": {
+        "stalk": {
+          "position": [
+            4.5,
+            17,
+            -5.5
+          ],
+          "rotation": [
+            8,
+            -22,
+            0
+          ],
+          "scale": 0.42
+        },
+        "root_trunk": {
+          "position": [
+            4.5,
+            16.5,
+            -5.5
+          ],
+          "rotation": [
+            8,
+            -22,
+            0
+          ],
+          "scale": 0.34
+        },
+        "tree": {
+          "position": [
+            4.5,
+            16.5,
+            -5.5
+          ],
+          "rotation": [
+            8,
+            -22,
+            0
+          ],
+          "scale": 0.32
+        },
+        "bush": {
+          "position": [
+            4.5,
+            17,
+            -5.5
+          ],
+          "rotation": [
+            8,
+            -22,
+            0
+          ],
+          "scale": 0.32
+        },
+        "plant": {
+          "position": [
+            4.5,
+            17.5,
+            -5.5
+          ],
+          "rotation": [
+            8,
+            -22,
+            0
+          ],
+          "scale": 0.44
+        },
+        "base": {
+          "position": [
+            4.5,
+            17,
+            -5.5
+          ],
+          "rotation": [
+            8,
+            -22,
+            0
+          ],
+          "scale": 0.4
+        }
+      }
+    },
+    "animation.pelagos.prop_tall.hold_third_person": {
+      "loop": true,
+      "bones": {
+        "stalk": {
+          "position": [
+            0,
+            17.5,
+            -2.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.38
+        },
+        "root_trunk": {
+          "position": [
+            0,
+            17,
+            -2.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.3
+        },
+        "tree": {
+          "position": [
+            0,
+            17,
+            -2.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.28
+        },
+        "bush": {
+          "position": [
+            0,
+            17.2,
+            -2.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.28
+        },
+        "plant": {
+          "position": [
+            0,
+            17.8,
+            -2.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.4
+        },
+        "base": {
+          "position": [
+            0,
+            17.5,
+            -2.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.36
+        }
+      }
+    }
+  }
+}

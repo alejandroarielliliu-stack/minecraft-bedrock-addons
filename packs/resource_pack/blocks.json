@@ -291,5 +291,105 @@
   },
   "pelagos:power_transmitter": {
     "sound": "metal"
+  },
+  "pelagos:acid_mushroom_node": {
+    "sound": "coral",
+    "textures": "pelagos_acid_mushroom"
+  },
+  "pelagos:deep_shroom_node": {
+    "sound": "coral",
+    "textures": "pelagos_deep_shroom"
+  },
+  "pelagos:gel_sack_node": {
+    "sound": "coral",
+    "textures": "pelagos_gel_sack"
+  },
+  "pelagos:creepvine_node": {
+    "sound": "coral",
+    "textures": "pelagos_creepvine_seed_cluster"
+  },
+  "pelagos:table_coral_node": {
+    "sound": "coral",
+    "textures": "pelagos_table_coral"
+  },
+  "pelagos:brain_coral_node": {
+    "sound": "coral",
+    "textures": "pelagos_brain_coral"
+  },
+  "pelagos:bulb_bush_node": {
+    "sound": "coral",
+    "textures": "pelagos_bulb_bush"
+  },
+  "pelagos:sea_crown_node": {
+    "sound": "coral",
+    "textures": "pelagos_sea_crown"
+  },
+  "pelagos:ghost_weed_node": {
+    "sound": "coral",
+    "textures": "pelagos_ghost_weed"
+  },
+  "pelagos:eye_stalk_node": {
+    "sound": "coral",
+    "textures": "pelagos_eye_stalk"
+  },
+  "pelagos:fungal_sample_node": {
+    "sound": "coral",
+    "textures": "pelagos_fungal_sample"
+  },
+  "pelagos:blood_oil_node": {
+    "sound": "coral",
+    "textures": "pelagos_blood_oil_plant"
+  },
+  "pelagos:marblemelon_node": {
+    "sound": "coral",
+    "textures": "pelagos_marblemelon"
+  },
+  "pelagos:chinese_potato_node": {
+    "sound": "coral",
+    "textures": "pelagos_chinese_potato_plant"
+  },
+  "pelagos:supply_crate": {
+    "sound": "metal",
+    "textures": "pelagos_supply_crate"
+  },
+  "pelagos:time_capsule": {
+    "sound": "metal",
+    "textures": "pelagos_time_capsule"
+  },
+  "pelagos:light_stick": {
+    "sound": "glass",
+    "textures": "pelagos_light_stick"
+  },
+  "pelagos:desk": {
+    "sound": "metal",
+    "textures": "pelagos_desk"
+  },
+  "pelagos:trash_can": {
+    "sound": "metal",
+    "textures": "pelagos_trash_can"
+  },
+  "pelagos:vehicle_upgrade_console": {
+    "sound": "metal",
+    "textures": "pelagos_vehicle_upgrade_console"
+  },
+  "pelagos:cyclops_helm": {
+    "sound": "metal",
+    "textures": "pelagos_cyclops_helm"
+  },
+  "pelagos:cyclops_panel": {
+    "sound": "metal",
+    "textures": "pelagos_cyclops_panel"
+  },
+  "pelagos:cyclops_engine_console": {
+    "sound": "metal",
+    "textures": "pelagos_cyclops_engine_console"
+  },
+  "pelagos:cyclops_dock_console": {
+    "sound": "metal",
+    "textures": "pelagos_cyclops_dock_console"
+  },
+  "pelagos:cyclops_hatch": {
+    "sound": "metal",
+    "textures": "pelagos_cyclops_hatch"
   }
 }

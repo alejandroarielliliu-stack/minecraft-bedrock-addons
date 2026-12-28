@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "pelagos:pathfinder",
+      "materials": {
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/attachables/pelagos_pathfinder"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.pathfinder"
+      },
+      "animations": {
+        "hold_first_person": "animation.pelagos.tool.hold_first_person",
+        "hold_third_person": "animation.pelagos.tool.hold_third_person"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "hold_first_person": "c.is_first_person"
+          },
+          {
+            "hold_third_person": "!c.is_first_person"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.pelagos_attachable"
+      ]
+    }
+  }
+}

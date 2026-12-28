@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pelagos:mobile_vehicle_bay",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "pelagos_mobile_vehicle_bay",
+      "minecraft:max_stack_size": 1,
+      "minecraft:display_name": {
+        "value": "item.pelagos:mobile_vehicle_bay.name"
+      },
+      "pelagos:mvb_deploy_behavior": {}
+    }
+  }
+}

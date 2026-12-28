@@ -291,6 +291,81 @@
     },
     "pelagos_power_transmitter": {
       "textures": "textures/blocks/pelagos_power_transmitter"
+    },
+    "pelagos_acid_mushroom": {
+      "textures": "textures/blocks/pelagos_acid_mushroom"
+    },
+    "pelagos_deep_shroom": {
+      "textures": "textures/blocks/pelagos_deep_shroom"
+    },
+    "pelagos_gel_sack": {
+      "textures": "textures/blocks/pelagos_gel_sack"
+    },
+    "pelagos_creepvine_seed_cluster": {
+      "textures": "textures/blocks/pelagos_creepvine_seed_cluster"
+    },
+    "pelagos_table_coral": {
+      "textures": "textures/blocks/pelagos_table_coral"
+    },
+    "pelagos_brain_coral": {
+      "textures": "textures/blocks/pelagos_brain_coral"
+    },
+    "pelagos_bulb_bush": {
+      "textures": "textures/blocks/pelagos_bulb_bush"
+    },
+    "pelagos_sea_crown": {
+      "textures": "textures/blocks/pelagos_sea_crown"
+    },
+    "pelagos_ghost_weed": {
+      "textures": "textures/blocks/pelagos_ghost_weed"
+    },
+    "pelagos_eye_stalk": {
+      "textures": "textures/blocks/pelagos_eye_stalk"
+    },
+    "pelagos_fungal_sample": {
+      "textures": "textures/blocks/pelagos_fungal_sample"
+    },
+    "pelagos_blood_oil_plant": {
+      "textures": "textures/blocks/pelagos_blood_oil_plant"
+    },
+    "pelagos_marblemelon": {
+      "textures": "textures/blocks/pelagos_marblemelon"
+    },
+    "pelagos_chinese_potato_plant": {
+      "textures": "textures/blocks/pelagos_chinese_potato_plant"
+    },
+    "pelagos_supply_crate": {
+      "textures": "textures/blocks/pelagos_supply_crate"
+    },
+    "pelagos_time_capsule": {
+      "textures": "textures/blocks/pelagos_time_capsule"
+    },
+    "pelagos_light_stick": {
+      "textures": "textures/blocks/pelagos_light_stick"
+    },
+    "pelagos_desk": {
+      "textures": "textures/blocks/pelagos_desk"
+    },
+    "pelagos_trash_can": {
+      "textures": "textures/blocks/pelagos_trash_can"
+    },
+    "pelagos_vehicle_upgrade_console": {
+      "textures": "textures/blocks/pelagos_vehicle_upgrade_console"
+    },
+    "pelagos_cyclops_helm": {
+      "textures": "textures/blocks/pelagos_cyclops_helm"
+    },
+    "pelagos_cyclops_panel": {
+      "textures": "textures/blocks/pelagos_cyclops_panel"
+    },
+    "pelagos_cyclops_engine_console": {
+      "textures": "textures/blocks/pelagos_cyclops_engine_console"
+    },
+    "pelagos_cyclops_dock_console": {
+      "textures": "textures/blocks/pelagos_cyclops_dock_console"
+    },
+    "pelagos_cyclops_hatch": {
+      "textures": "textures/blocks/pelagos_cyclops_hatch"
     }
   }
 }

@@ -4,7 +4,8 @@
     "description": {
       "identifier": "pelagos:fish_reginald",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/pelagos_fish_reginald"
@@ -12,12 +13,24 @@
       "geometry": {
         "default": "geometry.pelagos.fish_reginald"
       },
+      "animations": {
+        "idle": "animation.pelagos.fish_reginald.idle",
+        "swim": "animation.pelagos.fish_reginald.swim"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "swim": "math.clamp(query.modified_move_speed * 2.5, 0.35, 1.0)"
+          }
+        ]
+      },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.pelagos_fauna"
       ],
       "spawn_egg": {
-        "base_color": "#3a86ff",
-        "overlay_color": "#ffbe0b"
+        "base_color": "#1da882",
+        "overlay_color": "#d952c0"
       }
     }
   }

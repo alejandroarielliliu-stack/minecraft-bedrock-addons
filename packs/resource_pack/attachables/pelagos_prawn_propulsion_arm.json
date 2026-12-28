@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "pelagos:prawn_propulsion_arm",
+      "materials": {
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/pelagos_prawn_propulsion_arm"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.prawn_propulsion_arm"
+      },
+      "animations": {
+        "hold_first_person": "animation.pelagos.tool.hold_first_person",
+        "hold_third_person": "animation.pelagos.tool.hold_third_person",
+        "active": "animation.pelagos.prawn_propulsion_arm.active"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "hold_first_person": "c.is_first_person"
+          },
+          {
+            "hold_third_person": "!c.is_first_person"
+          },
+          "active"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.pelagos_attachable"
+      ]
+    }
+  }
+}

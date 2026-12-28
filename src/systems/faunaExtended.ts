@@ -189,7 +189,11 @@ export class FaunaExtendedSystem {
       const target = event.hitEntity;
       if (!(attacker instanceof Player) || !target.isValid) return;
 
-      if (target.typeId === AMPEEL_ENTITY_ID && !this.gameModes.isCreative(attacker)) {
+      if (
+        target.typeId === AMPEEL_ENTITY_ID &&
+        !target.hasTag("pelagos_tamed") &&
+        !this.gameModes.isCreative(attacker)
+      ) {
         this.applySubnauticaDamage(attacker, computeAmpeelDamage("melee_thorns"), EntityDamageCause.lightning);
         try {
           attacker.dimension.spawnParticle("minecraft:blue_flame_particle", attacker.location);
@@ -335,6 +339,9 @@ export class FaunaExtendedSystem {
       for (const ent of nearby) {
         if (!ent.isValid || processedEntities.has(ent.id)) continue;
         processedEntities.add(ent.id);
+        if (ent.hasTag("pelagos_tamed") && ent.typeId !== CUDDLEFISH_ENTITY_ID) {
+          continue;
+        }
 
         switch (ent.typeId) {
           case GASOPOD_ENTITY_ID:

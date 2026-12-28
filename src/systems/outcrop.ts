@@ -16,6 +16,7 @@ import {
   type OutcropConfig,
 } from "../config/outcrop_config.js";
 import { ION_CUBE_ITEM_ID, KYANITE_ITEM_ID } from "../config/resources.js";
+import { PelagosBridge } from "../contracts/part1Bridge.js";
 import { drawWeightedShuffleBag, rollLargeDepositKyanite } from "../core/shuffle_bag.js";
 
 const ION_FABRICATOR_COOLDOWN_TICKS = 60 * 20; // Regenera 1 Cubo de Iones infinito cada 60 s
@@ -141,10 +142,24 @@ export function registerOutcropComponent(startup: StartupEvent): void {
     },
   });
 
-  // Gran Depósito de Cianita (11 chunks, 25% doble gota)
+  // Gran Depósito de Cianita (11 chunks, 25% doble gota; exclusivo de Brazo Taladro P.R.A.W.N. en Survival)
   startup.blockComponentRegistry.registerCustomComponent("pelagos:large_deposit", {
     onPlayerBreak({ player, block, brokenBlockPermutation }) {
       if (!player || brokenBlockPermutation.type.id !== LARGE_DEPOSIT_KYANITE_BLOCK_ID) return;
+      const isCreative = player.getGameMode() === GameMode.Creative;
+      const vehicle = PelagosBridge.getPlayerVehicle(player);
+      if (!isCreative && vehicle?.kind !== "prawn") {
+        // Restaurar el depósito en Survival si se intentó picar a mano sin Traje P.R.A.W.N.
+        try {
+          block.setType(LARGE_DEPOSIT_KYANITE_BLOCK_ID);
+        } catch {
+          // Ignorar
+        }
+        player.sendMessage(
+          "§e[Depósito Grande de Cianita]§r Demasiado duro para picar a mano. Usa un §bTraje P.R.A.W.N. con Brazo Taladro§r (`pelagos:prawn_drill_arm`)."
+        );
+        return;
+      }
       const amount = rollLargeDepositKyanite(Math.random);
       const center = block.center();
       try {

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "pelagos:sea_crown_seed",
+      "materials": {
+        "default": "entity_alphatest",
+        "emissive": "entity_emissive_alpha",
+        "translucent": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/blocks/pelagos_sea_crown"
+      },
+      "geometry": {
+        "default": "geometry.pelagos.sea_crown"
+      },
+      "animations": {
+        "hold_first_person": "animation.pelagos.prop_small.hold_first_person",
+        "hold_third_person": "animation.pelagos.prop_small.hold_third_person"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "hold_first_person": "c.is_first_person"
+          },
+          {
+            "hold_third_person": "!c.is_first_person"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.pelagos_attachable_translucent"
+      ]
+    }
+  }
+}
