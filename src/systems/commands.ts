@@ -255,6 +255,12 @@ function giveOrDropItem(player: Player, stack: ItemStack): void {
   }
 }
 
+// ItemStack limita las cantidades al tamaño de pila, que para estos objetos es 1.
+function givePair(player: Player, itemId: string): void {
+  giveOrDropItem(player, new ItemStack(itemId, 1));
+  giveOrDropItem(player, new ItemStack(itemId, 1));
+}
+
 function equipSafely(player: Player, slot: EquipmentSlot, itemId: string): void {
   const equippable = player.getComponent(EntityComponentTypes.Equippable);
   if (!equippable) {
@@ -422,7 +428,7 @@ export function registerPelagosCommands(
           giveOrDropItem(entity, new ItemStack(NUCLEAR_REACTOR_BLOCK_ID, 1));
           giveOrDropItem(entity, new ItemStack(NUCLEAR_WASTE_DISPOSAL_BLOCK_ID, 1));
           giveOrDropItem(entity, new ItemStack(WATER_FILTRATION_BLOCK_ID, 1));
-          giveOrDropItem(entity, new ItemStack(REACTOR_ROD_ITEM_ID, 2));
+          givePair(entity, REACTOR_ROD_ITEM_ID);
           entity.sendMessage(
             "§3[PELAGOS]§r Pack de Base + Energía entregado (Constructor, Impulsor, generadores, Filtradora y Papelera)."
           );
@@ -445,7 +451,7 @@ export function registerPelagosCommands(
           giveOrDropItem(entity, new ItemStack(RADIATION_SUIT_ITEM_ID, 1));
           giveOrDropItem(entity, new ItemStack(RADIATION_GLOVES_ITEM_ID, 1));
           giveOrDropItem(entity, new ItemStack("pelagos:cured_peeper", 4));
-          giveOrDropItem(entity, new ItemStack("pelagos:cooked_peeper", 2));
+          givePair(entity, "pelagos:cooked_peeper");
           giveOrDropItem(entity, new ItemStack("pelagos:large_filtered_water", 4));
           giveOrDropItem(entity, new ItemStack(ENZYME_42_ITEM_ID, 1));
           giveOrDropItem(entity, new ItemStack(ION_CUBE_ITEM_ID, 4));
@@ -480,7 +486,7 @@ export function registerPelagosCommands(
           giveOrDropItem(entity, new ItemStack(CREATURE_DECOY_ITEM_ID, 3));
           giveOrDropItem(entity, new ItemStack(FIRST_AID_KIT_ITEM_ID, 2));
           // Semillas y cultivos clave
-          giveOrDropItem(entity, new ItemStack("pelagos:marblemelon", 2));
+          givePair(entity, "pelagos:marblemelon");
           giveOrDropItem(entity, new ItemStack("pelagos:chinese_potato", 2));
           giveOrDropItem(entity, new ItemStack("pelagos:gel_sack", 2));
           giveOrDropItem(entity, new ItemStack("pelagos:brain_coral_sample", 2));
@@ -505,7 +511,7 @@ export function registerPelagosCommands(
           giveOrDropItem(entity, new ItemStack(BED_BLOCK_ID, 1));
           giveOrDropItem(entity, new ItemStack(BATTERY_CHARGER_BLOCK_ID, 1));
           giveOrDropItem(entity, new ItemStack(POWER_CELL_CHARGER_BLOCK_ID, 1));
-          giveOrDropItem(entity, new ItemStack(BATTERY_ITEM_ID, 2));
+          givePair(entity, BATTERY_ITEM_ID);
           giveOrDropItem(entity, new ItemStack(POWER_CELL_ITEM_ID, 1));
           giveOrDropItem(entity, new ItemStack(COFFEE_MACHINE_BLOCK_ID, 1));
           giveOrDropItem(entity, new ItemStack(VENDING_MACHINE_BLOCK_ID, 1));
@@ -686,7 +692,7 @@ export function registerPelagosCommands(
           giveOrDropItem(entity, new ItemStack(CYCLOPS_ENGINE_EFFICIENCY_ID, 1));
           giveOrDropItem(entity, new ItemStack(CYCLOPS_DOCKING_REPAIR_ID, 1));
           // Soporte de cabina y mantenimiento
-          giveOrDropItem(entity, new ItemStack(ION_POWER_CELL_ITEM_ID, 2));
+          givePair(entity, ION_POWER_CELL_ITEM_ID);
           giveOrDropItem(entity, new ItemStack(REPAIR_TOOL_ITEM_ID, 1));
           giveOrDropItem(entity, new ItemStack(FIRE_EXTINGUISHER_ITEM_ID, 1));
           giveOrDropItem(entity, new ItemStack(CREATURE_DECOY_ITEM_ID, 4));
@@ -924,7 +930,7 @@ export function registerPelagosCommands(
     {
       name: "pelagos:leviathan",
       description: "Consulta conteo vivo/muerto de Leviatanes fijos (25/6/3), prueba el Void o reinicia el registro.",
-      permissionLevel: CommandPermissionLevel.Any,
+      permissionLevel: CommandPermissionLevel.Admin,
       cheatsRequired: false,
       optionalParameters: [
         {
@@ -992,7 +998,7 @@ export function registerPelagosCommands(
     {
       name: "pelagos:lifepod",
       description: "Despliega la Cápsula Salvavidas 5 (Fabricador, Botiquines, Radio y Taquilla).",
-      permissionLevel: CommandPermissionLevel.Any,
+      permissionLevel: CommandPermissionLevel.Admin,
       cheatsRequired: false,
     },
     (origin) => {
@@ -1011,6 +1017,12 @@ export function registerPelagosCommands(
           entity.location.x,
           entity.location.z
         );
+        if (!insidePos) {
+          entity.sendMessage(ctx.lifepod.hasLifepod()
+            ? "§eLa cápsula 5 ya está desplegada. Consulta la baliza."
+            : "§eBusca una superficie de agua libre de 5 × 5 en el mundo principal.");
+          return;
+        }
         try {
           entity.teleport(insidePos, { dimension: entity.dimension });
         } catch {
@@ -1030,7 +1042,7 @@ export function registerPelagosCommands(
     {
       name: "pelagos:mode",
       description: "Cambia o consulta el modo de juego de PELAGOS (survival, freedom, hardcore, creative).",
-      permissionLevel: CommandPermissionLevel.Any,
+      permissionLevel: CommandPermissionLevel.Admin,
       cheatsRequired: false,
       optionalParameters: [
         {
@@ -1071,7 +1083,7 @@ export function registerPelagosCommands(
     {
       name: "pelagos:event",
       description: "Dispara o ajusta eventos del mundo (Aurora, Sunbeam, Eclipse, Kharaa, QEP, escala Y).",
-      permissionLevel: CommandPermissionLevel.Any,
+      permissionLevel: CommandPermissionLevel.Admin,
       cheatsRequired: false,
       mandatoryParameters: [
         {

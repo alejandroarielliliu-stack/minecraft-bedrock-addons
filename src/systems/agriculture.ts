@@ -235,7 +235,7 @@ export class AgricultureSystem {
       ...(planter.slots.length > 0
         ? planter.slots.map((s, idx) => {
             const spec = PLANT_BY_ID.get(s.cropId);
-            const pct = Math.min(100, Math.round((s.elapsedSeconds / s.requiredSeconds) * 100));
+            const pct = Math.min(100, Math.floor((s.elapsedSeconds / s.requiredSeconds) * 100));
             const status =
               pct >= 100
                 ? "§aMADURO"
@@ -260,10 +260,17 @@ export class AgricultureSystem {
 
     const resp = await form.show(player).catch(() => undefined);
     if (!resp || resp.canceled || !player.isValid) return;
+    if (this.planters.get(planter.id) !== planter || player.dimension.id !== planter.dimensionId) return;
 
     if (resp.selection === 0) {
       this.tryPlantFromInventory(player, planter);
     } else if (resp.selection === 1) {
+      const currentTool = player.getComponent(EntityComponentTypes.Equippable)
+        ?.getEquipment(EquipmentSlot.Mainhand)?.typeId;
+      if (holdingKnife !== (currentTool === MARINE_KNIFE_ITEM_ID || currentTool === THERMOBLADE_ITEM_ID)) {
+        player.sendMessage("§e[CULTIVO]§r Cambió la herramienta. Vuelve a abrir el macetero.");
+        return;
+      }
       this.harvestMature(player, planter, holdingKnife);
     }
   }
@@ -340,9 +347,14 @@ export class AgricultureSystem {
       if (!spec) continue;
 
       const yieldAmt = withKnife ? spec.knifeSeedYield : spec.harvestYield;
-      const stack = new ItemStack(spec.itemId, yieldAmt);
-      const left = inv ? inv.addItem(stack) : stack;
-      if (left) player.dimension.spawnItem(left, player.location);
+      // Bedrock puede construir una pila mayor que maxAmount. Dividir antes de entregarla.
+      const limit = new ItemStack(spec.itemId).maxAmount;
+      for (let remaining = yieldAmt; remaining > 0;) {
+        const stack = new ItemStack(spec.itemId, Math.min(limit, remaining));
+        remaining -= stack.amount;
+        const left = inv ? inv.addItem(stack) : stack;
+        if (left) player.dimension.spawnItem(left, player.location);
+      }
 
       if (withKnife) {
         // Cortar con cuchillo extrae semillas y libera el espacio
@@ -350,6 +362,7 @@ export class AgricultureSystem {
       } else {
         // Cosecha normal reinicia el ciclo de crecimiento del brote
         slot.elapsedSeconds = 0;
+        slot.bubbleAccumulatorSeconds = 0;
       }
       harvestedCount += yieldAmt;
     }

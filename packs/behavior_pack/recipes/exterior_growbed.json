@@ -1,19 +1,11 @@
 {
   "format_version": "1.20.10",
-  "minecraft:recipe_shapeless": {
+  "minecraft:recipe_shaped": {
     "description": {
       "identifier": "pelagos:exterior_growbed_recipe"
     },
     "tags": [
       "crafting_table"
-    ],
-    "ingredients": [
-      {
-        "item": "pelagos:titanium"
-      },
-      {
-        "item": "pelagos:titanium"
-      }
     ],
     "unlock": [
       {
@@ -23,6 +15,16 @@
     "result": {
       "item": "pelagos:exterior_growbed",
       "count": 1
+    },
+    "pattern": [
+      "A ",
+      "  ",
+      " A"
+    ],
+    "key": {
+      "A": {
+        "item": "pelagos:titanium"
+      }
     }
   }
 }

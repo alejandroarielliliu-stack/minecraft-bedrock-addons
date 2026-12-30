@@ -1,4 +1,5 @@
 import {
+  BlockVolume,
   type Dimension,
   EntityComponentTypes,
   EntityDamageCause,
@@ -67,31 +68,30 @@ export function sampleAmbientTemperatureC(
   let maxTemp = getBiomeAmbientTemperatureC(biome, depthM);
   const ventPeak = biome.id === "underwater_islands" ? 110 : 92;
 
-  // Escaneo compacto en radio 6 (paso 2 para extremos, paso 1 cerca) -> muy ligero en móvil
+  // Una consulta nativa encuentra también las fuentes a distancias impares.
   const radius = 6;
-  for (let dx = -radius; dx <= radius; dx += 2) {
-    for (let dy = -4; dy <= 4; dy += 2) {
-      for (let dz = -radius; dz <= radius; dz += 2) {
-        const blk = tryGetBlock(dimension, { x: cx + dx, y: cy + dy, z: cz + dz });
-        if (!blk) continue;
-
-        let sourcePeak = 0;
-        if (blk.typeId === THERMAL_VENT_BLOCK_ID) {
-          sourcePeak = ventPeak;
-        } else if (blk.typeId === "minecraft:lava" || blk.typeId === "minecraft:flowing_lava") {
-          sourcePeak = 100;
-        } else if (blk.typeId === "minecraft:magma") {
-          sourcePeak = 68;
-        } else {
-          continue;
-        }
-
-        const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
-        const falloff = clamp(1 - dist / (radius + 2), 0, 1);
-        const contrib = 22 + (sourcePeak - 22) * falloff;
-        if (contrib > maxTemp) {
-          maxTemp = contrib;
-        }
+  const measure = (pos: Vector3) => {
+    const id = tryGetBlock(dimension, pos)?.typeId;
+    const peak = id === THERMAL_VENT_BLOCK_ID ? ventPeak
+      : id === "minecraft:lava" || id === "minecraft:flowing_lava" ? 100
+      : id === "minecraft:magma" ? 68 : 0;
+    if (!peak) return;
+    const distance = Math.hypot(pos.x - cx, pos.y - cy, pos.z - cz);
+    const falloff = clamp(1 - distance / (radius + 2), 0, 1);
+    maxTemp = Math.max(maxTemp, 22 + (peak - 22) * falloff);
+  };
+  try {
+    const box = new BlockVolume({x: cx - radius, y: cy - 4, z: cz - radius},
+      {x: cx + radius, y: cy + 4, z: cz + radius});
+    const sources = dimension.getBlocks(box, {
+      includeTypes: [THERMAL_VENT_BLOCK_ID, "minecraft:lava", "minecraft:flowing_lava", "minecraft:magma"],
+    }, true);
+    for (const pos of sources.getBlockLocationIterator()) measure(pos);
+  } catch {
+    // En el límite de altura o con una zona sin cargar, cubrir el radio de daño.
+    for (let dx = -5; dx <= 5; dx++) for (let dy = -4; dy <= 4; dy++) {
+      for (let dz = -5; dz <= 5; dz++) {
+        if (dx*dx + dy*dy + dz*dz <= 25) measure({x: cx + dx, y: cy + dy, z: cz + dz});
       }
     }
   }

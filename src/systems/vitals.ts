@@ -31,7 +31,27 @@ export const VITALS_CONSTANTS = {
 
 const FOOD_DYNAMIC_PROP = "pelagos:food_v1";
 const WATER_DYNAMIC_PROP = "pelagos:water_v1";
-const ITEM_BORN_TICK_PROP = "pelagos:born_tick_v1";
+// V2 usa el reloj persistente del mundo. V1 usaba los ticks de una sola sesión.
+const ITEM_BORN_TICK_PROP = "pelagos:born_world_tick_v2";
+const LOT_PREFIX = "§8Lote · ";
+const FOOD_LORE = /^§(?:[ae]Frescura: (\d+)%|cPodrido \(0%\))$/;
+
+function readBornTick(stack: ItemStack): number | undefined {
+  if (stack.maxAmount === 1) {
+    const raw = stack.getDynamicProperty(ITEM_BORN_TICK_PROP);
+    return typeof raw === "number" ? raw : undefined;
+  }
+  // La API de Bedrock no permite propiedades dinámicas en ítems apilables.
+  const lot = stack.getLore().find(line => line.startsWith(LOT_PREFIX));
+  if (!lot) return undefined;
+  const tick = Number(lot.slice(LOT_PREFIX.length));
+  return Number.isSafeInteger(tick) ? tick : undefined;
+}
+
+function previousFreshness(stack: ItemStack): number {
+  const old = FOOD_LORE.exec(stack.getLore()[0] ?? "");
+  return old ? clamp(Number(old[1] ?? 0) / 100, 0, 1) : 1;
+}
 
 export interface PlayerVitalsState {
   readonly playerId: string;
@@ -215,13 +235,13 @@ export class VitalsSystem {
     if (!spec || !spec.perishable) {
       return undefined;
     }
-    const bornRaw = stack.getDynamicProperty(ITEM_BORN_TICK_PROP);
+    const bornRaw = readBornTick(stack);
     if (typeof bornRaw !== "number") {
-      return 1;
+      return previousFreshness(stack);
     }
     return computeItemFreshnessRatio(
       bornRaw,
-      system.currentTick,
+      world.getAbsoluteTime(),
       spec.decaySeconds ?? DEFAULT_DECAY_SECONDS
     );
   }
@@ -422,7 +442,7 @@ export class VitalsSystem {
   }
 
   private tickFreshness(): void {
-    const nowTick = system.currentTick;
+    const nowTick = world.getAbsoluteTime();
 
     for (const player of world.getAllPlayers()) {
       if (!player.isValid) continue;
@@ -436,12 +456,13 @@ export class VitalsSystem {
         const spec = CONSUMABLE_BY_ID.get(stack.typeId);
         if (!spec || !spec.perishable) continue;
 
-        let bornTick = stack.getDynamicProperty(ITEM_BORN_TICK_PROP);
+        let bornTick = readBornTick(stack);
         let changed = false;
 
         if (typeof bornTick !== "number") {
-          bornTick = nowTick;
-          stack.setDynamicProperty(ITEM_BORN_TICK_PROP, bornTick);
+          const decay = spec.decaySeconds ?? DEFAULT_DECAY_SECONDS;
+          bornTick = nowTick - Math.round((1 - previousFreshness(stack)) * decay * 20);
+          if (stack.maxAmount === 1) stack.setDynamicProperty(ITEM_BORN_TICK_PROP, bornTick);
           changed = true;
         }
 
@@ -450,7 +471,7 @@ export class VitalsSystem {
           nowTick,
           spec.decaySeconds ?? DEFAULT_DECAY_SECONDS
         );
-        const pct = Math.round(ratio * 100);
+        const pct = Math.ceil(ratio * 100);
         const desiredLore =
           pct <= 0
             ? "§cPodrido (0%)"
@@ -459,8 +480,12 @@ export class VitalsSystem {
               : `§aFrescura: ${pct}%`;
 
         const currentLore = stack.getLore();
-        if (currentLore[0] !== desiredLore) {
-          stack.setLore([desiredLore]);
+        if (changed || currentLore[0] !== desiredLore) {
+          const other = currentLore.filter(line => !FOOD_LORE.test(line) && !line.startsWith(LOT_PREFIX));
+          const lines = [desiredLore];
+          if (stack.maxAmount > 1) lines.push(LOT_PREFIX + bornTick);
+          if (lines.length + other.length > 20) continue;
+          stack.setLore([...lines, ...other]);
           changed = true;
         }
 

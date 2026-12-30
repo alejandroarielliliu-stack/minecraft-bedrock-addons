@@ -23,6 +23,8 @@ export const SCANNER_COMPONENT_ID = "pelagos:scanner_behavior";
 const BLUEPRINTS_PLAYER_PROP = "pelagos:blueprints_v1";
 const SCAN_DURATION_SECONDS = 4.5; // Parte 2 §2.2: escaneo 4-5 s
 const SCAN_ENERGY_PER_SECOND = 0.2; // 0.2 E/s
+const SCAN_ENERGY_PROP = "pelagos:scanner_ticks_v1";
+const TICKS_PER_ENERGY = 20 / SCAN_ENERGY_PER_SECOND;
 const SCAN_TICK_INTERVAL = 5; // 0.25 s
 const SCAN_MAX_DISTANCE = 6;
 const DUPLICATE_TITANIUM_REWARD = 2;
@@ -35,7 +37,6 @@ interface ActiveScanSession {
   readonly location: Vector3;
   readonly isFragmentBlock: boolean;
   elapsedSeconds: number;
-  energyRemainder: number;
 }
 
 /**
@@ -208,7 +209,6 @@ export class ScannerSystem {
           isFragmentBlock:
             typeId.startsWith("pelagos:fragment_") || typeId === "pelagos:blueprint_fragment",
           elapsedSeconds: 0,
-          energyRemainder: 0,
         });
         try {
           player.playSound("note.pling", { volume: 0.45, pitch: 1.4 });
@@ -234,7 +234,6 @@ export class ScannerSystem {
           location: ent.location,
           isFragmentBlock: false,
           elapsedSeconds: 0,
-          energyRemainder: 0,
         });
         return;
       }
@@ -277,17 +276,21 @@ export class ScannerSystem {
       if (isSurvivalLikeGameMode(player) && !this.gameModes.isCreative(player)) {
         const dur = held.getComponent(ItemComponentTypes.Durability);
         if (dur) {
-          scan.energyRemainder += SCAN_ENERGY_PER_SECOND * dtSeconds;
-          if (scan.energyRemainder >= 1) {
-            const cost = Math.floor(scan.energyRemainder);
-            scan.energyRemainder -= cost;
-            if (dur.damage + cost >= dur.maxDurability) {
-              this.activeScans.delete(playerId);
-              player.sendMessage("§c[Escáner]§r Sin batería (recárgalo con Aletas de Carga o Cobre).");
-              continue;
-            }
-            dur.damage += cost;
-            eq!.setEquipment(EquipmentSlot.Mainhand, held);
+          // Un escaneo dura 90 ticks y cada unidad de energía son 100. Conservar
+          // el resto en el propio escáner evita redondear cada uso a cero.
+          const stored = held.getDynamicProperty(SCAN_ENERGY_PROP);
+          const ticks = (typeof stored === "number" ? stored : 0) + SCAN_TICK_INTERVAL;
+          const cost = Math.floor(ticks / TICKS_PER_ENERGY);
+          if (dur.damage + cost >= dur.maxDurability) {
+            this.activeScans.delete(playerId);
+            player.sendMessage("§c[Escáner]§r Sin batería (recárgalo con Aletas de Carga o Cobre).");
+            continue;
+          }
+          if (cost > 0) dur.damage += cost;
+          held.setDynamicProperty(SCAN_ENERGY_PROP, ticks % TICKS_PER_ENERGY);
+          if (!eq!.setEquipment(EquipmentSlot.Mainhand, held)) {
+            this.activeScans.delete(playerId);
+            continue;
           }
         }
       }
@@ -326,12 +329,12 @@ export class ScannerSystem {
     // Retirar el bloque de fragmento escaneado para evitar re-escaneo infinito del mismo fragmento
     if (scan.isFragmentBlock) {
       const blk = tryGetBlock(player.dimension, scan.location);
-      if (blk && blk.typeId === scan.targetTypeId) {
-        try {
-          blk.setType(blk.isWaterlogged ? "minecraft:water" : "minecraft:air");
-        } catch {
-          // Ignorar
-        }
+      if (!blk || blk.typeId !== scan.targetTypeId) return;
+      try {
+        blk.setType(blk.isWaterlogged ? "minecraft:water" : "minecraft:air");
+      } catch {
+        // Si otro jugador ya retiró el fragmento, no repartir progreso ni titanio.
+        return;
       }
     }
 

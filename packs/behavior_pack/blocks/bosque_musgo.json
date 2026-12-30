@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "pelagos:bosque_musgo",
+      "menu_category": {
+        "category": "nature"
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.pelagos:bosque_musgo.name",
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "pt_bosque_musgo_side",
+          "render_method": "opaque"
+        },
+        "up": {
+          "texture": "pt_bosque_musgo_top",
+          "render_method": "opaque"
+        },
+        "down": {
+          "texture": "pt_bosque_musgo_bottom",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_dampening": 15,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.55
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.65
+      },
+      "minecraft:collision_box": true,
+      "minecraft:selection_box": true,
+      "minecraft:map_color": "#4A6632"
+    }
+  }
+}

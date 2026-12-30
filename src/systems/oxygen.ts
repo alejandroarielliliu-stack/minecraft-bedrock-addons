@@ -575,7 +575,7 @@ export class OxygenSystem {
     isRecharging: boolean,
     inBreathableHabitat: boolean
   ): void {
-    const showTankBar = runtime.maxOxygenSeconds > 0;
+    const showTankBar = gear.equippedTank !== undefined;
     const isUnderwaterOutsideBase = !inBreathableHabitat && submersion.isUnderwater;
     const vitalsState = this.vitals?.getPlayerVitals(player);
     const vitalsLow =

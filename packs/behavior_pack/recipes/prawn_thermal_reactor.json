@@ -1,22 +1,11 @@
 {
   "format_version": "1.20.10",
-  "minecraft:recipe_shapeless": {
+  "minecraft:recipe_shaped": {
     "description": {
       "identifier": "pelagos:prawn_thermal_reactor_recipe"
     },
     "tags": [
       "crafting_table"
-    ],
-    "ingredients": [
-      {
-        "item": "pelagos:kyanite"
-      },
-      {
-        "item": "pelagos:polyaniline"
-      },
-      {
-        "item": "pelagos:wiring_kit"
-      }
     ],
     "unlock": [
       {
@@ -26,6 +15,20 @@
     "result": {
       "item": "pelagos:prawn_thermal_reactor",
       "count": 1
+    },
+    "pattern": [
+      "ABC"
+    ],
+    "key": {
+      "A": {
+        "item": "pelagos:kyanite"
+      },
+      "B": {
+        "item": "pelagos:polyaniline"
+      },
+      "C": {
+        "item": "pelagos:wiring_kit"
+      }
     }
   }
 }

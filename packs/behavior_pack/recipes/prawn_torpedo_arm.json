@@ -1,25 +1,11 @@
 {
   "format_version": "1.20.10",
-  "minecraft:recipe_shapeless": {
+  "minecraft:recipe_shaped": {
     "description": {
       "identifier": "pelagos:prawn_torpedo_arm_recipe"
     },
     "tags": [
       "crafting_table"
-    ],
-    "ingredients": [
-      {
-        "item": "pelagos:titanium"
-      },
-      {
-        "item": "pelagos:titanium"
-      },
-      {
-        "item": "pelagos:lithium"
-      },
-      {
-        "item": "pelagos:aerogel"
-      }
     ],
     "unlock": [
       {
@@ -29,6 +15,21 @@
     "result": {
       "item": "pelagos:prawn_torpedo_arm",
       "count": 1
+    },
+    "pattern": [
+      "AAB",
+      "C  "
+    ],
+    "key": {
+      "A": {
+        "item": "pelagos:titanium"
+      },
+      "B": {
+        "item": "pelagos:lithium"
+      },
+      "C": {
+        "item": "pelagos:aerogel"
+      }
     }
   }
 }

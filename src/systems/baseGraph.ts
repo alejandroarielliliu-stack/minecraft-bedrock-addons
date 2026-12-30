@@ -773,7 +773,7 @@ export class BaseGraphSystem {
     const powerStats = PelagosBridge.getPowerGrid().getBasePowerStats(graph.baseId);
     const isAboveWater = compartment.isAboveWater;
     // Piezas sobre el agua proveen aire aunque la base no tenga energía (§1.2)
-    const hasPower = isAboveWater ? true : powerStats.generatorCount === 0 ? true : powerStats.hasPower;
+    const hasPower = isAboveWater || powerStats.hasPower;
 
     return {
       kind: "base",

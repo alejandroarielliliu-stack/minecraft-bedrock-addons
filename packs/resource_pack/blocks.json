@@ -391,5 +391,77 @@
   "pelagos:cyclops_hatch": {
     "sound": "metal",
     "textures": "pelagos_cyclops_hatch"
+  },
+  "pelagos:bajio_nacar": {
+    "sound": "sand"
+  },
+  "pelagos:bajio_conchilla": {
+    "sound": "sand"
+  },
+  "pelagos:bajio_caliza": {
+    "sound": "stone"
+  },
+  "pelagos:bajio_arrecife": {
+    "sound": "stone"
+  },
+  "pelagos:bajio_jade": {
+    "sound": "stone"
+  },
+  "pelagos:bajio_gruta": {
+    "sound": "stone"
+  },
+  "pelagos:bajio_azufre": {
+    "sound": "stone"
+  },
+  "pelagos:bosque_limo": {
+    "sound": "sand"
+  },
+  "pelagos:bosque_hojarasca": {
+    "sound": "sand"
+  },
+  "pelagos:bosque_arenisca": {
+    "sound": "stone"
+  },
+  "pelagos:bosque_pizarra": {
+    "sound": "stone"
+  },
+  "pelagos:bosque_rizoma": {
+    "sound": "grass"
+  },
+  "pelagos:bosque_musgo": {
+    "sound": "grass"
+  },
+  "pelagos:bosque_dolomia": {
+    "sound": "stone"
+  },
+  "pelagos:meseta_duna": {
+    "sound": "sand"
+  },
+  "pelagos:meseta_grava": {
+    "sound": "gravel"
+  },
+  "pelagos:meseta_bermellon": {
+    "sound": "grass"
+  },
+  "pelagos:meseta_granate": {
+    "sound": "grass"
+  },
+  "pelagos:meseta_estratos": {
+    "sound": "stone"
+  },
+  "pelagos:meseta_pilar": {
+    "sound": "stone"
+  },
+  "pelagos:meseta_oxido": {
+    "sound": "stone"
+  },
+  "pelagos:pradera_brote": {
+    "sound": "grass"
+  },
+  "pelagos:pradera_cinta": {
+    "sound": "grass"
+  },
+  "pelagos:pradera_pluma": {
+    "sound": "grass"
   }
 }

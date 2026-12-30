@@ -15,7 +15,16 @@ export interface DepthZoneConfig {
   readonly fogId: string;
 }
 
-export const SEA_LEVEL_Y = 62;
+export let SEA_LEVEL_Y = 62;
+const SEA_PROP = "pelagos:sea_level_y";
+
+// Conservar la referencia del cráter después de cambiar el punto de aparición.
+export function configureSeaLevel(spawn: {x:number; y:number; z:number}): void {
+  const saved = world.getDynamicProperty(SEA_PROP);
+  const isCrater = spawn.y === 253 && Math.abs(spawn.x) <= 4 && Math.abs(spawn.z) <= 4;
+  SEA_LEVEL_Y = saved === 250 || saved === 62 ? saved : isCrater ? 250 : 62;
+  if (saved === undefined && isCrater) world.setDynamicProperty(SEA_PROP, SEA_LEVEL_Y);
+}
 
 /**
  * Escala vertical por defecto para océanos vanilla de Bedrock (Y=62..22 -> 0..200m).
@@ -32,8 +41,8 @@ export const DEPTH_ZONES: readonly DepthZoneConfig[] = [
     id: "zone_1_shallows",
     displayName: "Zona 1 - Plataforma Fótica",
     shortLabel: "Zona 1",
-    maxY: SEA_LEVEL_Y,
-    minY: 42,
+    get maxY() { return SEA_LEVEL_Y; },
+    get minY() { return SEA_LEVEL_Y - 20; },
     oxygenDrainMultiplier: 1,
     hudColor: "§b",
     fogId: "pelagos:fog_zone_1",
@@ -42,8 +51,8 @@ export const DEPTH_ZONES: readonly DepthZoneConfig[] = [
     id: "zone_2_twilight",
     displayName: "Zona 2 - Talud Crepuscular",
     shortLabel: "Zona 2",
-    maxY: 41,
-    minY: 25,
+    get maxY() { return SEA_LEVEL_Y - 21; },
+    get minY() { return SEA_LEVEL_Y - 37; },
     oxygenDrainMultiplier: 2,
     hudColor: "§9",
     fogId: "pelagos:fog_zone_2",
@@ -52,7 +61,7 @@ export const DEPTH_ZONES: readonly DepthZoneConfig[] = [
     id: "zone_3_abyss",
     displayName: "Zona 3 - Umbral Hadal",
     shortLabel: "Zona 3",
-    maxY: 24,
+    get maxY() { return SEA_LEVEL_Y - 38; },
     minY: Number.NEGATIVE_INFINITY,
     oxygenDrainMultiplier: 3,
     hudColor: "§d",
@@ -87,7 +96,7 @@ export function getDepthZoneForY(y: number): DepthZoneConfig | undefined {
   return DEPTH_ZONES.find((zone) => blockY <= zone.maxY && blockY >= zone.minY);
 }
 
-/** Profundidad literal en bloques bajo el nivel del mar (Y=62). */
+/** Profundidad literal en bloques bajo el nivel del mar configurado. */
 export function getDepthMeters(y: number): number {
   return Math.max(0, SEA_LEVEL_Y - Math.floor(y));
 }

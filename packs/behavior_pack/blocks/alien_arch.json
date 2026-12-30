@@ -5,6 +5,12 @@
       "identifier": "pelagos:alien_arch",
       "menu_category": {
         "category": "construction"
+      },
+      "states": {
+        "pelagos:active": [
+          false,
+          true
+        ]
       }
     },
     "components": {
@@ -18,7 +24,7 @@
           "face_dimming": false
         }
       },
-      "minecraft:light_emission": 12,
+      "minecraft:light_emission": 0,
       "minecraft:destructible_by_mining": {
         "seconds_to_destroy": 8
       },
@@ -36,6 +42,14 @@
       },
       "pelagos:alien_arch_behavior": {},
       "minecraft:light_dampening": 0
-    }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('pelagos:active') == 1",
+        "components": {
+          "minecraft:light_emission": 12
+        }
+      }
+    ]
   }
 }

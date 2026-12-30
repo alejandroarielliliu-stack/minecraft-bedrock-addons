@@ -1,22 +1,11 @@
 {
   "format_version": "1.20.10",
-  "minecraft:recipe_shapeless": {
+  "minecraft:recipe_shaped": {
     "description": {
       "identifier": "pelagos:standing_locker_recipe"
     },
     "tags": [
       "crafting_table"
-    ],
-    "ingredients": [
-      {
-        "item": "pelagos:titanium"
-      },
-      {
-        "item": "pelagos:titanium"
-      },
-      {
-        "item": "minecraft:quartz"
-      }
     ],
     "unlock": [
       {
@@ -29,6 +18,17 @@
     "result": {
       "item": "pelagos:standing_locker",
       "count": 1
+    },
+    "pattern": [
+      "AAB"
+    ],
+    "key": {
+      "A": {
+        "item": "pelagos:titanium"
+      },
+      "B": {
+        "item": "minecraft:quartz"
+      }
     }
   }
 }

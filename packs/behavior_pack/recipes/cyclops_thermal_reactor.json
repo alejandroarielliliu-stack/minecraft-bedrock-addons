@@ -1,22 +1,11 @@
 {
   "format_version": "1.20.10",
-  "minecraft:recipe_shapeless": {
+  "minecraft:recipe_shaped": {
     "description": {
       "identifier": "pelagos:cyclops_thermal_reactor_recipe"
     },
     "tags": [
       "crafting_table"
-    ],
-    "ingredients": [
-      {
-        "item": "pelagos:polyaniline"
-      },
-      {
-        "item": "pelagos:kyanite"
-      },
-      {
-        "item": "pelagos:wiring_kit"
-      }
     ],
     "unlock": [
       {
@@ -26,6 +15,22 @@
     "result": {
       "item": "pelagos:cyclops_thermal_reactor",
       "count": 1
+    },
+    "pattern": [
+      "A",
+      "B",
+      "C"
+    ],
+    "key": {
+      "A": {
+        "item": "pelagos:polyaniline"
+      },
+      "B": {
+        "item": "pelagos:kyanite"
+      },
+      "C": {
+        "item": "pelagos:wiring_kit"
+      }
     }
   }
 }

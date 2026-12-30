@@ -1,6 +1,6 @@
 import { GameMode, Player, system, world } from "@minecraft/server";
 import { resolveBiomeAt } from "./config/biomes.js";
-import { DEPTH_ZONES, SEA_LEVEL_Y, getEffectiveDepthMeters } from "./config/zones.js";
+import { configureSeaLevel, DEPTH_ZONES, SEA_LEVEL_Y, getEffectiveDepthMeters } from "./config/zones.js";
 import {
   PelagosBridge,
   type HabitatSafeContext,
@@ -275,6 +275,7 @@ function bootstrapAddon(): void {
   if (initialized) {
     return;
   }
+  configureSeaLevel(world.getDefaultSpawnLocation());
   initialized = true;
 
   // Orden topológico: Grafo de Bases (priorityFront=true) -> Red Eléctrica FIFO -> Generadores
@@ -328,7 +329,7 @@ function bootstrapAddon(): void {
 
   const levSummary = leviathansSystem.getRosterSummary();
   console.warn(
-    `${ADDON_TAG} Parte 1A+1B+1C + Parte 2 + Bloques 3 y 4 inicializados (${DEPTH_ZONES.length} capas, 22 biomas, ${baseGraphSystem.getAllGraphs().length} grafo(s), Leviatanes fijos ${levSummary.reaper.alive}/${levSummary.ghostTotal.alive}/${levSummary.seaDragon.alive}, Vehículos activos).`
+    `${ADDON_TAG} Parte 1A+1B+1C + Parte 2 + Bloques 3 y 4 inicializados (mar Y=${SEA_LEVEL_Y}, ${DEPTH_ZONES.length} capas, 22 biomas, ${baseGraphSystem.getAllGraphs().length} grafo(s), Leviatanes fijos ${levSummary.reaper.alive}/${levSummary.ghostTotal.alive}/${levSummary.seaDragon.alive}, Vehículos activos).`
   );
 }
 

@@ -1,19 +1,11 @@
 {
   "format_version": "1.20.10",
-  "minecraft:recipe_shapeless": {
+  "minecraft:recipe_shaped": {
     "description": {
       "identifier": "pelagos:beacon_recipe"
     },
     "tags": [
       "crafting_table"
-    ],
-    "ingredients": [
-      {
-        "item": "minecraft:copper_ingot"
-      },
-      {
-        "item": "pelagos:titanium"
-      }
     ],
     "unlock": [
       {
@@ -26,6 +18,18 @@
     "result": {
       "item": "pelagos:beacon",
       "count": 1
+    },
+    "pattern": [
+      "A",
+      "B"
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:copper_ingot"
+      },
+      "B": {
+        "item": "pelagos:titanium"
+      }
     }
   }
 }

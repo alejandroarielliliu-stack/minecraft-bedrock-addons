@@ -205,27 +205,31 @@ export class CraftingStationsSystem {
       const rawId = `pelagos:live_${fish.slug}`;
       const haveRaw = counts[rawId] ?? 0;
       if (!creative && haveRaw <= 0) continue;
+      // Releer el modo y ambos ingredientes al confirmar. El inventario puede
+      // cambiar mientras el jugador tiene abierto el formulario.
+      const prepare = (cure: boolean): void => {
+        if (!this.gameModes.isCreative(player)) {
+          const now = buildInventoryCountMap(player);
+          if (!(now[rawId] ?? 0) || (cure && !(now[SALT_DEPOSIT_ITEM_ID] ?? 0))) {
+            player.sendMessage("§e[FABRICADOR]§r Ya no tienes todos los ingredientes.");
+            return;
+          }
+          consumeItems(player, rawId, 1);
+          if (cure) consumeItems(player, SALT_DEPOSIT_ITEM_ID, 1);
+        }
+        giveItem(player, `pelagos:${cure ? "cured" : "cooked"}_${fish.slug}`, 1);
+        player.sendMessage(`§a[FABRICADOR]§r ${fish.displayName} ${cure ? "curado con sal" : "cocinado"} listo.`);
+      };
 
       actions.push({
         label: `§6Cocinar ${fish.displayName} §8(+${fish.cookedFood}F / +${fish.cookedWater}W)`,
-        run: () => {
-          if (!creative) consumeItems(player, rawId, 1);
-          giveItem(player, `pelagos:cooked_${fish.slug}`, 1);
-          player.sendMessage(`§a[FABRICADOR]§r ${fish.displayName} Cocinado listo.`);
-        },
+        run: () => prepare(false),
       });
 
       if (creative || saltCount > 0) {
         actions.push({
           label: `§fCurar ${fish.displayName} (+Sal) §8(+${fish.curedFood}F / -2W, no caduca)`,
-          run: () => {
-            if (!creative) {
-              consumeItems(player, rawId, 1);
-              consumeItems(player, SALT_DEPOSIT_ITEM_ID, 1);
-            }
-            giveItem(player, `pelagos:cured_${fish.slug}`, 1);
-            player.sendMessage(`§a[FABRICADOR]§r ${fish.displayName} Curado con Sal listo.`);
-          },
+          run: () => prepare(true),
         });
       }
     }

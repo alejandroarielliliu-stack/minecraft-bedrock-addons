@@ -3,6 +3,7 @@ import type { PelagosGameMode } from "../contracts/part1Bridge.js";
 
 const GAME_MODE_WORLD_PROP = "pelagos:game_mode_v1";
 const HARDCORE_DEAD_PLAYER_PROP = "pelagos:hardcore_dead_v1";
+const PRE_CREATIVE_MODE_PROP = "pelagos:pre_creative_mode_v1";
 
 const VALID_MODES: ReadonlySet<string> = new Set<PelagosGameMode>([
   "survival",
@@ -33,6 +34,8 @@ export class GameModeManager {
     } catch {
       this.cachedMode = "survival";
     }
+    // También cubre a quien se desconectó antes del cambio de modo.
+    world.afterEvents.playerSpawn.subscribe(({ player }) => this.syncPlayerMode(player));
   }
 
   public getMode(): PelagosGameMode {
@@ -47,15 +50,28 @@ export class GameModeManager {
       // Ignorar si no es escribible aún
     }
 
-    if (mode === "creative") {
-      for (const player of world.getAllPlayers()) {
-        if (!player.isValid) continue;
-        try {
-          player.setGameMode(GameMode.Creative);
-        } catch {
-          // Ignorar
-        }
+    for (const player of world.getAllPlayers()) {
+      this.syncPlayerMode(player);
+    }
+  }
+
+  private syncPlayerMode(player: Player): void {
+    if (!player.isValid) return;
+    try {
+      const current = player.getGameMode();
+      if (this.cachedMode === "creative") {
+        if (current !== GameMode.Survival && current !== GameMode.Adventure) return;
+        player.setDynamicProperty(PRE_CREATIVE_MODE_PROP, current);
+        player.setGameMode(GameMode.Creative);
+        return;
       }
+      const previous = player.getDynamicProperty(PRE_CREATIVE_MODE_PROP);
+      if (previous !== GameMode.Survival && previous !== GameMode.Adventure) return;
+      // Preservar al espectador y los cambios manuales del administrador.
+      if (current === GameMode.Creative) player.setGameMode(previous);
+      player.setDynamicProperty(PRE_CREATIVE_MODE_PROP, undefined);
+    } catch {
+      // Si el jugador salió durante el cambio, reintentarlo al reaparecer.
     }
   }
 

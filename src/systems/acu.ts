@@ -1,5 +1,6 @@
 import {
   type BlockCustomComponent,
+  type Entity,
   EntityComponentTypes,
   ItemStack,
   type Player,
@@ -24,7 +25,7 @@ import {
   DAY_CYCLE_SECONDS,
 } from "../config/worldConstants.js";
 import { PelagosBridge } from "../contracts/part1Bridge.js";
-import { isWaterLikeBlock, tryGetBlock } from "../core/playerContext.js";
+import { tryGetBlock } from "../core/playerContext.js";
 import { loadShardedWorldString, saveShardedWorldString } from "../core/shardedStorage.js";
 
 export const ACU_CORE_BLOCK_ID = "pelagos:acu_core";
@@ -182,23 +183,7 @@ export class AcuSystem {
     for (const unit of this.units.values()) {
       const cap = this.getCapacityFor(unit.roomClass);
 
-      // 1. Eclosión de huevos (1, 2 o 3 días de 20 min exactos)
-      for (let i = unit.eggs.length - 1; i >= 0; i--) {
-        const egg = unit.eggs[i]!;
-        egg.elapsedSeconds += dtSeconds;
-        if (egg.elapsedSeconds >= egg.hatchDurationSeconds && unit.creatures.length < cap) {
-          unit.eggs.splice(i, 1);
-          const spec = ACU_EGG_BY_SPECIES.get(egg.species);
-          unit.creatures.push({
-            species: egg.species,
-            docile: true,
-            growthElapsedSeconds: 0,
-            growthRequiredSeconds: spec?.growthDays ? spec.growthDays * DAY_CYCLE_SECONDS : 0,
-          });
-        }
-      }
-
-      // 2. Maduración (ej. Crabsnake 1.5 días)
+      // 1. Maduración antes de añadir las eclosiones del ciclo (ej. Crabsnake 1.5 días)
       for (const c of unit.creatures) {
         if (c.growthRequiredSeconds && (c.growthElapsedSeconds ?? 0) < c.growthRequiredSeconds) {
           c.growthElapsedSeconds = Math.min(
@@ -208,13 +193,30 @@ export class AcuSystem {
         }
       }
 
+      // 2. Eclosión de huevos (1, 2 o 3 días de 20 min exactos)
+      for (let i = unit.eggs.length - 1; i >= 0; i--) {
+        const egg = unit.eggs[i]!;
+        egg.elapsedSeconds += dtSeconds;
+        if (egg.elapsedSeconds >= egg.hatchDurationSeconds && unit.creatures.length < cap) {
+          unit.eggs.splice(i, 1);
+          const spec = ACU_EGG_BY_SPECIES.get(egg.species);
+          unit.creatures.push({
+            species: egg.species,
+            docile: true,
+            growthElapsedSeconds: Math.max(0, egg.elapsedSeconds - egg.hatchDurationSeconds),
+            growthRequiredSeconds: spec?.growthDays ? spec.growthDays * DAY_CYCLE_SECONDS : 0,
+          });
+        }
+      }
+
       // 3. Crianza automática de fauna dócil si hay >= 2 de la misma especie y cupo
-      if (unit.creatures.length >= 2 && unit.creatures.length < cap) {
+      if (unit.creatures.length >= 2 && unit.creatures.length + unit.eggs.length < cap) {
         unit.breedAccumulatorSeconds += dtSeconds;
         if (unit.breedAccumulatorSeconds >= ACU_BREED_INTERVAL_SECONDS) {
           unit.breedAccumulatorSeconds = 0;
           const speciesCount = new Map<string, number>();
           for (const c of unit.creatures) {
+            if ((c.growthRequiredSeconds ?? 0) > (c.growthElapsedSeconds ?? 0)) continue;
             speciesCount.set(c.species, (speciesCount.get(c.species) ?? 0) + 1);
           }
           for (const [species, count] of speciesCount.entries()) {
@@ -298,6 +300,10 @@ export class AcuSystem {
       const insideBase = PelagosBridge.getPlayerHabitat(player) !== undefined;
       this.harvestCreature(player, unit, !insideBase);
     } else if (resp.selection === 3) {
+      if (unit.roomClass === "large_room" && unit.creatures.length + unit.eggs.length > ACU_CAP_MULTIPURPOSE) {
+        player.sendMessage("§e[ACU]§r La sala pequeña no admite tantos huevos y criaturas.");
+        return;
+      }
       unit.roomClass = unit.roomClass === "multipurpose" ? "large_room" : "multipurpose";
       this.saveAll();
       player.sendMessage(
@@ -366,7 +372,13 @@ export class AcuSystem {
   }
 
   private harvestCreature(player: Player, unit: AcuUnitRecord, releaseToOcean: boolean): void {
-    const creature = unit.creatures.pop();
+    let index = unit.creatures.length - 1;
+    while (index >= 0) {
+      const c = unit.creatures[index]!;
+      if ((c.growthElapsedSeconds ?? 0) >= (c.growthRequiredSeconds ?? 0)) break;
+      index--;
+    }
+    const creature = unit.creatures[index];
     if (!creature) {
       player.sendMessage("§7[ACU]§r No hay criaturas adultas listas para sacar.");
       return;
@@ -375,41 +387,58 @@ export class AcuSystem {
     const action = resolveAcuReleaseAction(creature.species, releaseToOcean);
     if (action.mode === "spawn_tamed") {
       const spawnLoc = this.findNearbyWaterSpawn(player, unit.location);
+      if (!spawnLoc) {
+        player.sendMessage("§e[ACU]§r No hay agua libre cerca. La criatura sigue en el ACU.");
+        return;
+      }
+      let ent: Entity | undefined;
       try {
-        const ent = player.dimension.spawnEntity(action.entityId, spawnLoc);
-        ent.addTag(action.tag);
+        ent = player.dimension.spawnEntity(action.entityId, spawnLoc);
+        if (!ent.addTag(action.tag) && !ent.hasTag(action.tag)) throw new Error("ACU tag");
+      } catch {
+        try { ent?.remove(); } catch { /* Entidad ya descargada. */ }
+        player.sendMessage("§e[ACU]§r No se pudo liberar. La criatura sigue en el ACU.");
+        return;
+      }
+      unit.creatures.splice(index, 1);
+      this.saveAll();
+      // Los efectos cosméticos no deben ejecutar el traslado de nuevo si fallan.
+      try {
         player.dimension.spawnParticle("minecraft:heart_particle", {
           x: spawnLoc.x,
           y: spawnLoc.y + 0.8,
           z: spawnLoc.z,
         });
         player.playSound("random.orb", { volume: 0.7, pitch: 1.35 });
-        this.saveAll();
-        player.sendMessage(
-          `§a[ACU]§r Liberaste a §b${creature.species}§r al océano como fauna §adócil§r (${action.tag}).`
-        );
-        return;
-      } catch {
-        // Fallback seguro si no pudo spawnear en volumen
-      }
+      } catch { /* La liberación ya está confirmada. */ }
+      player.sendMessage(
+        `§a[ACU]§r Liberaste a §b${creature.species}§r al océano como fauna §adócil§r (${action.tag}).`
+      );
+      return;
     }
 
+    try {
+      const inv = player.getComponent(EntityComponentTypes.Inventory)?.container;
+      const stack = new ItemStack(action.itemId, 1);
+      const leftover = inv ? inv.addItem(stack) : stack;
+      if (leftover) player.dimension.spawnItem(leftover, player.location);
+    } catch {
+      player.sendMessage("§e[ACU]§r No se pudo trasladar. La criatura sigue en el ACU.");
+      return;
+    }
+    unit.creatures.splice(index, 1);
     this.saveAll();
-    const inv = player.getComponent(EntityComponentTypes.Inventory)?.container;
-    const itemId = action.mode === "give_item" ? action.itemId : speciesToDropItem(creature.species);
-    const stack = new ItemStack(itemId, 1);
-    const leftover = inv ? inv.addItem(stack) : stack;
-    if (leftover) player.dimension.spawnItem(leftover, player.location);
     player.sendMessage(`§a[ACU]§r Recogiste una criatura dócil (${creature.species}) para traslado seguro.`);
   }
 
-  private findNearbyWaterSpawn(player: Player, unitLoc: Vector3): Vector3 {
+  private findNearbyWaterSpawn(player: Player, unitLoc: Vector3): Vector3 | undefined {
     if (player.isInWater) {
-      return {
+      const nearby = {
         x: player.location.x + 1.5,
         y: player.location.y + 0.6,
         z: player.location.z + 1.5,
       };
+      if (tryGetBlock(player.dimension, nearby)?.typeId === "minecraft:water") return nearby;
     }
     const dim = player.dimension;
     for (const r of [4, 7, 10]) {
@@ -421,12 +450,12 @@ export class AcuSystem {
       ] as const) {
         const probe: Vector3 = { x: unitLoc.x + dx, y: unitLoc.y + 1, z: unitLoc.z + dz };
         const blk = tryGetBlock(dim, probe);
-        if (blk && isWaterLikeBlock(blk)) {
+        if (blk?.typeId === "minecraft:water") {
           return { x: probe.x + 0.5, y: probe.y + 0.5, z: probe.z + 0.5 };
         }
       }
     }
-    return { x: player.location.x, y: player.location.y + 1.0, z: player.location.z };
+    return undefined;
   }
 
   private loadAll(): void {

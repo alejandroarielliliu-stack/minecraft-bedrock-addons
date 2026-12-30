@@ -1,4 +1,5 @@
 import {
+  type Block,
   type BlockCustomComponent,
   type Dimension,
   EntityComponentTypes,
@@ -225,6 +226,44 @@ export class ProgressionSystem {
     }
   }
 
+  // Abrir solo el panel más cercano. Dos puertas separadas no comparten llave.
+  private findNearestBarrier(dimension: Dimension, loc: Vector3): Block[] {
+    const cx = Math.floor(loc.x), cy = Math.floor(loc.y), cz = Math.floor(loc.z);
+    let nearest: Block | undefined;
+    let best = Infinity;
+    for (let radius = 1; radius <= 10 && (radius - 1) ** 2 < best; radius++) {
+      for (let dx = -radius; dx <= radius; dx++) for (let dz = -radius; dz <= radius; dz++) {
+        const h = Math.min(6, radius);
+        for (let dy = -h; dy <= h; dy++) {
+          const d = dx*dx + dy*dy + dz*dz;
+          if (d >= best || Math.max(Math.abs(dx), Math.abs(dy), Math.abs(dz)) !== radius) continue;
+          const cell = tryGetBlock(dimension, { x: cx + dx, y: cy + dy, z: cz + dz });
+          if (cell?.typeId === FORCE_FIELD_BLOCK_ID) {
+            nearest = cell;
+            best = d;
+          }
+        }
+      }
+    }
+    if (!nearest) return [];
+    const pending = [nearest];
+    const seen = new Set([this.key(dimension.id, nearest.location)]);
+    for (let i = 0; i < pending.length; i++) {
+      const c = pending[i]!;
+      for (const [dx,dy,dz] of [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]] as const) {
+        const pos = {x: c.x + dx, y: c.y + dy, z: c.z + dz};
+        const k = this.key(dimension.id, pos);
+        if (seen.has(k)) continue;
+        seen.add(k);
+        const n = tryGetBlock(dimension, pos);
+        if (n?.typeId !== FORCE_FIELD_BLOCK_ID) continue;
+        if (Math.abs(pos.x-cx)>10 || Math.abs(pos.y-cy)>6 || Math.abs(pos.z-cz)>10) return [];
+        pending.push(n);
+      }
+    }
+    return pending;
+  }
+
   private handlePedestalInteract(
     player: Player,
     dimension: Dimension,
@@ -258,6 +297,22 @@ export class ProgressionSystem {
       return;
     }
 
+    const panel = this.findNearestBarrier(dimension, loc);
+    if (panel.length === 0) {
+      player.sendMessage("§e[PEDESTAL]§r No se encontró un campo de fuerza conectado. Conservas la tablilla.");
+      return;
+    }
+    let cleared = 0;
+    for (const cell of panel) {
+      try {
+        cell.setType(cell.isWaterlogged ? "minecraft:water" : "minecraft:air");
+        cleared++;
+      } catch {
+        player.sendMessage("§e[PEDESTAL]§r No se pudo abrir el campo completo. Conservas la tablilla.");
+        return;
+      }
+    }
+
     if (check.consumeItem && isSurvivalLikeGameMode(player) && !this.gameModes.isCreative(player) && held) {
       if (held.amount <= 1) eq!.setEquipment(EquipmentSlot.Mainhand, undefined);
       else {
@@ -268,27 +323,6 @@ export class ProgressionSystem {
 
     rec.unlocked = true;
     this.saveAll();
-
-    // Desactivar todas las barreras de fuerza (`pelagos:force_field`) en radio 10 bloques
-    let cleared = 0;
-    const cx = Math.floor(loc.x);
-    const cy = Math.floor(loc.y);
-    const cz = Math.floor(loc.z);
-    for (let dx = -10; dx <= 10; dx++) {
-      for (let dy = -6; dy <= 6; dy++) {
-        for (let dz = -10; dz <= 10; dz++) {
-          const blk = tryGetBlock(dimension, { x: cx + dx, y: cy + dy, z: cz + dz });
-          if (blk?.typeId === FORCE_FIELD_BLOCK_ID) {
-            try {
-              blk.setType(blk.isWaterlogged ? "minecraft:water" : "minecraft:air");
-              cleared++;
-            } catch {
-              // Ignorar
-            }
-          }
-        }
-      }
-    }
 
     try {
       player.playSound("beacon.activate", { volume: 0.85, pitch: 1.2 });

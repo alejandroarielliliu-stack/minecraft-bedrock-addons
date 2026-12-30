@@ -1,19 +1,11 @@
 {
   "format_version": "1.20.10",
-  "minecraft:recipe_shapeless": {
+  "minecraft:recipe_shaped": {
     "description": {
       "identifier": "pelagos:radio_console_recipe"
     },
     "tags": [
       "crafting_table"
-    ],
-    "ingredients": [
-      {
-        "item": "pelagos:titanium"
-      },
-      {
-        "item": "minecraft:copper_ingot"
-      }
     ],
     "unlock": [
       {
@@ -26,6 +18,17 @@
     "result": {
       "item": "pelagos:radio_console",
       "count": 1
+    },
+    "pattern": [
+      "AB"
+    ],
+    "key": {
+      "A": {
+        "item": "pelagos:titanium"
+      },
+      "B": {
+        "item": "minecraft:copper_ingot"
+      }
     }
   }
 }

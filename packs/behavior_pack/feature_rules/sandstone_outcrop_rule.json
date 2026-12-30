@@ -17,21 +17,26 @@
     },
     "distribution": {
       "iterations": 64,
-      "scatter_chance": {
-        "numerator": 1,
-        "denominator": 1
-      },
       "x": {
         "distribution": "uniform",
-        "extent": [0, 16]
+        "extent": [
+          0,
+          16
+        ]
       },
       "y": {
         "distribution": "uniform",
-        "extent": [25, 42]
+        "extent": [
+          25,
+          42
+        ]
       },
       "z": {
         "distribution": "uniform",
-        "extent": [0, 16]
+        "extent": [
+          0,
+          16
+        ]
       }
     }
   }

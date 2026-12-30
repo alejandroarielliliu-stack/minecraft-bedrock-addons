@@ -1,3 +1,5 @@
+import { SEA_LEVEL_Y } from "../config/zones.js";
+import { tryGetBlock } from "../core/playerContext.js";
 import {
   type Dimension,
   type Entity,
@@ -259,6 +261,9 @@ export function createDefaultFixedLeviathanRoster(): FixedLeviathanRecord[] {
     }
   );
 
+  // Las referencias originales de los hogares se midieron con el mar a Y 62.
+  const offset = SEA_LEVEL_Y - 62;
+  for (const record of roster) record.homeLocation.y += offset;
   return roster;
 }
 
@@ -536,6 +541,7 @@ export class LeviathansSystem {
 
     // §2.4 Sea Dragon inmune al calor / Termocuchillo
     PelagosBridge.registerHeatImmuneEntityType(SEA_DRAGON_LEVIATHAN_ENTITY_ID);
+    this.roster = createDefaultFixedLeviathanRoster();
     this.loadRoster();
 
     // Registro persistente de muerte de Leviatanes fijos (NUNCA reaparecen al morir)
@@ -560,9 +566,15 @@ export class LeviathansSystem {
       // Si estaba vinculado a un individuo fijo del mapa -> marcar alive = false para siempre
       let fixedId = this.entityIdToFixedId.get(deadId);
       if (!fixedId && this.isFixedLeviathanEntityType(dead.typeId)) {
-        // Fallback: vincular al individuo vivo más cercano del mismo tipo si se invocó en la zona
-        const candidate = this.findNearestAliveFixedEntry(dead.typeId, dead.location, 180);
-        fixedId = candidate?.id;
+        // Una invocación manual, aunque esté junto al hogar, no pertenece al censo.
+        try {
+          const tags = dead.getTags();
+          fixedId = this.roster.find((r) =>
+            r.entityTypeId === dead.typeId && tags.includes("pelagos_fixed:" + r.id)
+          )?.id;
+        } catch {
+          // Entidad ya eliminada y sin vínculo en memoria.
+        }
       }
 
       if (fixedId) {
@@ -766,11 +778,13 @@ export class LeviathansSystem {
     const angle = Math.random() * Math.PI * 2;
     const spawnPos: Vector3 = {
       x: player.location.x + Math.cos(angle) * 26,
-      y: Math.min(54, player.location.y + (Math.random() - 0.5) * 6),
+      y: Math.min(SEA_LEVEL_Y - 8, player.location.y + (Math.random() - 0.5) * 6),
       z: player.location.z + Math.sin(angle) * 26,
     };
     try {
-      const ent = player.dimension.spawnEntity(GHOST_LEVIATHAN_ADULT_ENTITY_ID, spawnPos);
+      const spot = this.openWater(player.dimension, spawnPos);
+      if (!spot) return undefined;
+      const ent = player.dimension.spawnEntity(GHOST_LEVIATHAN_ADULT_ENTITY_ID, spot);
       ent.addTag("pelagos_void_ghost");
       return ent;
     } catch {
@@ -819,13 +833,23 @@ export class LeviathansSystem {
       const nearPlayer = players.find(
         (p) =>
           p.dimension.id === OVERWORLD_ID &&
-          distance3D(p.location, entry.homeLocation) <= 64
+          Math.hypot(p.location.x - entry.homeLocation.x, p.location.z - entry.homeLocation.z) <= 64
       );
       if (!nearPlayer) continue;
 
       try {
-        const spawned = overworld.spawnEntity(entry.entityTypeId, entry.homeLocation);
-        spawned.addTag(`pelagos_fixed:${entry.id}`);
+        const tag = "pelagos_fixed:" + entry.id;
+        // Los mapas en memoria desaparecen al reiniciar, las etiquetas en disco persisten.
+        const existing = overworld.getEntities({ type: entry.entityTypeId, tags: [tag] })[0];
+        if (existing) {
+          this.fixedIdToEntityId.set(entry.id, existing.id);
+          this.entityIdToFixedId.set(existing.id, entry.id);
+          continue;
+        }
+        const spot = this.openWater(overworld, entry.homeLocation);
+        if (!spot || !players.some(p => p.dimension.id === OVERWORLD_ID && distance3D(p.location, spot) <= 64)) continue;
+        const spawned = overworld.spawnEntity(entry.entityTypeId, spot);
+        spawned.addTag(tag);
         this.fixedIdToEntityId.set(entry.id, spawned.id);
         this.entityIdToFixedId.set(spawned.id, entry.id);
       } catch {
@@ -1155,22 +1179,27 @@ export class LeviathansSystem {
     );
   }
 
-  private findNearestAliveFixedEntry(
-    entityTypeId: string,
-    loc: Vector3,
-    maxDist: number
-  ): FixedLeviathanRecord | undefined {
-    let best: FixedLeviathanRecord | undefined;
-    let bestD = maxDist;
-    for (const r of this.roster) {
-      if (!r.alive || r.entityTypeId !== entityTypeId) continue;
-      const d = distance3D(loc, r.homeLocation);
-      if (d < bestD) {
-        best = r;
-        bestD = d;
+  /** Caja conservadora de 4 × 3,4 × 4, la mayor de los leviatanes fijos. */
+  private openWater(dim: Dimension, origin: Vector3): Vector3 | undefined {
+    // Buscar también por encima si el lecho de otra edición cubre el hogar.
+    const x = Math.round(origin.x), z = Math.round(origin.z);
+    for (let y = Math.floor(origin.y); y <= SEA_LEVEL_Y - 4; y += 4) {
+      if (tryGetBlock(dim, {x, y, z})?.typeId !== "minecraft:water") continue;
+      let clear = true;
+      volume: for (let dx = -2; dx < 2; dx++) {
+        for (let dz = -2; dz < 2; dz++) {
+          for (let dy = 0; dy < 4; dy++) {
+            const p = { x: x + dx, y: y + dy, z: z + dz };
+            if (tryGetBlock(dim, p)?.typeId !== "minecraft:water") {
+              clear = false;
+              break volume;
+            }
+          }
+        }
       }
+      if (clear) return { x, y, z };
     }
-    return best;
+    return undefined;
   }
 
   private impulseTowards(ent: Entity, dest: Vector3, strength: number): void {

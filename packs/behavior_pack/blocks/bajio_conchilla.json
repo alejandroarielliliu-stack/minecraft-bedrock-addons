@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:block": {
+    "description": {
+      "identifier": "pelagos:bajio_conchilla",
+      "menu_category": {
+        "category": "nature"
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.pelagos:bajio_conchilla.name",
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "pt_bajio_conchilla_side",
+          "render_method": "opaque"
+        },
+        "up": {
+          "texture": "pt_bajio_conchilla_top",
+          "render_method": "opaque"
+        },
+        "down": {
+          "texture": "pt_bajio_conchilla_top",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_dampening": 15,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.55
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.65
+      },
+      "minecraft:collision_box": true,
+      "minecraft:selection_box": true,
+      "minecraft:map_color": "#E0CDA6"
+    }
+  }
+}

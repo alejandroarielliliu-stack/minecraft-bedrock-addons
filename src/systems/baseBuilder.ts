@@ -327,13 +327,13 @@ export class BaseBuilderSystem {
       if (!zone) {
         return {
           ok: false,
-          reason: "El módulo debe colocarse sumergido bajo el nivel del mar (Y ≤ 62).",
+          reason: `El módulo debe colocarse sumergido bajo el nivel del mar (Y ≤ ${SEA_LEVEL_Y}).`,
         };
       }
       if (!module.allowedZones.includes(zone.id)) {
         return {
           ok: false,
-          reason: `${module.displayName} solo se puede construir en Zona 1 o Zona 2 (Y=62..25).`,
+          reason: `${module.displayName} solo se puede construir en Zona 1 o Zona 2 (Y=${SEA_LEVEL_Y}..${SEA_LEVEL_Y - 37}).`,
         };
       }
 

@@ -16,6 +16,32 @@
       },
       "bones": [
         {
+          "name": "rightArm",
+          "pivot": [
+            -5,
+            22,
+            0
+          ]
+        },
+        {
+          "name": "rightItem",
+          "parent": "rightArm",
+          "pivot": [
+            -6,
+            15,
+            1
+          ]
+        },
+        {
+          "name": "tool_root",
+          "parent": "rightItem",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
           "name": "pda_body",
           "pivot": [
             0,
@@ -245,7 +271,8 @@
                 }
               }
             }
-          ]
+          ],
+          "parent": "tool_root"
         },
         {
           "name": "screen_glow",

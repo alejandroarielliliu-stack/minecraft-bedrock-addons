@@ -1,25 +1,11 @@
 {
   "format_version": "1.20.10",
-  "minecraft:recipe_shapeless": {
+  "minecraft:recipe_shaped": {
     "description": {
       "identifier": "pelagos:seamoth_torpedo_system_recipe"
     },
     "tags": [
       "crafting_table"
-    ],
-    "ingredients": [
-      {
-        "item": "pelagos:titanium"
-      },
-      {
-        "item": "pelagos:titanium"
-      },
-      {
-        "item": "pelagos:lithium"
-      },
-      {
-        "item": "pelagos:aerogel"
-      }
     ],
     "unlock": [
       {
@@ -29,6 +15,21 @@
     "result": {
       "item": "pelagos:seamoth_torpedo_system",
       "count": 1
+    },
+    "pattern": [
+      "AA",
+      "BC"
+    ],
+    "key": {
+      "A": {
+        "item": "pelagos:titanium"
+      },
+      "B": {
+        "item": "pelagos:lithium"
+      },
+      "C": {
+        "item": "pelagos:aerogel"
+      }
     }
   }
 }

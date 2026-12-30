@@ -320,6 +320,6 @@ export function scaleReferenceCoord(
   const scaledY =
     ref.y <= 0
       ? Math.max(-60, Math.round(SEA_LEVEL_Y + ref.y / Math.max(1, depthMetersPerBlock)))
-      : Math.min(240, Math.round(SEA_LEVEL_Y + ref.y / Math.max(1, depthMetersPerBlock)));
+      : Math.min(319, Math.round(SEA_LEVEL_Y + ref.y / Math.max(1, depthMetersPerBlock)));
   return { x: scaledX, y: scaledY, z: scaledZ };
 }

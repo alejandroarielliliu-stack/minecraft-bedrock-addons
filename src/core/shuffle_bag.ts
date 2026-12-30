@@ -20,8 +20,12 @@ function buildNestedSandstoneBag(
 ): string[] {
   const firstHalf: string[] = [];
   const secondHalf: string[] = [];
+  let extraInFirst = random() < 0.5;
   for (const entry of weighted) {
-    const half = Math.floor(entry.count / 2);
+    // Repartir los sobrantes impares entre ambas mitades, no todos al final.
+    const odd = entry.count % 2 !== 0;
+    const half = Math.floor(entry.count / 2) + Number(odd && extraInFirst);
+    if (odd) extraInFirst = !extraInFirst;
     const rem = entry.count - half;
     for (let i = 0; i < half; i++) firstHalf.push(entry.itemId);
     for (let i = 0; i < rem; i++) secondHalf.push(entry.itemId);

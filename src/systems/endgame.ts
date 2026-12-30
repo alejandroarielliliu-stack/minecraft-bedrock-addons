@@ -1,4 +1,5 @@
 import {
+  type BlockPermutation,
   type BlockCustomComponent,
   type Dimension,
   type Entity,
@@ -116,6 +117,13 @@ export class EndgameSystem {
       onPlace: (event) => {
         this.registerArch(event.block.dimension.id, event.block.location);
       },
+      onStepOn: (event) => {
+        const {entity, block} = event;
+        if (entity?.typeId !== "minecraft:player") return;
+        const id = block.dimension.id + ":" + block.x + "," + block.y + "," + block.z;
+        if (!this.arches.get(id)?.active) return;
+        this.handleArchInteract(entity as Player, block.dimension.id, block.location);
+      },
       onPlayerBreak: (event) => {
         const id = `${event.block.dimension.id}:${event.block.x},${event.block.y},${event.block.z}`;
         this.arches.delete(id);
@@ -169,11 +177,32 @@ export class EndgameSystem {
         break;
       }
     }
-    const pairId = openPair ?? `arch_pair_${countsByPair.size + 1}`;
+    let next = 1;
+    while (countsByPair.has("arch_pair_" + next)) next++;
+    const pairId = openPair ?? ("arch_pair_" + next);
     const rec: AlienArchRecord = { id, pairId, dimensionId, location: pos, active: false };
+    rec.active = Array.from(this.arches.values()).some(a => a.pairId === pairId && a.active);
     this.arches.set(id, rec);
+    if (rec.active) this.syncArchLight(rec);
     this.saveArches();
     return rec;
+  }
+
+  private syncArchLight(arch: AlienArchRecord): void {
+    try {
+      const b = world.getDimension(arch.dimensionId).getBlock(arch.location);
+      if (b?.typeId !== ALIEN_ARCH_BLOCK_ID) return;
+      // El tipo generado por la API solo enumera estados vanilla.
+      const perm = b.permutation as unknown as {
+        getState(name: "pelagos:active"): boolean;
+        withState(name: "pelagos:active", value: boolean): BlockPermutation;
+      };
+      if (perm.getState("pelagos:active") !== arch.active) {
+        b.setPermutation(perm.withState("pelagos:active", arch.active));
+      }
+    } catch {
+      // Actualizar el otro extremo al interactuar si está en una región descargada.
+    }
   }
 
   private handleArchInteract(player: Player, dimensionId: string, loc: Vector3): void {
@@ -202,7 +231,11 @@ export class EndgameSystem {
       }
 
       arch.active = true;
-      if (partner) partner.active = true;
+      this.syncArchLight(arch);
+      if (partner) {
+        partner.active = true;
+        this.syncArchLight(partner);
+      }
       this.saveArches();
 
       try {
@@ -223,6 +256,7 @@ export class EndgameSystem {
       return;
     }
 
+    this.syncArchLight(arch);
     if (!partner) {
       player.sendMessage("§e[Arco Alienígena]§r Este portal aún no tiene un arco de destino emparejado.");
       return;

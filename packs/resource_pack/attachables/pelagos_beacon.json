@@ -11,7 +11,7 @@
         "default": "textures/attachables/pelagos_beacon"
       },
       "geometry": {
-        "default": "geometry.pelagos.beacon_node"
+        "default": "geometry.pelagos.beacon_held"
       },
       "animations": {
         "hold_first_person": "animation.pelagos.tool.hold_first_person",

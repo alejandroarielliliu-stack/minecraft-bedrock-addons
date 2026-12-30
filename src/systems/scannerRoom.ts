@@ -9,6 +9,7 @@ import {
   system,
   world,
 } from "@minecraft/server";
+import { SEA_LEVEL_Y } from "../config/zones.js";
 import { ActionFormData } from "@minecraft/server-ui";
 import {
   SCANNER_HUD_CHIP_ITEM_ID,
@@ -600,7 +601,7 @@ export class ScannerRoomSystem {
       const step = 0.55;
       const nextPos: Vector3 = {
         x: drone.location.x + view.x * step,
-        y: clamp(drone.location.y + view.y * step, -58, 120),
+        y: clamp(drone.location.y + view.y * step, -58, Math.min(318, SEA_LEVEL_Y + 58)),
         z: drone.location.z + view.z * step,
       };
 

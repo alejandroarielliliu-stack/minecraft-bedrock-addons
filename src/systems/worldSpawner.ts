@@ -44,6 +44,28 @@ const NATURAL_FLOOR_BLOCKS = new Set<string>([
   "minecraft:deepslate",
   "minecraft:tuff",
   "minecraft:magma",
+  // Materiales sólidos del terreno R06. Las plantas no son soporte.
+  "pelagos:bajio_nacar",
+  "pelagos:bajio_conchilla",
+  "pelagos:bajio_caliza",
+  "pelagos:bajio_arrecife",
+  "pelagos:bajio_jade",
+  "pelagos:bajio_gruta",
+  "pelagos:bajio_azufre",
+  "pelagos:bosque_limo",
+  "pelagos:bosque_hojarasca",
+  "pelagos:bosque_arenisca",
+  "pelagos:bosque_pizarra",
+  "pelagos:bosque_rizoma",
+  "pelagos:bosque_musgo",
+  "pelagos:bosque_dolomia",
+  "pelagos:meseta_duna",
+  "pelagos:meseta_grava",
+  "pelagos:meseta_bermellon",
+  "pelagos:meseta_granate",
+  "pelagos:meseta_estratos",
+  "pelagos:meseta_pilar",
+  "pelagos:meseta_oxido",
 ]);
 
 const PLACEABLE_RESOURCE_BLOCKS = new Set<string>([
@@ -204,10 +226,10 @@ export class WorldSpawnerSystem {
         const bpId =
           biome.fragmentBlueprints[Math.floor(Math.random() * biome.fragmentBlueprints.length)]!;
         if (Math.random() < 0.25) {
-          this.placeWaterlogged(dim, targetLoc, DATA_BOX_BLOCK_ID);
+          if (!this.placeWaterlogged(dim, targetLoc, DATA_BOX_BLOCK_ID)) continue;
           this.progression?.assignDataBoxBlueprint(dim.id, targetLoc, bpId);
         } else {
-          this.placeWaterlogged(dim, targetLoc, BLUEPRINT_FRAGMENT_BLOCK_ID);
+          if (!this.placeWaterlogged(dim, targetLoc, BLUEPRINT_FRAGMENT_BLOCK_ID)) continue;
           this.progression?.assignFragmentBlueprint(dim.id, targetLoc, bpId);
         }
         continue;
@@ -219,7 +241,7 @@ export class WorldSpawnerSystem {
         if (!faunaId) continue;
 
         if (faunaId === TIGER_PLANT_BLOCK_ID) {
-          this.placeWaterlogged(dim, targetLoc, TIGER_PLANT_BLOCK_ID);
+          if (!this.placeWaterlogged(dim, targetLoc, TIGER_PLANT_BLOCK_ID)) continue;
           this.faunaExtended?.registerTigerPlant(dim.id, targetLoc);
         } else {
           const spawned = this.trySpawnFaunaWithCaps(dim, faunaId, x, floorY, z, depthM);
@@ -265,7 +287,9 @@ export class WorldSpawnerSystem {
           const oz = h === 0 ? 0 : (h >= 2 ? 3 : -2);
           const spawnY = faunaId === SEA_TREADER_ENTITY_ID ? floorY + 1.2 : floorY + 2.2;
           try {
-            dim.spawnEntity(faunaId, { x: x + 0.5 + ox, y: spawnY, z: z + 0.5 + oz });
+            const spawn = { x: x + 0.5 + ox, y: spawnY, z: z + 0.5 + oz };
+            if (tryGetBlock(dim, spawn)?.typeId !== "minecraft:water") continue;
+            dim.spawnEntity(faunaId, spawn);
             spawned++;
           } catch {
             // Ignorar si no cabe
@@ -278,7 +302,9 @@ export class WorldSpawnerSystem {
     }
 
     try {
-      dim.spawnEntity(faunaId, { x: x + 0.5, y: floorY + 2.2, z: z + 0.5 });
+      const spawn = { x: x + 0.5, y: floorY + 2.2, z: z + 0.5 };
+      if (tryGetBlock(dim, spawn)?.typeId !== "minecraft:water") return 0;
+      dim.spawnEntity(faunaId, spawn);
       return 1;
     } catch {
       return 0;
@@ -290,7 +316,7 @@ export class WorldSpawnerSystem {
       if (resourceId === LARGE_DEPOSIT_KYANITE_BLOCK_ID || resourceId === THERMAL_VENT_BLOCK_ID) {
         this.placeBlock(dim, loc, resourceId);
       } else {
-        this.placeWaterlogged(dim, loc, resourceId);
+        if (!this.placeWaterlogged(dim, loc, resourceId)) return;
       }
       if (resourceId === SULFUR_PLANT_BLOCK_ID) {
         this.fauna.registerSulfurPlant(dim.id, loc);
@@ -315,14 +341,21 @@ export class WorldSpawnerSystem {
     }
   }
 
-  private placeWaterlogged(dim: Dimension, loc: Vector3, blockId: string): void {
+  private placeWaterlogged(dim: Dimension, loc: Vector3, blockId: string): boolean {
     const blk = tryGetBlock(dim, loc);
-    if (!blk) return;
+    if (!blk || blk.typeId !== "minecraft:water") return false;
     try {
       blk.setType(blockId);
       blk.setWaterlogged(true);
+      return true;
     } catch {
-      // Ignorar
+      // Al fallar el anegado no dejar un bloque seco ni registrar un nodo fantasma.
+      try {
+        if (tryGetBlock(dim, loc)?.typeId === blockId) blk.setType("minecraft:water");
+      } catch {
+        // El chunk se descargó.
+      }
+      return false;
     }
   }
 
@@ -337,7 +370,7 @@ export class WorldSpawnerSystem {
   }
 
   private findFloorY(dim: Dimension, x: number, z: number): number | undefined {
-    for (let y = 58; y >= -40; y -= 2) {
+    for (let y = SEA_LEVEL_Y - 1; y >= -63; y -= 2) {
       const blk = tryGetBlock(dim, { x, y, z });
       if (!blk) return undefined;
       if (

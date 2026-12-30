@@ -185,14 +185,14 @@ export class CheckpointSystem {
     });
 
     world.afterEvents.playerSpawn.subscribe((event) => {
+      if (this.gameModes.isHardcore() && this.gameModes.isHardcoreDead(event.player)) {
+        this.gameModes.enforceHardcoreDeath(event.player);
+        return;
+      }
       if (!event.initialSpawn) {
         this.handlePlayerRespawn(event.player);
       } else {
         this.loadPlayerCheckpoint(event.player);
-        // En Hardcore, si murió previamente en esta partida, mantener Spectator
-        if (this.gameModes.isHardcore() && this.gameModes.isHardcoreDead(event.player)) {
-          this.gameModes.enforceHardcoreDeath(event.player);
-        }
       }
     });
   }

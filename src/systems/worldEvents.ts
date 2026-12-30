@@ -8,6 +8,7 @@ import {
   system,
   world,
 } from "@minecraft/server";
+import { SEA_LEVEL_Y } from "../config/zones.js";
 import { ModalFormData } from "@minecraft/server-ui";
 import { REPAIR_TOOL_ITEM_ID } from "../config/gear.js";
 import {
@@ -111,6 +112,7 @@ export class WorldEventsSystem implements IRadiationStateProvider {
 
   public init(): void {
     if (this.runHandle !== undefined) return;
+    this.state = this.createDefaultState();
     this.loadState();
 
     this.runHandle = system.runInterval(() => {
@@ -476,7 +478,7 @@ export class WorldEventsSystem implements IRadiationStateProvider {
       auroraPhase: "intact",
       auroraElapsedSeconds: 0,
       auroraExplosionAtSeconds: randomExplosion,
-      auroraCenter: { x: 400, y: 62, z: 0 },
+      auroraCenter: { x: 400, y: SEA_LEVEL_Y, z: 0 },
       auroraDimensionId: "minecraft:overworld",
       auroraLeaksRemaining: AURORA_REACTOR_LEAK_COUNT,
       radiationClearElapsedSeconds: 0,
@@ -485,7 +487,7 @@ export class WorldEventsSystem implements IRadiationStateProvider {
       qepActive: true,
       sunbeamPhase: "idle",
       sunbeamRemainingSeconds: SUNBEAM_COUNTDOWN_SECONDS,
-      sunbeamLandingSite: { x: 0, y: 64, z: -320 },
+      sunbeamLandingSite: { x: 0, y: SEA_LEVEL_Y + 2, z: -320 },
       sunbeamMilestonesSent: [],
     };
   }

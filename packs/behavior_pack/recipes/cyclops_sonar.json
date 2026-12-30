@@ -1,19 +1,11 @@
 {
   "format_version": "1.20.10",
-  "minecraft:recipe_shapeless": {
+  "minecraft:recipe_shaped": {
     "description": {
       "identifier": "pelagos:cyclops_sonar_recipe"
     },
     "tags": [
       "crafting_table"
-    ],
-    "ingredients": [
-      {
-        "item": "pelagos:computer_chip"
-      },
-      {
-        "item": "pelagos:magnetite"
-      }
     ],
     "unlock": [
       {
@@ -23,6 +15,18 @@
     "result": {
       "item": "pelagos:cyclops_sonar",
       "count": 1
+    },
+    "pattern": [
+      "A",
+      "B"
+    ],
+    "key": {
+      "A": {
+        "item": "pelagos:computer_chip"
+      },
+      "B": {
+        "item": "pelagos:magnetite"
+      }
     }
   }
 }

@@ -11,7 +11,7 @@
         "default": "textures/attachables/pelagos_creature_decoy"
       },
       "geometry": {
-        "default": "geometry.pelagos.creature_decoy_node"
+        "default": "geometry.pelagos.creature_decoy_held"
       },
       "animations": {
         "hold_first_person": "animation.pelagos.tool.hold_first_person",

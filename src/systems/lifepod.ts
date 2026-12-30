@@ -180,7 +180,20 @@ export class LifepodSystem {
    *  - Radio averiada (`pelagos:radio_console`)
    *  - Taquilla inicial (2 Aguas Filtradas, 2 Bloques Nutritivos, 2 Bengalas)
    */
-  public spawnLifepod5(dimension: Dimension, centerX: number, centerZ: number): Vector3 {
+  public spawnLifepod5(dimension: Dimension, centerX: number, centerZ: number): Vector3 | undefined {
+    // Revisar el volumen antes de colocar o renovar suministros.
+    if (this.lifepod || dimension.id !== "minecraft:overworld") return undefined;
+    let water = 0;
+    for (let x = -2; x <= 2; x++) for (let z = -2; z <= 2; z++) {
+      for (let y = 0; y < 4; y++) {
+        const cell = tryGetBlock(dimension, {
+          x: Math.floor(centerX) + x, y: SEA_LEVEL_Y + y, z: Math.floor(centerZ) + z,
+        });
+        if (!cell || (!cell.isAir && cell.typeId !== "minecraft:water")) return undefined;
+        if (!y && cell.typeId === "minecraft:water") water++;
+      }
+    }
+    if (!water) return undefined;
     const ox = Math.floor(centerX) - 2;
     const oy = SEA_LEVEL_Y;
     const oz = Math.floor(centerZ) - 2;

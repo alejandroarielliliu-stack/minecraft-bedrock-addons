@@ -1,4 +1,5 @@
 import type { Vector3 } from "@minecraft/server";
+import { SEA_LEVEL_Y } from "./zones.js";
 import { clamp } from "../core/mathUtils.js";
 
 export type PelagosBiomeId =
@@ -712,14 +713,14 @@ export function resolveBiomeAt(
     return PELAGOS_BIOME_BY_ID.get("deep_grand_reef")!;
   }
 
-  // Islas sobre el agua (Y > 68)
-  if (location.y >= 68) {
+  // Islas sobre el agua, relativas al nivel configurado
+  if (location.y >= SEA_LEVEL_Y + 6) {
     if (z < -400 && x < -250) return PELAGOS_BIOME_BY_ID.get("floating_island")!;
     if (z < -250 && x > 150) return PELAGOS_BIOME_BY_ID.get("mountain_island")!;
   }
 
   // Crash Zone (Aurora al Este)
-  if (x >= 550 && Math.abs(z + 160) <= 500) {
+  if (effectiveDepthMeters <= 370 && x >= 550 && Math.abs(z + 160) <= 500) {
     return PELAGOS_BIOME_BY_ID.get("crash_zone")!;
   }
 
@@ -730,6 +731,17 @@ export function resolveBiomeAt(
 
   const sectorHash = Math.abs(Math.floor(x / 180) * 31 + Math.floor(z / 180) * 17);
 
+  // Conservar la celda original siempre que su bioma admita la profundidad.
+  function atDepth(pool: readonly PelagosBiomeId[]): PelagosBiomeSpec {
+    for (let offset = 0; offset < pool.length; offset++) {
+      const spec = PELAGOS_BIOME_BY_ID.get(pool[(sectorHash + offset) % pool.length]!)!;
+      if (effectiveDepthMeters >= spec.minDepthMeters && effectiveDepthMeters <= spec.maxDepthMeters) {
+        return spec;
+      }
+    }
+    return PELAGOS_BIOME_BY_ID.get("kelp_forest")!;
+  }
+
   if (effectiveDepthMeters < 100) {
     const shallowPool: readonly PelagosBiomeId[] = [
       "safe_shallows",
@@ -737,7 +749,7 @@ export function resolveBiomeAt(
       "grassy_plateaus",
       "sparse_reef",
     ];
-    return PELAGOS_BIOME_BY_ID.get(shallowPool[sectorHash % shallowPool.length]!)!;
+    return atDepth(shallowPool);
   }
 
   if (effectiveDepthMeters < 210) {
@@ -752,7 +764,7 @@ export function resolveBiomeAt(
       "crag_field",
       "sparse_reef",
     ];
-    return PELAGOS_BIOME_BY_ID.get(midPool[sectorHash % midPool.length]!)!;
+    return atDepth(midPool);
   }
 
   const deepPool: readonly PelagosBiomeId[] = [
@@ -765,7 +777,7 @@ export function resolveBiomeAt(
     "deep_grand_reef",
     "lost_river",
   ];
-  return PELAGOS_BIOME_BY_ID.get(deepPool[sectorHash % deepPool.length]!)!;
+  return atDepth(deepPool);
 }
 
 /**
@@ -787,11 +799,14 @@ export function pickWeightedEntry(
   if (entries.length === 0) return undefined;
   let total = 0;
   for (const e of entries) total += Math.max(0, e.weight);
-  if (total <= 0) return entries[0]?.id;
+  if (total <= 0) return undefined;
+  let lastValid: string | undefined;
   let roll = random() * total;
   for (const e of entries) {
-    roll -= Math.max(0, e.weight);
-    if (roll <= 0) return e.id;
+    if (e.weight <= 0) continue;
+    lastValid = e.id;
+    roll -= e.weight;
+    if (roll < 0) return e.id;
   }
-  return entries[entries.length - 1]?.id;
+  return lastValid;
 }

@@ -1,22 +1,11 @@
 {
   "format_version": "1.20.10",
-  "minecraft:recipe_shapeless": {
+  "minecraft:recipe_shaped": {
     "description": {
       "identifier": "pelagos:fire_extinguisher_recipe"
     },
     "tags": [
       "crafting_table"
-    ],
-    "ingredients": [
-      {
-        "item": "pelagos:titanium"
-      },
-      {
-        "item": "pelagos:titanium"
-      },
-      {
-        "item": "pelagos:titanium"
-      }
     ],
     "unlock": [
       {
@@ -26,6 +15,16 @@
     "result": {
       "item": "pelagos:fire_extinguisher",
       "count": 1
-    }
+    },
+    "key": {
+      "A": {
+        "item": "pelagos:titanium"
+      }
+    },
+    "pattern": [
+      "A",
+      "A",
+      "A"
+    ]
   }
 }

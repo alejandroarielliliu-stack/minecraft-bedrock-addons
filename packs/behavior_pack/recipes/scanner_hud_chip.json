@@ -1,19 +1,11 @@
 {
   "format_version": "1.20.10",
-  "minecraft:recipe_shapeless": {
+  "minecraft:recipe_shaped": {
     "description": {
       "identifier": "pelagos:scanner_hud_chip_recipe"
     },
     "tags": [
       "crafting_table"
-    ],
-    "ingredients": [
-      {
-        "item": "pelagos:computer_chip"
-      },
-      {
-        "item": "pelagos:magnetite"
-      }
     ],
     "unlock": [
       {
@@ -26,6 +18,17 @@
     "result": {
       "item": "pelagos:scanner_hud_chip",
       "count": 1
+    },
+    "pattern": [
+      "AB"
+    ],
+    "key": {
+      "A": {
+        "item": "pelagos:computer_chip"
+      },
+      "B": {
+        "item": "pelagos:magnetite"
+      }
     }
   }
 }

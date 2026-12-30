@@ -40,6 +40,7 @@ import {
   MVB_ENTITY_ID,
   MVB_ITEM_ID,
   MVB_RECIPES,
+  POWER_CELL_ENERGY,
   PRAWN_CLAW_DAMAGE,
   PRAWN_ENTITY_ID,
   PRAWN_GRAPPLE_MAX_RANGE_M,
@@ -87,6 +88,7 @@ import { clamp, distance3D, normalizeVector3, subnauticaHpToEntityHp } from "../
 import { isSurvivalLikeGameMode, isWaterLikeBlock, tryGetBlock } from "../core/playerContext.js";
 import { loadShardedWorldString, saveShardedWorldString } from "../core/shardedStorage.js";
 import { rollLargeDepositKyanite } from "../core/shuffle_bag.js";
+import { ITEM_ENERGY_PROP } from "./furniture.js";
 import type { GameModeManager } from "./gameModes.js";
 import { canPropulsionCannonGrab } from "./physicsTools.js";
 import type { SupportToolsSystem } from "./supportTools.js";
@@ -677,15 +679,21 @@ export class VehiclesSystem {
     const resp = await form.show(player).catch(() => undefined);
     if (!resp || resp.canceled || resp.selection === undefined || !player.isValid) return;
 
+    // Otro piloto puede haber usado la misma bahía mientras se mostraba el formulario.
+    if (!mvbEnt.isValid || this.mvbs.get(mvb.id) !== mvb || this.buildingMvbIds.has(mvb.id) ||
+        player.dimension.id !== mvb.dimensionId || mvb.risingToSurface) {
+      player.sendMessage("§e[MVB]§r Espera a que la bahía esté libre en la superficie.");
+      return;
+    }
     if (resp.selection === MVB_RECIPES.length) {
       // Recoger MVB
+      try {
+        mvbEnt.remove();
+      } catch {
+        return;
+      }
       this.mvbs.delete(mvb.id);
       if (mvb.entityId) this.mvbEntityToId.delete(mvb.entityId);
-      try {
-        if (mvbEnt.isValid) mvbEnt.remove();
-      } catch {
-        // Ignorar
-      }
       giveItemToPlayer(player, MVB_ITEM_ID, 1);
       this.saveAll();
       player.sendMessage("§a[MVB]§r Bahía de Vehículos Móvil guardada en tu inventario.");
@@ -713,20 +721,18 @@ export class VehiclesSystem {
           return;
         }
       }
-      for (const ing of recipe.ingredients) {
-        consumeFromInventory(player, ing.itemId, ing.count);
-      }
     }
 
     // Secuencia de construcción con drones/partículas de 3 segundos (6 pulsos x 10 ticks)
     this.buildingMvbIds.add(mvb.id);
     const dim = player.dimension;
     const dir = player.getViewDirection();
+    const horizontal = Math.hypot(dir.x, dir.z);
     const spawnDist = recipe.id === "cyclops" ? 14 : 6;
     const targetLoc: Vector3 = {
-      x: Math.floor(mvb.location.x + (dir.x || 0) * spawnDist) + 0.5,
+      x: Math.floor(mvb.location.x + (horizontal > 0.001 ? dir.x / horizontal : 0) * spawnDist) + 0.5,
       y: SEA_LEVEL_Y - (recipe.id === "cyclops" ? 3 : 1),
-      z: Math.floor(mvb.location.z + (dir.z || 1) * spawnDist) + 0.5,
+      z: Math.floor(mvb.location.z + (horizontal > 0.001 ? dir.z / horizontal : 1) * spawnDist) + 0.5,
     };
 
     player.sendMessage(`§b[MVB]§r Iniciando ensamblaje de §f${recipe.displayName}§b (3 s)...`);
@@ -751,7 +757,10 @@ export class VehiclesSystem {
       if (step >= 6) {
         system.clearRun(buildTimer);
         this.buildingMvbIds.delete(mvb.id);
-        this.finishMvbSpawn(dim, targetLoc, recipe.id, player);
+        if (player.isValid && mvbEnt.isValid && this.mvbs.get(mvb.id) === mvb &&
+            player.dimension.id === dim.id && this.gameModes.isCreative(player) === isCreative) {
+          this.finishMvbSpawn(dim, targetLoc, recipe, player, isCreative);
+        }
       }
     }, 10);
   }
@@ -759,43 +768,66 @@ export class VehiclesSystem {
   private finishMvbSpawn(
     dim: Dimension,
     targetLoc: Vector3,
-    recipeId: (typeof MVB_RECIPES)[number]["id"],
-    player: Player
+    recipe: (typeof MVB_RECIPES)[number],
+    player: Player,
+    creative: boolean
   ): void {
-    try {
-      if (recipeId === "neptune_platform") {
-        const platLoc: Vector3 = {
-          x: Math.floor(targetLoc.x),
-          y: SEA_LEVEL_Y,
-          z: Math.floor(targetLoc.z),
-        };
-        const blk = tryGetBlock(dim, platLoc);
-        blk?.setType("pelagos:neptune_platform");
-        player.playSound("random.levelup", { volume: 0.9, pitch: 1.0 });
-        player.sendMessage("§a[MVB]§r ¡Plataforma de Lanzamiento Neptuno desplegada en la superficie!");
-        return;
+    // Cobrar solo después de generar el destino. La animación dura 60 ticks y el
+    // inventario, la plataforma o el terreno pueden haber cambiado mientras tanto.
+    if (!creative && recipe.ingredients.some(i => countInInventory(player, i.itemId) < i.count)) {
+      player.sendMessage("§e[MVB]§r Materiales insuficientes al terminar el ensamblaje.");
+      return;
+    }
+    const platform = recipe.spawnType === "block";
+    const loc = platform
+      ? { x: Math.floor(targetLoc.x), y: SEA_LEVEL_Y, z: Math.floor(targetLoc.z) }
+      : targetLoc;
+    const isWater = (id?: string) => id === "minecraft:water" || id === "minecraft:flowing_water";
+    const anchor = tryGetBlock(dim, loc);
+    if (!anchor || !isWater(anchor.typeId)) {
+      player.sendMessage("§e[MVB]§r El punto de lanzamiento debe estar en agua despejada.");
+      return;
+    }
+    if (!platform) {
+      const radius = recipe.id === "cyclops" ? 3 : 1;
+      const height = recipe.id === "cyclops" ? 6 : recipe.id === "prawn_suit" ? 3 : 2;
+      for (let dx = -radius; dx <= radius; dx++) {
+        for (let dz = -radius; dz <= radius; dz++) {
+          for (let dy = 0; dy < height; dy++) {
+            const pos = { x: loc.x + dx, y: loc.y + dy, z: loc.z + dz };
+            const cell = tryGetBlock(dim, pos);
+            if (!cell || (!isWater(cell.typeId) && !(pos.y > SEA_LEVEL_Y && cell.isAir))) {
+              player.sendMessage("§e[MVB]§r Falta espacio libre para el vehículo. Busca aguas abiertas.");
+              return;
+            }
+          }
+        }
       }
-
-      const entityType =
-        recipeId === "seamoth"
-          ? SEAMOTH_ENTITY_ID
-          : recipeId === "prawn_suit"
-            ? PRAWN_ENTITY_ID
-            : CYCLOPS_ENTITY_ID;
-      const ent = dim.spawnEntity(entityType, targetLoc);
-      const veh = this.createVehicleRecord(
-        recipeId === "seamoth" ? "seamoth" : recipeId === "prawn_suit" ? "prawn" : "cyclops",
-        dim.id,
-        targetLoc,
-        ent.id
-      );
-      dim.playSound("random.splash", targetLoc, { volume: 1.0, pitch: 0.75 });
-      player.playSound("random.levelup", { volume: 0.85, pitch: 1.1 });
-      player.sendMessage(
-        `§a[MVB]§r ¡${veh.name} ensamblado con éxito! Usa §eControl de Cabina§r (\`pelagos:vehicle_control\`) para activar módulos/brazos.`
-      );
+    }
+    let msg: string;
+    try {
+      if (platform) {
+        anchor.setType(recipe.targetId);
+        msg = "§a[MVB]§r ¡Plataforma de Lanzamiento Neptuno desplegada en la superficie!";
+      } else {
+        const ent = dim.spawnEntity(recipe.targetId, loc);
+        const kind = recipe.id === "seamoth" ? "seamoth" : recipe.id === "prawn_suit" ? "prawn" : "cyclops";
+        const veh = this.createVehicleRecord(kind, dim.id, loc, ent.id);
+        msg = "§a[MVB]§r ¡" + veh.name + " ensamblado! Usa el Control de Cabina para activar módulos y brazos.";
+      }
     } catch {
-      player.sendMessage("§c[MVB]§r Error al spawnear el vehículo — verifica que el área esté cargada.");
+      player.sendMessage("§c[MVB]§r No se pudo desplegar. Conservas los materiales.");
+      return;
+    }
+    if (!creative) {
+      for (const ing of recipe.ingredients) consumeFromInventory(player, ing.itemId, ing.count);
+    }
+    player.sendMessage(msg);
+    try {
+      if (!platform) dim.playSound("random.splash", loc, { volume: 1.0, pitch: 0.75 });
+      player.playSound("random.levelup", { volume: 0.85, pitch: 1.1 });
+    } catch {
+      // El sonido no condiciona la construcción.
     }
   }
 
@@ -978,6 +1010,7 @@ export class VehiclesSystem {
   }
 
   private async openVehicleUpgradesUi(player: Player, veh: PersistedVehicleRecord): Promise<void> {
+    const original = veh.upgrades.slice();
     const maxSlots = VEHICLE_BASE_STATS[veh.kind].upgradeSlots;
     const inv = player.getComponent(EntityComponentTypes.Inventory)?.container;
     const availableInInv: string[] = [];
@@ -1011,8 +1044,21 @@ export class VehiclesSystem {
     const resp = await form.show(player).catch(() => undefined);
     if (!resp || resp.canceled || resp.selection === undefined || !player.isValid) return;
 
+    if (this.vehicles.get(veh.id) !== veh || original.length !== veh.upgrades.length ||
+        original.some((id, i) => id !== veh.upgrades[i])) {
+      player.sendMessage("§eEl equipo ha cambiado. Vuelve a abrir el panel.");
+      return;
+    }
     if (resp.selection < veh.upgrades.length) {
+      if (veh.upgrades[resp.selection] === VEHICLE_STORAGE_MODULE_ID) {
+        const remaining = veh.upgrades.filter(id => id === VEHICLE_STORAGE_MODULE_ID).length - 1;
+        if (veh.storage.length > VEHICLE_BASE_STATS[veh.kind].baseStorageSlots + remaining * 16) {
+          player.sendMessage("§eVacía el almacenamiento sobrante antes de quitar el módulo.");
+          return;
+        }
+      }
       const removed = veh.upgrades.splice(resp.selection, 1)[0]!;
+      if (removed === CYCLOPS_SHIELD_GENERATOR_ID && !veh.upgrades.includes(removed)) veh.shieldActive = false;
       giveItemToPlayer(player, removed, 1);
       this.saveAll();
       player.sendMessage(`§e[${veh.name}]§r Módulo retirado: ${VEHICLE_UPGRADE_BY_ID.get(removed)?.displayName ?? removed}.`);
@@ -1027,6 +1073,7 @@ export class VehiclesSystem {
       return;
     }
     if (!this.gameModes.isCreative(player)) {
+      if (countInInventory(player, toAdd) < 1) return;
       consumeFromInventory(player, toAdd, 1);
     }
     veh.upgrades.push(toAdd);
@@ -1050,8 +1097,8 @@ export class VehiclesSystem {
           .join("\n")}`
       );
 
-    if (hasIon) form.button("§aInstalar Celda de Iones (+1000 E)");
-    if (hasStd) form.button("§bReemplazar con Celda Estándar (+200 E)");
+    if (hasIon) form.button("§aInstalar Celda de Iones (hasta 1000 E)");
+    if (hasStd) form.button("§bReemplazar con Celda Estándar (hasta 200 E)");
     form.button("Cerrar");
 
     const resp = await form.show(player).catch(() => undefined);
@@ -1072,18 +1119,42 @@ export class VehiclesSystem {
 
   private swapPowerCell(player: Player, veh: PersistedVehicleRecord, kind: PowerCellKind): void {
     const itemId = kind === "ion" ? ION_POWER_CELL_ITEM_ID : POWER_CELL_ITEM_ID;
-    const slotIdx = kind === "ion" ? veh.powerCells.findIndex((c) => c === "standard") : 0;
+    if (this.vehicles.get(veh.id) !== veh) return;
+    const slotIdx = veh.powerCells.findIndex(c => c !== kind);
     const targetSlot = slotIdx >= 0 ? slotIdx : 0;
     const prevKind = veh.powerCells[targetSlot] ?? "standard";
 
+    const prevMax = computeVehicleMaxEnergy(veh.kind, veh.powerCells);
+    // El vehículo comparte un depósito. Cada celda extraída conserva su parte proporcional.
+    const outgoing = clamp(veh.energy / prevMax, 0, 1) * POWER_CELL_ENERGY[prevKind];
+    let incoming: number = POWER_CELL_ENERGY[kind];
     if (!this.gameModes.isCreative(player)) {
-      consumeFromInventory(player, itemId, 1);
-      giveItemToPlayer(player, prevKind === "ion" ? ION_POWER_CELL_ITEM_ID : POWER_CELL_ITEM_ID, 1);
+      const inv = player.getComponent(EntityComponentTypes.Inventory)?.container;
+      if (!inv) return;
+      let bestSlot = -1;
+      let bestCharge = -1;
+      for (let slot = 0; slot < inv.size; slot++) {
+        const cell = inv.getItem(slot);
+        if (!cell || cell.typeId !== itemId || cell.amount !== 1) continue;
+        const saved = cell.getDynamicProperty(ITEM_ENERGY_PROP);
+        const charge = typeof saved === "number" && Number.isFinite(saved)
+          ? clamp(saved, 0, POWER_CELL_ENERGY[kind]) : POWER_CELL_ENERGY[kind];
+        if (charge > bestCharge) {
+          bestCharge = charge;
+          bestSlot = slot;
+        }
+      }
+      if (bestSlot < 0) return;
+      incoming = bestCharge;
+      const prev = new ItemStack(prevKind === "ion" ? ION_POWER_CELL_ITEM_ID : POWER_CELL_ITEM_ID, 1);
+      prev.setDynamicProperty(ITEM_ENERGY_PROP, outgoing);
+      prev.setLore(["§aCarga: " + Math.round(outgoing) + "/" + POWER_CELL_ENERGY[prevKind] + " E"]);
+      inv.setItem(bestSlot, prev);
     }
 
     veh.powerCells[targetSlot] = kind;
     const nextMax = computeVehicleMaxEnergy(veh.kind, veh.powerCells);
-    veh.energy = Math.min(nextMax, veh.energy + (kind === "ion" ? 1000 : 200));
+    veh.energy = clamp(veh.energy - outgoing + incoming, 0, nextMax);
     this.saveAll();
     try {
       player.playSound("beacon.activate", { volume: 0.65, pitch: 1.3 });
@@ -1158,6 +1229,7 @@ export class VehiclesSystem {
     const prev = side === "left" ? veh.armLeft : veh.armRight;
     const prevItem = prawnArmToItemId(prev);
     if (!this.gameModes.isCreative(player)) {
+      if (countInInventory(player, armItem) < 1) return;
       consumeFromInventory(player, armItem, 1);
       if (prevItem) giveItemToPlayer(player, prevItem, 1);
     }
@@ -1171,6 +1243,7 @@ export class VehiclesSystem {
   private async openVehicleStorageUi(player: Player, veh: PersistedVehicleRecord): Promise<void> {
     const storageModCount = veh.upgrades.filter((u) => u === VEHICLE_STORAGE_MODULE_ID).length;
     const maxStacks = VEHICLE_BASE_STATS[veh.kind].baseStorageSlots + storageModCount * 16;
+    const storageView = veh.storage.slice();
     if (maxStacks <= 0) {
       player.sendMessage(
         `§e[${veh.name}]§r Instala un §bMódulo de Almacenamiento§e (\`pelagos:vehicle_storage_module\`) para habilitar el maletero.`
@@ -1199,24 +1272,51 @@ export class VehiclesSystem {
     const resp = await form.show(player).catch(() => undefined);
     if (!resp || resp.canceled || resp.selection === undefined || !player.isValid) return;
 
+    if (this.vehicles.get(veh.id) !== veh) return;
+    const capacity = VEHICLE_BASE_STATS[veh.kind].baseStorageSlots +
+      veh.upgrades.filter(id => id === VEHICLE_STORAGE_MODULE_ID).length * 16;
     if (resp.selection === 0) {
-      if (!held) return;
-      if (veh.storage.length >= maxStacks) {
-        player.sendMessage(`§c[${veh.name}]§r Almacenamiento lleno (${maxStacks}/${maxStacks}).`);
+      const equip = player.getComponent(EntityComponentTypes.Equippable);
+      const current = equip?.getEquipment(EquipmentSlot.Mainhand);
+      if (!equip || !held || !current || held.typeId !== current.typeId || current.amount !== held.amount) return;
+      if (!this.canStoreStack(current)) {
+        player.sendMessage("§eNo se pueden guardar aquí objetos con datos personalizados o desgaste.");
         return;
       }
-      this.addToVehicleStorage(veh, held.typeId, held.amount, maxStacks);
-      player.getComponent(EntityComponentTypes.Equippable)?.setEquipment(EquipmentSlot.Mainhand, undefined);
+      const backup = veh.storage.map(entry => ({ ...entry }));
+      if (!this.addToVehicleStorage(veh, held.typeId, held.amount, capacity)) {
+        player.sendMessage("§cAlmacenamiento lleno.");
+        return;
+      }
+      try {
+        if (!equip.setEquipment(EquipmentSlot.Mainhand, undefined)) {
+          veh.storage = backup;
+          return;
+        }
+      } catch {
+        veh.storage = backup;
+        return;
+      }
       this.saveAll();
       return;
     }
 
     const takeIdx = resp.selection - 1;
     const entry = veh.storage[takeIdx];
-    if (!entry) return;
-    veh.storage.splice(takeIdx, 1);
-    giveItemToPlayer(player, entry.itemId, entry.amount);
+    if (!entry || entry !== storageView[takeIdx]) return;
+    // Las partidas antiguas pueden tener pilas mayores que el máximo de Bedrock.
+    const amount = Math.min(entry.amount, new ItemStack(entry.itemId).maxAmount);
+    giveItemToPlayer(player, entry.itemId, amount);
+    entry.amount -= amount;
+    if (entry.amount === 0) veh.storage.splice(takeIdx, 1);
     this.saveAll();
+  }
+
+  private canStoreStack(stack: ItemStack): boolean {
+    // El registro persistido solo admite identificador y cantidad.
+    return !stack.nameTag && !stack.getLore().length && !stack.getDynamicPropertyIds().length &&
+      !stack.getComponent("minecraft:durability")?.damage &&
+      !stack.getComponent("minecraft:enchantable")?.getEnchantments().length;
   }
 
   private addToVehicleStorage(
@@ -1225,14 +1325,28 @@ export class VehiclesSystem {
     amount: number,
     maxStacks = 48
   ): boolean {
-    const existing = veh.storage.find((s) => s.itemId === itemId && s.amount < 64);
-    if (existing) {
-      existing.amount += amount;
-      return true;
+    if (!Number.isInteger(amount) || amount < 1) return false;
+    const limit = new ItemStack(itemId).maxAmount;
+    const partial = veh.storage.filter(s => s.itemId === itemId && s.amount < limit);
+    const free = partial.reduce((total, s) => total + limit - s.amount, 0) +
+      Math.max(0, maxStacks - veh.storage.length) * limit;
+    if (amount > free) return false;
+    for (const stack of partial) {
+      const transfer = Math.min(limit - stack.amount, amount);
+      stack.amount += transfer;
+      amount -= transfer;
     }
-    if (veh.storage.length >= maxStacks) return false;
-    veh.storage.push({ itemId, amount });
+    while (amount > 0) {
+      const n = Math.min(amount, limit);
+      veh.storage.push({ itemId, amount: n });
+      amount -= n;
+    }
     return true;
+  }
+
+  private hasLauncher(veh: PersistedVehicleRecord): boolean {
+    return veh.kind === "seamoth" ? veh.upgrades.includes(SEAMOTH_TORPEDO_SYSTEM_ID)
+      : veh.kind === "prawn" && (veh.armLeft === "torpedo" || veh.armRight === "torpedo");
   }
 
   private loadTorpedoesFromInventory(player: Player, veh: PersistedVehicleRecord): void {
@@ -1241,7 +1355,7 @@ export class VehiclesSystem {
         ? SEAMOTH_TORPEDO_MAX
         : PRAWN_TORPEDO_MAX_PER_ARM *
           ((veh.armLeft === "torpedo" ? 1 : 0) + (veh.armRight === "torpedo" ? 1 : 0));
-    if (maxCap <= 0) {
+    if (!this.hasLauncher(veh) || maxCap <= 0) {
       player.sendMessage(`§e[${veh.name}]§r Instala el Sistema/Brazo de Torpedos primero.`);
       return;
     }
@@ -1475,6 +1589,10 @@ export class VehiclesSystem {
   }
 
   private fireTorpedo(player: Player, veh: PersistedVehicleRecord): void {
+    if (!this.hasLauncher(veh)) {
+      player.sendMessage("§eInstala un lanzador de torpedos antes de disparar.");
+      return;
+    }
     const isVortex = veh.vortexTorpedoes > 0;
     const isGas = !isVortex && veh.gasTorpedoes > 0;
     if (!isVortex && !isGas) {
@@ -1549,7 +1667,7 @@ export class VehiclesSystem {
           veh.upgrades.filter((u) => u === VEHICLE_STORAGE_MODULE_ID).length * 16;
         for (const itemEnt of items) {
           const stack = itemEnt.getComponent(EntityComponentTypes.Item)?.itemStack;
-          if (!stack) continue;
+          if (!stack || !this.canStoreStack(stack)) continue;
           if (this.addToVehicleStorage(veh, stack.typeId, stack.amount, maxStacks)) {
             itemEnt.remove();
             picked++;
@@ -1736,14 +1854,12 @@ export class VehiclesSystem {
     }
     const origin = getCyclopsInteriorOrigin(cyc.cyclopsSlotIndex);
     const spawnPos: Vector3 = { x: origin.x + 3.5, y: origin.y + 1.5, z: origin.z + 9.5 };
-    this.playerInsideCyclopsId.set(player.id, cyc.id);
-    this.saveAll();
 
     try {
       const overworld = world.getDimension("minecraft:overworld");
-      player.addEffect("slow_falling", 30, { amplifier: 0, showParticles: false });
+      player.addEffect("slow_falling", 120, { amplifier: 0, showParticles: false });
       player.teleport(spawnPos, { dimension: overworld, rotation: { x: 0, y: 180 } });
-      player.playSound("block.iron_trapdoor.open", { volume: 0.8, pitch: 0.75 });
+      this.playerInsideCyclopsId.set(player.id, cyc.id);
     } catch {
       return;
     }
@@ -1751,14 +1867,25 @@ export class VehiclesSystem {
     // Asegurar generación del interior una vez cargado el chunk en destino
     let tries = 0;
     const ensureTimer = system.runInterval(() => {
+      if (!player.isValid || this.playerInsideCyclopsId.get(player.id) !== cyc.id || !this.vehicles.has(cyc.id)) {
+        system.clearRun(ensureTimer);
+        return;
+      }
       tries++;
       try {
         const overworld = world.getDimension("minecraft:overworld");
-        if (this.ensureCyclopsInteriorBuilt(overworld, cyc) || tries >= 4) {
+        if (this.ensureCyclopsInteriorBuilt(overworld, cyc)) {
           system.clearRun(ensureTimer);
+          if (player.location.y < origin.y + 1) player.teleport(spawnPos, { dimension: overworld });
+          return;
         }
       } catch {
-        if (tries >= 4) system.clearRun(ensureTimer);
+        // Volver a comprobar ambos chunks mientras se carga la instancia.
+      }
+      if (tries >= 12) {
+        system.clearRun(ensureTimer);
+        this.exitCyclopsInterior(player, cyc);
+        player.sendMessage("§eInterior sin cargar. Se ha cancelado la entrada al Cyclops.");
       }
     }, 5);
 
@@ -1792,7 +1919,8 @@ export class VehiclesSystem {
     if (cyc.cyclopsSlotIndex === undefined) return false;
     const o = getCyclopsInteriorOrigin(cyc.cyclopsSlotIndex);
     const probe = tryGetBlock(dim, { x: o.x + 3, y: o.y, z: o.z + 9 });
-    if (!probe) return false; // Chunk aún cargando
+    // El casco ocupa 19 bloques y atraviesa un límite de chunk en Z.
+    if (!probe || !tryGetBlock(dim, { x: o.x + 6, y: o.y + 5, z: o.z + 18 })) return false;
 
     const W = 7;
     const H = 6;
@@ -1808,7 +1936,7 @@ export class VehiclesSystem {
       for (let dy = 0; dy < H; dy++) {
         for (let dz = 0; dz < L; dz++) {
           const blk = tryGetBlock(dim, { x: o.x + dx, y: o.y + dy, z: o.z + dz });
-          if (!blk) continue;
+          if (!blk) return false;
 
           const edgeX = dx === 0 || dx === W - 1;
           const edgeY = dy === 0 || dy === H - 1;
@@ -1851,6 +1979,10 @@ export class VehiclesSystem {
   }
 
   private enterCyclopsHelm(player: Player, cyc: PersistedVehicleRecord): void {
+    if ([...this.cyclopsHelmSessions.values()].some(s => s.cyclopsId === cyc.id && s.playerId !== player.id)) {
+      player.sendMessage("§eOtro piloto ya ocupa el timón.");
+      return;
+    }
     if (cyc.energy <= 0) {
       player.sendMessage("§c[Cyclops]§r Sin energía: recarga o reemplaza las 6 Power Cells en la Sala de Motores.");
       return;
@@ -2080,32 +2212,45 @@ export class VehiclesSystem {
     cyc: PersistedVehicleRecord,
     docked: PersistedVehicleRecord
   ): void {
-    cyc.dockedVehicleId = undefined;
-    docked.dockedCyclopsId = undefined;
-    docked.dimensionId = cyc.dimensionId;
-    docked.location = {
+    // Una segunda respuesta del mismo formulario nunca puede crear otra copia.
+    if (this.vehicles.get(cyc.id) !== cyc || this.vehicles.get(docked.id) !== docked ||
+        cyc.dockedVehicleId !== docked.id || docked.dockedCyclopsId !== cyc.id) return;
+    const target = {
       x: cyc.location.x,
       y: Math.max(-54, cyc.location.y - 4.5),
       z: cyc.location.z,
     };
-    this.dockCooldownUntil.set(docked.id, system.currentTick + 140); // 7 s sin re-acoplar inmediatamente
-
+    let ent: Entity;
     try {
-      const dim = world.getDimension(docked.dimensionId);
-      const ent = dim.spawnEntity(VEHICLE_BASE_STATS[docked.kind].entityId, docked.location);
-      ent.nameTag = docked.name;
-      docked.entityId = ent.id;
-      this.entityIdToVehicleId.set(ent.id, docked.id);
-      this.playerInsideCyclopsId.delete(player.id);
-      player.teleport(docked.location, { dimension: dim });
-      const rideable = ent.getComponent(EntityComponentTypes.Rideable);
-      rideable?.addRider(player);
-      player.playSound("block.iron_trapdoor.open", { volume: 0.85, pitch: 0.9 });
-      player.sendMessage(`§a[Bahía Cyclops]§r ${docked.name} desplegado.`);
+      const dim = world.getDimension(cyc.dimensionId);
+      ent = dim.spawnEntity(VEHICLE_BASE_STATS[docked.kind].entityId, target);
     } catch {
-      // Ignorar
+      player.sendMessage("§eNo se pudo desplegar. El vehículo sigue acoplado.");
+      return;
     }
+    cyc.dockedVehicleId = undefined;
+    docked.dockedCyclopsId = undefined;
+    docked.dimensionId = cyc.dimensionId;
+    docked.location = target;
+    docked.entityId = ent.id;
+    this.entityIdToVehicleId.set(ent.id, docked.id);
+    this.dockCooldownUntil.set(docked.id, system.currentTick + 140);
     this.saveAll();
+    try {
+      ent.nameTag = docked.name;
+      player.teleport(target, { dimension: ent.dimension });
+      this.playerInsideCyclopsId.delete(player.id);
+      if (this.cyclopsHelmSessions.has(player.id)) this.exitCyclopsHelm(player);
+      const rideable = ent.getComponent(EntityComponentTypes.Rideable);
+      if (!rideable?.addRider(player)) {
+        player.sendMessage("§eVehículo desplegado. Monta manualmente.");
+        return;
+      }
+      player.playSound("block.iron_trapdoor.open", { volume: 0.85, pitch: 0.9 });
+      player.sendMessage("§a[Bahía Cyclops]§r " + docked.name + " desplegado.");
+    } catch {
+      player.sendMessage("§eVehículo desplegado bajo el Cyclops. Comprueba el montaje manualmente.");
+    }
   }
 
   // ── BUCLES DE SIMULACIÓN (FAST 10 Hz + SLOW 1 Hz) ───────────────────────────
@@ -2326,6 +2471,10 @@ export class VehiclesSystem {
     const vz = (fwdZ * moveVec.y - rightZ * moveVec.x * 0.7) * moveSpeed;
 
     let vy = ent.getVelocity().y;
+    if (veh.dockedMoonpoolId && (Math.abs(moveVec.x) > 0.05 || Math.abs(moveVec.y) > 0.05)) {
+      veh.dockedMoonpoolId = undefined;
+      this.dockCooldownUntil.set(veh.id, system.currentTick + 100);
+    }
     if (jumpPressed && veh.jumpJetFuel > 2) {
       if (veh.dockedMoonpoolId) {
         veh.dockedMoonpoolId = undefined;
@@ -2439,7 +2588,7 @@ export class VehiclesSystem {
     const moonpools = PelagosBridge.getMoonpools();
 
     for (const veh of [...this.vehicles.values()]) {
-      if (veh.dockedCyclopsId) continue;
+      if (veh.dockedCyclopsId || !this.vehicles.has(veh.id)) continue;
 
       // Sincronizar posición con entidad si está cargada
       const ent = veh.entityId ? world.getEntity(veh.entityId) : undefined;
@@ -2535,10 +2684,12 @@ export class VehiclesSystem {
     dtSeconds: number,
     now: number
   ): void {
+    // Evitar duplicar vehículos de chunks descargados o ya destruidos.
+    if (!ent?.isValid || this.vehicles.get(veh.id) !== veh || veh.entityId !== ent.id) return;
     // A. Si ya está acoplado en Moonpool -> recargar desde red FIFO de la base y reparar lentamente
     if (veh.dockedMoonpoolId) {
       const mp = moonpools.find((m) => m.id === veh.dockedMoonpoolId);
-      if (!mp) {
+      if (!mp || mp.dimensionId !== veh.dimensionId || distance3D(veh.location, mp.location) > 5) {
         veh.dockedMoonpoolId = undefined;
         return;
       }
@@ -2578,27 +2729,26 @@ export class VehiclesSystem {
 
     // C. Auto-acople en Bahía inferior de un Cyclops libre (dentro de 6.5 bloques)
     for (const cyc of this.vehicles.values()) {
-      if (cyc.kind !== "cyclops" || cyc.dockedVehicleId || cyc.dimensionId !== veh.dimensionId) continue;
+      if (cyc.kind !== "cyclops" || cyc.dockedVehicleId || cyc.dimensionId !== veh.dimensionId ||
+          !cyc.entityId || !world.getEntity(cyc.entityId)?.isValid) continue;
       const bayLoc: Vector3 = { x: cyc.location.x, y: cyc.location.y - 1.5, z: cyc.location.z };
       if (distance3D(veh.location, bayLoc) <= 6.5) {
         const rider = this.getRiderPlayer(ent);
+        this.ejectRiderIfAny(ent);
+        try {
+          ent.remove();
+        } catch {
+          return;
+        }
+        this.entityIdToVehicleId.delete(veh.entityId);
+        veh.entityId = undefined;
         cyc.dockedVehicleId = veh.id;
         veh.dockedCyclopsId = cyc.id;
-        if (ent?.isValid) {
-          this.ejectRiderIfAny(ent);
-          this.entityIdToVehicleId.delete(ent.id);
-          try {
-            ent.remove();
-          } catch {
-            // Ignorar
-          }
-          veh.entityId = undefined;
-        }
+        this.saveAll();
         if (rider?.isValid) {
           this.enterCyclopsInterior(rider, cyc);
           rider.sendMessage(`§a[Bahía Cyclops]§r ${veh.name} acoplado automáticamente en el ${cyc.name}.`);
         }
-        this.saveAll();
         return;
       }
     }
@@ -2663,6 +2813,7 @@ export class VehiclesSystem {
       }
     }
 
+    if (!this.vehicles.has(cyc.id)) return;
     // Recarga y reparación del vehículo acoplado en Bahía del Cyclops
     if (cyc.dockedVehicleId) {
       const docked = this.vehicles.get(cyc.dockedVehicleId);
@@ -2674,7 +2825,7 @@ export class VehiclesSystem {
           cyc.energy -= xfer;
         }
         const dMaxHp = VEHICLE_BASE_STATS[docked.kind].maxHp;
-        if (cyc.upgrades.includes(CYCLOPS_DOCKING_REPAIR_ID) && docked.hp < dMaxHp && cyc.energy > 10) {
+        if (cyc.upgrades.includes(CYCLOPS_DOCKING_REPAIR_ID) && docked.hp < dMaxHp && cyc.energy >= 10 + 0.5 * dtSeconds) {
           docked.hp = Math.min(dMaxHp, docked.hp + 4 * dtSeconds);
           cyc.energy -= 0.5 * dtSeconds;
         }
@@ -2989,12 +3140,13 @@ export class VehiclesSystem {
           ? "prawn"
           : "cyclops";
 
-    // Buscar registro persistido cercano del mismo tipo tras reinicio de mundo
+    // Recuperar únicamente registros huérfanos. Dos vehículos cercanos no comparten inventario.
     for (const v of this.vehicles.values()) {
-      if (v.kind !== kind || v.dockedCyclopsId || v.dimensionId !== ent.dimension.id) continue;
+      if (v.entityId || v.kind !== kind || v.dockedCyclopsId || v.dimensionId !== ent.dimension.id) continue;
       if (distance3D(v.location, ent.location) <= 8) {
         v.entityId = ent.id;
         this.entityIdToVehicleId.set(ent.id, v.id);
+        this.saveAll();
         return v;
       }
     }

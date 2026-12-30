@@ -366,6 +366,831 @@
     },
     "pelagos_cyclops_hatch": {
       "textures": "textures/blocks/pelagos_cyclops_hatch"
+    },
+    "pt_bajio_nacar_top": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bajio_nacar_top_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_nacar_top_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_nacar_top_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bajio_nacar_side": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bajio_nacar_side_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_nacar_side_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_nacar_side_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bajio_conchilla_top": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bajio_conchilla_top_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_conchilla_top_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_conchilla_top_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bajio_conchilla_side": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bajio_conchilla_side_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_conchilla_side_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_conchilla_side_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bajio_caliza_top": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bajio_caliza_top_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_caliza_top_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_caliza_top_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bajio_caliza_side": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bajio_caliza_side_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_caliza_side_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_caliza_side_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bajio_arrecife_top": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bajio_arrecife_top_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_arrecife_top_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_arrecife_top_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bajio_arrecife_side": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bajio_arrecife_side_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_arrecife_side_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_arrecife_side_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bajio_jade_top": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bajio_jade_top_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_jade_top_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_jade_top_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bajio_jade_side": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bajio_jade_side_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_jade_side_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_jade_side_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bajio_jade_bottom": {
+      "textures": "textures/blocks/pelagos/bajio_jade_bottom_0"
+    },
+    "pt_bajio_gruta_top": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bajio_gruta_top_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_gruta_top_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_gruta_top_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bajio_gruta_side": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bajio_gruta_side_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_gruta_side_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_gruta_side_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bajio_azufre_top": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bajio_azufre_top_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_azufre_top_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_azufre_top_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bajio_azufre_side": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bajio_azufre_side_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_azufre_side_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bajio_azufre_side_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bosque_limo_top": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bosque_limo_top_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_limo_top_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_limo_top_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bosque_limo_side": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bosque_limo_side_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_limo_side_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_limo_side_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bosque_hojarasca_top": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bosque_hojarasca_top_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_hojarasca_top_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_hojarasca_top_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bosque_hojarasca_side": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bosque_hojarasca_side_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_hojarasca_side_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_hojarasca_side_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bosque_arenisca_top": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bosque_arenisca_top_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_arenisca_top_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_arenisca_top_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bosque_arenisca_side": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bosque_arenisca_side_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_arenisca_side_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_arenisca_side_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bosque_pizarra_top": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bosque_pizarra_top_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_pizarra_top_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_pizarra_top_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bosque_pizarra_side": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bosque_pizarra_side_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_pizarra_side_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_pizarra_side_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bosque_rizoma_top": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bosque_rizoma_top_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_rizoma_top_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_rizoma_top_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bosque_rizoma_side": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bosque_rizoma_side_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_rizoma_side_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_rizoma_side_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bosque_rizoma_bottom": {
+      "textures": "textures/blocks/pelagos/bosque_rizoma_bottom_0"
+    },
+    "pt_bosque_musgo_top": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bosque_musgo_top_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_musgo_top_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_musgo_top_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bosque_musgo_side": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bosque_musgo_side_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_musgo_side_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_musgo_side_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bosque_musgo_bottom": {
+      "textures": "textures/blocks/pelagos/bosque_musgo_bottom_0"
+    },
+    "pt_bosque_dolomia_top": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bosque_dolomia_top_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_dolomia_top_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_dolomia_top_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_bosque_dolomia_side": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/bosque_dolomia_side_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_dolomia_side_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/bosque_dolomia_side_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_meseta_duna_top": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/meseta_duna_top_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_duna_top_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_duna_top_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_meseta_duna_side": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/meseta_duna_side_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_duna_side_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_duna_side_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_meseta_grava_top": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/meseta_grava_top_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_grava_top_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_grava_top_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_meseta_grava_side": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/meseta_grava_side_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_grava_side_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_grava_side_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_meseta_bermellon_top": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/meseta_bermellon_top_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_bermellon_top_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_bermellon_top_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_meseta_bermellon_side": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/meseta_bermellon_side_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_bermellon_side_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_bermellon_side_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_meseta_bermellon_bottom": {
+      "textures": "textures/blocks/pelagos/meseta_bermellon_bottom_0"
+    },
+    "pt_meseta_granate_top": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/meseta_granate_top_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_granate_top_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_granate_top_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_meseta_granate_side": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/meseta_granate_side_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_granate_side_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_granate_side_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_meseta_granate_bottom": {
+      "textures": "textures/blocks/pelagos/meseta_granate_bottom_0"
+    },
+    "pt_meseta_estratos_top": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/meseta_estratos_top_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_estratos_top_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_estratos_top_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_meseta_estratos_side": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/meseta_estratos_side_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_estratos_side_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_estratos_side_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_meseta_pilar_top": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/meseta_pilar_top_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_pilar_top_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_pilar_top_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_meseta_pilar_side": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/meseta_pilar_side_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_pilar_side_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_pilar_side_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_meseta_oxido_top": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/meseta_oxido_top_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_oxido_top_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_oxido_top_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_meseta_oxido_side": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/meseta_oxido_side_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_oxido_side_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/meseta_oxido_side_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_pradera_brote_top": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/pradera_brote_top_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/pradera_brote_top_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/pradera_brote_top_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_pradera_cinta_top": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/pradera_cinta_top_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/pradera_cinta_top_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/pradera_cinta_top_2",
+            "weight": 1
+          }
+        ]
+      }
+    },
+    "pt_pradera_pluma_top": {
+      "textures": {
+        "variations": [
+          {
+            "path": "textures/blocks/pelagos/pradera_pluma_top_0",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/pradera_pluma_top_1",
+            "weight": 1
+          },
+          {
+            "path": "textures/blocks/pelagos/pradera_pluma_top_2",
+            "weight": 1
+          }
+        ]
+      }
     }
   }
 }
